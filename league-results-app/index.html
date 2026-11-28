@@ -794,7 +794,7 @@ async function loadLeague(){
    data.scorers=[...aggregate.values()].filter(p=>p.goals>0).sort((a,b)=>b.goals-a.goals||b.assists-a.assists);
   }
   render();
-  try{const savedPublicTab=localStorage.getItem('spfl_public_active_tab');if(!teamSession&&['results','standings'].includes(savedPublicTab))showTab(savedPublicTab);}catch{}
+  try{const savedPublicTab=localStorage.getItem('spfl_public_active_tab');if(['results','standings'].includes(savedPublicTab))showTab(savedPublicTab);}catch{}
  }catch(error){
   console.error(error);
   showMessage('#matches','데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
@@ -1786,9 +1786,9 @@ const publicNavMarkup='<button class="tab active" data-tab="home">홈</button><b
 let teamWorkspaceMode=false;
 function showTab(id){
  const teamMode=teamWorkspaceMode&&!!teamSession;
- const valid=teamMode?['team-roster','squad-builder','tactical-planner','community','player-news','club-profile','transfers','fa','team-finance','admin']:['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','admin'];
+ const valid=teamMode?['team-roster','squad-builder','tactical-planner','community','player-news','club-profile','transfers','fa','team-finance','standings','admin']:['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','admin'];
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
- if(!teamMode&&['results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
+ if(['results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
  const visibleSection=id==='admin'?'transfers':id;
  ['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
@@ -1819,7 +1819,7 @@ function applyTeamMode(loggedIn){
  nav.classList.toggle('team-tabs-inline',!!loggedIn);
  teamWorkspaceMode=!!loggedIn;
  if(loggedIn){
-  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="tactical-planner">전술</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">선수 소식</button><button class="tab" data-tab="club-profile">구단 프로필</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="team-finance">자금 관리</button>';
+  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="tactical-planner">전술</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">선수 소식</button><button class="tab" data-tab="club-profile">구단 프로필</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="team-finance">자금 관리</button><button class="tab" data-tab="standings">리그 순위표</button>';
   document.querySelector('#clubShortcuts').classList.add('visible');
   showTab('team-roster');
  }else{
