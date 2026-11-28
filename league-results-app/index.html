@@ -794,6 +794,7 @@ async function loadLeague(){
    data.scorers=[...aggregate.values()].filter(p=>p.goals>0).sort((a,b)=>b.goals-a.goals||b.assists-a.assists);
   }
   render();
+  try{const savedPublicTab=localStorage.getItem('spfl_public_active_tab');if(!teamSession&&['results','standings'].includes(savedPublicTab))showTab(savedPublicTab);}catch{}
  }catch(error){
   console.error(error);
   showMessage('#matches','데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
@@ -1787,6 +1788,7 @@ function showTab(id){
  const teamMode=teamWorkspaceMode&&!!teamSession;
  const valid=teamMode?['team-roster','squad-builder','tactical-planner','community','player-news','club-profile','transfers','fa','team-finance','admin']:['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','admin'];
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
+ if(!teamMode&&['home','results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
  const visibleSection=id==='admin'?'transfers':id;
  ['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
