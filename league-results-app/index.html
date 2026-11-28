@@ -665,7 +665,7 @@ function renderFixtures(){
  const rounds=[...groups.keys()].filter(k=>k.startsWith(fixtureDivision+'|')).map(k=>k.split('|')[1]).sort((a,b)=>parseInt(a)-parseInt(b));
  const previous=select.value;
  select.innerHTML='<option value="all">전체 라운드</option>'+rounds.map(r=>'<option value="'+esc(r)+'">'+esc(r)+'</option>').join('');
- select.value=rounds.includes(previous)?previous:(rounds[0]||'all');
+ select.value=previous==='all'?'all':(rounds.includes(previous)?previous:(rounds[0]||'all'));
  const chosen=select.value==='all'?'all':select.value;
  chips.innerHTML='<button type="button" data-fixture-round="all" class="'+(chosen==='all'?'active':'')+'">전체</button>'+rounds.map(r=>'<button type="button" data-fixture-round="'+esc(r)+'" class="'+(chosen===r?'active':'')+'">'+esc(r)+'</button>').join('');
  const visible=rounds.filter(r=>chosen==='all'||r===chosen);
