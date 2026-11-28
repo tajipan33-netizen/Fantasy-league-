@@ -2190,17 +2190,27 @@ a{color:#c9b5f3}
 .official-news-panel{border:1px solid var(--gold)!important;background:linear-gradient(135deg,#17131e,#100f14)!important}.official-news-item{padding:16px 0;border-bottom:1px solid var(--line)}.official-news-item:last-child{border-bottom:0}.official-news-kicker{font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--gold);margin-bottom:8px}.official-news-item h3{font-size:19px;margin:0 0 8px;color:var(--cream)}.official-news-item p{margin:0;line-height:1.7;color:var(--ink);white-space:pre-wrap}.official-news-date{font-size:11px;color:var(--muted);margin-top:10px}
 </style>
 
-<style id="player-cumulative-horizontal-scroll-fix">
-/* Keep horizontal swipes inside the cumulative stats table, not the page. */
-#player-stats{max-width:100%;min-width:0;overflow-x:hidden}
-#player-stats .player-cumulative-panel{min-width:0;max-width:1180px;overflow:hidden}
-#player-stats .player-cumulative-scroll{display:block!important;width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:#b89a58 #242424}
-#player-stats .player-cumulative-scroll table{width:100%;min-width:650px;table-layout:auto;border-collapse:collapse}
-#player-stats .player-cumulative-scroll th,#player-stats .player-cumulative-scroll td{white-space:nowrap;padding:12px 14px}
-#player-stats .player-cumulative-scroll th:first-child,#player-stats .player-cumulative-scroll td:first-child{text-align:left}
-#player-stats .player-cumulative-scroll::-webkit-scrollbar{height:6px}
-#player-stats .player-cumulative-scroll::-webkit-scrollbar-thumb{background:#b89a58;border-radius:8px}
-#player-stats .player-cumulative-scroll::-webkit-scrollbar-track{background:#242424}
-@media(max-width:600px){#player-stats .player-cumulative-panel{margin-left:10px;margin-right:10px;padding:14px}#player-stats .player-cumulative-scroll table{min-width:640px}#player-stats .player-cumulative-scroll th,#player-stats .player-cumulative-scroll td{padding:11px 12px;font-size:12px}}
+<style id="player-cumulative-layout-refine">
+/* A compact, centered cumulative-record card with breathing room around it. */
+#player-stats{max-width:1120px;margin:0 auto;padding:0 18px;min-width:0;overflow-x:hidden}
+#player-stats .player-cumulative-panel{width:100%;max-width:980px;margin:18px auto 28px;padding:20px;min-width:0;overflow:hidden}
+#player-stats .player-cumulative-scroll{display:block!important;width:100%;max-width:100%;min-width:0;overflow:hidden!important}
+#player-stats .player-cumulative-scroll table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse}
+#player-stats .player-cumulative-scroll th,#player-stats .player-cumulative-scroll td{padding:12px 7px;text-align:center;white-space:normal;overflow-wrap:anywhere;font-size:13px}
+#player-stats .player-cumulative-scroll th:first-child,#player-stats .player-cumulative-scroll td:first-child{text-align:left;width:19%}
+#player-stats .player-cumulative-scroll th:nth-child(2),#player-stats .player-cumulative-scroll td:nth-child(2){width:19%}
+#player-stats .player-cumulative-scroll th:nth-child(3),#player-stats .player-cumulative-scroll td:nth-child(3){width:10%}
+#player-stats .player-cumulative-scroll th:nth-child(4),#player-stats .player-cumulative-scroll td:nth-child(4){width:10%}
+#player-stats .player-cumulative-scroll th:nth-child(5),#player-stats .player-cumulative-scroll td:nth-child(5){width:10%}
+#player-stats .player-cumulative-scroll th:nth-child(6),#player-stats .player-cumulative-scroll td:nth-child(6){width:18%}
+#player-stats .player-cumulative-scroll th:nth-child(7),#player-stats .player-cumulative-scroll td:nth-child(7){width:14%}
+@media(max-width:600px){
+ #player-stats{padding:0 12px}
+ #player-stats .player-cumulative-panel{width:100%;margin:14px auto 22px;padding:12px;border-radius:14px}
+ #player-stats .player-cumulative-panel .section-head{gap:8px;align-items:flex-start}
+ #player-stats .player-cumulative-panel .section-head h2{font-size:15px}
+ #player-stats .player-cumulative-panel .hint{font-size:8px}
+ #player-stats .player-cumulative-scroll th,#player-stats .player-cumulative-scroll td{padding:9px 2px;font-size:10px!important;line-height:1.35}
+}
 </style>
 </body></html>
