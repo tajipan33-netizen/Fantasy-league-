@@ -1789,7 +1789,7 @@ function showTab(id){
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
  const visibleSection=id==='admin'?'transfers':id;
- ['home','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
+ ['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
  document.querySelector('#rosterPanel').classList.toggle('hidden',!(teamMode&&id==='team-roster'));
  document.querySelector('#squadBuilderPanel').classList.toggle('hidden',!(teamMode&&id==='squad-builder'));
  document.querySelector('#tacticalPlannerPanel').classList.toggle('hidden',!(teamMode&&id==='tactical-planner'));
