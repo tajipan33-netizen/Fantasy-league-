@@ -258,6 +258,43 @@ html body .badge,html body .transfer-status,html body .status-badge{background:#
 html body .delete-btn{background:#24201a!important;color:#f5f5f5!important;border-color:#80652e!important}
 html body table th,html body table td{background:#111214!important;color:#f5f5f5!important;border-color:#393939!important}
 html body .section-head h2,html body .page-title,html body .hero-kicker,html body .eyebrow,html body .rank,html body .top{color:#e2bd63!important}
+
+/* FotMob-inspired matchday and player search interface */
+.site-header{padding-top:18px!important;padding-bottom:14px!important;background:#101010!important;border-bottom:1px solid #292929!important}
+.brand-row{align-items:center}.brand-mark{display:flex;align-items:center;gap:10px}
+.single-row-nav{position:sticky;top:0;z-index:40;background:#111!important;padding:8px 0 10px;border-bottom:1px solid #292929;scrollbar-width:none}
+.single-row-nav .tab{border:0!important;border-radius:0!important;background:transparent!important;color:#d7d7d7!important;padding:14px 16px!important}
+.single-row-nav .tab.active{color:#d8b45c!important;border-bottom:3px solid #d8b45c!important}
+.fotmob-fixtures{background:#171717!important;border:0!important;border-radius:22px!important;padding:0!important;overflow:hidden}
+.fotmob-fixtures>.section-head{padding:18px 20px!important;background:#292929!important;border:0!important;margin:0!important}
+.fotmob-fixtures .section-head h2{color:#fff!important;font-size:19px!important}
+.matchday-live{font-size:11px;color:#d8b45c!important;font-weight:900;letter-spacing:.08em}
+.fixture-division-tabs{display:flex;gap:8px;padding:14px 16px 4px;background:#171717}
+.fixture-division-tabs button{background:#292929!important;color:#ddd!important;border:0!important;border-radius:20px!important;padding:9px 18px!important}
+.fixture-division-tabs button.active{background:#d8b45c!important;color:#171717!important}
+.fixture-round-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 16px;background:#171717;scrollbar-width:none}
+.fixture-round-chips button{flex:0 0 auto;background:#292929!important;color:#ddd!important;border:1px solid #3a3a3a!important;border-radius:12px!important;padding:10px 15px!important;min-width:56px}
+.fixture-round-chips button.active{background:#d8b45c!important;color:#151515!important;border-color:#d8b45c!important}
+#fixtureList{padding:0 12px 12px;background:#171717}
+#fixtureList .roster-group{margin:0 0 12px!important;padding:0!important;border:0!important}
+#fixtureList .roster-group h3{padding:13px 10px;margin:0!important;color:#d8b45c!important;font-size:14px!important;border-bottom:1px solid #383838}
+#fixtureList .match{display:grid!important;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr)!important;align-items:center!important;gap:10px!important;margin:0!important;padding:19px 10px!important;border:0!important;border-bottom:1px solid #303030!important;border-radius:0!important;background:#171717!important;min-height:84px}
+#fixtureList .match .team{font-size:14px!important;font-weight:650!important;line-height:1.35}
+#fixtureList .match .meta{font-size:10px!important;color:#9c9c9c!important;margin-top:5px}
+#fixtureList .match .score{text-align:center;font-size:13px!important;color:#d8b45c!important;letter-spacing:0!important}
+#fixtureList .match .right{text-align:right}
+.player-search-box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin:14px 0}
+.player-search-box input{min-width:0;background:#101010!important;border:1px solid #444!important;border-radius:12px;padding:13px 14px;color:#fff!important}
+.player-search-box button{border-radius:12px!important;padding:0 20px}
+.global-player-results{display:grid;gap:9px}
+.global-player-card{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid #343434;border-radius:13px;background:#1b1b1b}
+.global-player-card img,.global-player-photo{width:58px;height:66px;object-fit:cover;border-radius:8px;background:#292929;flex:0 0 58px}
+.global-player-photo{display:grid;place-items:center;color:#d8b45c!important;font-weight:900;font-size:10px}
+.global-player-info{min-width:0;flex:1}
+.global-player-info strong{display:block;color:#fff!important;font-size:15px}
+.global-player-info small{display:block;color:#aaa!important;line-height:1.5;margin-top:4px}
+.global-player-ovr{color:#d8b45c!important;font-weight:900;white-space:nowrap;font-size:12px}
+@media(max-width:600px){.site-header{padding:14px 16px!important}.brand-mark{font-size:14px}.single-row-nav .tab{padding:12px 13px!important;font-size:13px!important}.fotmob-fixtures{margin-left:-4px;margin-right:-4px}.fixture-round-chips button{padding:9px 13px!important}#fixtureList .match{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)!important;gap:6px!important;padding:17px 7px!important}#fixtureList .match .team{font-size:12px!important}.global-player-card{gap:9px;padding:10px}.global-player-card img,.global-player-photo{width:50px;height:58px;flex-basis:50px}.player-search-box button{padding:0 13px}}
 </style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
 html{scroll-behavior:smooth}
@@ -381,12 +418,12 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
  <div class="panel official-news-panel"><div class="section-head"><h2>OFFICIAL · 주요 소식</h2><span class="hint">LEAGUE ANNOUNCEMENTS</span></div><div id="officialNewsList"><div class="empty">공식 소식을 불러오는 중입니다.</div></div></div>
  <div class="panel home-news"><div class="section-head"><h2>SUPER LEAGUE</h2><span class="hint">LATEST RESULTS →</span></div><div id="matches"></div></div>
  <div id="publicMatchDetail" class="panel hidden" style="margin-top:18px;border:1px solid var(--gold)"><div class="section-head"><h2 id="publicMatchTitle">MATCH REPORT</h2><button type="button" class="action" id="closePublicMatchDetail">닫기</button></div><div id="publicMatchDetailBody"><div class="empty">경기 정보를 불러오는 중...</div></div></div>
- <div class="panel"><div class="section-head"><h2>OFFICIAL FIXTURES</h2><span class="hint">22 TEAMS · 42 ROUNDS · 462 MATCHES</span></div><div class="field" style="max-width:240px;margin-bottom:14px"><label for="fixtureRoundSelect">라운드 선택</label><select id="fixtureRoundSelect"><option value="all">전체 라운드</option></select></div><div id="fixtureList"><div class="empty">일정을 불러오는 중입니다.</div></div></div>
+ <div class="panel fotmob-fixtures"><div class="section-head"><div><h2>SUPER LEAGUE MATCHDAY</h2><span class="hint">ROUND BY ROUND · OFFICIAL FIXTURES</span></div><span class="matchday-live">● LEAGUE</span></div><div class="fixture-division-tabs"><button type="button" class="active" data-fixture-division="1부">1부 리그</button><button type="button" data-fixture-division="2부">2부 리그</button></div><div id="fixtureRoundChips" class="fixture-round-chips"><div class="empty">라운드를 불러오는 중입니다.</div></div><select id="fixtureRoundSelect" class="hidden"><option value="all">전체 라운드</option></select><div id="fixtureList"><div class="empty">일정을 불러오는 중입니다.</div></div></div>
  <div class="panel"><div class="section-head"><h2>친선경기</h2><span class="hint">OFFICIAL FRIENDLIES</span></div><div id="publicFriendlies"><div class="empty">친선경기 일정을 불러오는 중입니다.</div></div></div>
  <div class="panel"><div class="section-head"><h2>LEAGUE TABLE</h2><span class="hint">DIVISION STANDINGS</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위 / 팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득실</th><th>승점</th></tr></thead><tbody id="standings1"></tbody></table></div><h3 style="margin-top:22px">2부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위 / 팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득실</th><th>승점</th></tr></thead><tbody id="standings2"></tbody></table></div></div>
  <div class="panel"><div class="section-head"><h2>TOP SCORERS</h2><span class="hint">GOAL RANKING</span></div><div class="table-wrap"><table><thead><tr><th>순위 / 선수</th><th>소속팀</th><th>득점</th></tr></thead><tbody id="scorerRows"></tbody></table></div></div>
 </section>
-<section id="player-stats" class="hidden"><div class="page-title">PLAYER SEASON LEADERS</div><div class="panel"><div class="section-head"><h2>득점왕 순위</h2><span class="hint">TOP SCORERS</span></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>득점</th></tr></thead><tbody id="topScorerRows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>어시스트왕 순위</h2><span class="hint">TOP ASSISTS</span></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>도움</th></tr></thead><tbody id="topAssistRows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>선방 순위</h2><span class="hint">TOP SAVES</span></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>선방</th></tr></thead><tbody id="topSaveRows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>선수 누적 기록</h2><span class="hint">REGISTERED MATCH STATS ONLY</span></div><div class="table-wrap"><table><thead><tr><th>선수</th><th>구단</th><th>출장</th><th>득점</th><th>도움</th><th>평균 평점</th><th>선방</th></tr></thead><tbody id="seasonPlayerStats"></tbody></table></div></div></section><section id="players" class="hidden"><div class="page-title">선수단</div><div class="panel"><div class="section-head"><h2>PLAYER DIRECTORY</h2><span class="hint">ALL CLUB PLAYERS</span></div><div class="public-roster-tools"><div class="field"><label for="browseTeamSelect">구단 선택</label><select id="browseTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><button class="action" id="browseRosterBtn" type="button">선수단 보기</button></div><div class="field" style="max-width:240px"><label for="publicRosterSort">정렬 기준</label><select id="publicRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="publicRosterList" class="roster-list" style="margin-top:16px"><div class="empty">구단을 선택해 선수단을 확인하세요.</div></div></div></section>
+<section id="player-stats" class="hidden"><div class="page-title">PLAYER SEASON LEADERS</div><div class="panel"><div class="section-head"><h2>득점왕 순위</h2><span class="hint">TOP SCORERS</span></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>득점</th></tr></thead><tbody id="topScorerRows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>어시스트왕 순위</h2><span class="hint">TOP ASSISTS</span></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>도움</th></tr></thead><tbody id="topAssistRows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>선방 순위</h2><span class="hint">TOP SAVES</span></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>선방</th></tr></thead><tbody id="topSaveRows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>선수 누적 기록</h2><span class="hint">REGISTERED MATCH STATS ONLY</span></div><div class="table-wrap"><table><thead><tr><th>선수</th><th>구단</th><th>출장</th><th>득점</th><th>도움</th><th>평균 평점</th><th>선방</th></tr></thead><tbody id="seasonPlayerStats"></tbody></table></div></div></section><section id="players" class="hidden"><div class="page-title">선수단</div><div class="panel"><div class="section-head"><h2>PLAYER SEARCH</h2><span class="hint">ALL CLUBS · PLAYER FINDER</span></div><div class="player-search-box"><input id="globalPlayerSearch" type="search" placeholder="선수 이름, 구단, 포지션 검색"><button type="button" class="action" id="globalPlayerSearchBtn">검색</button></div><div id="globalPlayerSearchResults" class="global-player-results"><div class="empty">선수 이름을 검색하세요.</div></div></div><div class="panel"><div class="section-head"><h2>PLAYER DIRECTORY</h2><span class="hint">ALL CLUB PLAYERS</span></div><div class="public-roster-tools"><div class="field"><label for="browseTeamSelect">구단 선택</label><select id="browseTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><button class="action" id="browseRosterBtn" type="button">선수단 보기</button></div><div class="field" style="max-width:240px"><label for="publicRosterSort">정렬 기준</label><select id="publicRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="publicRosterList" class="roster-list" style="margin-top:16px"><div class="empty">구단을 선택해 선수단을 확인하세요.</div></div></div></section>
 <section id="clubs" class="hidden"><div class="page-title">참가 구단</div><div class="panel"><div class="section-head"><h2>OFFICIAL CLUBS</h2><span class="hint">SUPER LEAGUE TEAMS</span></div><div id="clubDirectory" class="club-directory"><div class="empty">구단 정보를 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2>구단 자금 및 지출 내역</h2><span class="hint">CLUB FINANCE · PUBLIC LEDGER</span></div><div class="field" style="max-width:320px"><label for="publicFinanceClub">구단 선택</label><select id="publicFinanceClub"><option value="">구단을 불러오는 중...</option></select></div><div id="publicClubFinance" class="roster-list" style="margin-top:14px"><div class="empty">자금 내역을 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2 id="clubRosterTitle">구단 선수단</h2><span class="hint">CLUB ROSTER</span></div><div class="field" style="max-width:240px"><label for="clubRosterSort">정렬 기준</label><select id="clubRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="clubRosterList" class="roster-list"><div class="empty">위에서 구단을 선택하세요.</div></div></div></section>
 <section id="youth" class="hidden"><div class="page-title">유스 및 코치진</div><div class="panel"><div class="section-head"><h2>YOUTH & STAFF DIRECTORY</h2><span class="hint">YOUTH · MANAGER · COACH · STAFF</span></div><div class="public-roster-tools"><div class="field"><label for="youthTeamSelect">구단 선택</label><select id="youthTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><div class="field"><label for="youthTypeSelect">분류</label><select id="youthTypeSelect"><option value="유스">유스 선수</option><option value="감독">감독</option><option value="코치">코치</option><option value="스태프">스태프</option><option value="">전체 보기</option></select></div><button class="action" id="youthRosterBtn" type="button">명단 보기</button></div><div class="field" style="max-width:240px"><label for="youthRosterSort">정렬 기준</label><select id="youthRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="youthRosterList" class="roster-list" style="margin-top:14px"><div class="empty">구단과 분류를 선택하세요.</div></div></div></section>
 <section id="fa" class="hidden"><div class="page-title">FREE AGENT MARKET</div><div class="panel"><div class="section-head"><h2>자유계약 선수</h2><span class="hint">FREE AGENTS</span></div><p class="hint">구단에서 방출된 선수들이 이곳에 표시됩니다. 로그인한 구단은 FA 선수를 영입할 수 있습니다.</p><div id="faRosterList" class="roster-list"><div class="empty">FA 명단을 불러오는 중입니다.</div></div></div></section>
@@ -617,18 +654,28 @@ async function setLoggedIn(team){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showMessage(selector,message){document.querySelector(selector).innerHTML='<div class="empty">'+esc(message)+'</div>'}
 function clubLabel(club){return club?.display_name||club?.name||'팀';}
+let fixtureDivision='1부';
 function renderFixtures(){
  const groups=new Map();
  data.fixtures.forEach(m=>{const div=m.division||'리그';const round=m.round_label||'일정 미정';const key=div+'|'+round;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m);});
- const select=document.querySelector('#fixtureRoundSelect'),previous=select.value||'all';
- const sorted=[...groups.keys()].sort((a,b)=>{const [ad,ar]=a.split('|'),[bd,br]=b.split('|');return (ad==='1부'?0:1)-(bd==='1부'?0:1)||parseInt(ar)-parseInt(br);});
- select.innerHTML='<option value="all">전체 라운드</option>'+sorted.map(k=>'<option value="'+esc(k)+'">'+esc(k.replace('|',' · '))+'</option>').join('');
- select.value=sorted.includes(previous)?previous:'all';const chosen=select.value;
- const visible=chosen==='all'?sorted:sorted.filter(k=>k===chosen);const host=document.querySelector('#fixtureList');
+ const select=document.querySelector('#fixtureRoundSelect'),chips=document.querySelector('#fixtureRoundChips'),host=document.querySelector('#fixtureList');
+ const divisions=['1부','2부'].filter(d=>[...groups.keys()].some(k=>k.startsWith(d+'|')));
+ if(!divisions.includes(fixtureDivision))fixtureDivision=divisions[0]||'1부';
+ document.querySelectorAll('[data-fixture-division]').forEach(b=>b.classList.toggle('active',b.dataset.fixtureDivision===fixtureDivision));
+ const rounds=[...groups.keys()].filter(k=>k.startsWith(fixtureDivision+'|')).map(k=>k.split('|')[1]).sort((a,b)=>parseInt(a)-parseInt(b));
+ const previous=select.value;
+ select.innerHTML='<option value="all">전체 라운드</option>'+rounds.map(r=>'<option value="'+esc(r)+'">'+esc(r)+'</option>').join('');
+ select.value=rounds.includes(previous)?previous:(rounds[0]||'all');
+ const chosen=select.value==='all'?'all':select.value;
+ chips.innerHTML='<button type="button" data-fixture-round="all" class="'+(chosen==='all'?'active':'')+'">전체</button>'+rounds.map(r=>'<button type="button" data-fixture-round="'+esc(r)+'" class="'+(chosen===r?'active':'')+'">'+esc(r)+'</button>').join('');
+ const visible=rounds.filter(r=>chosen==='all'||r===chosen);
  if(!data.fixtures.length){host.innerHTML='<div class="empty">등록된 경기 일정이 없습니다.</div>';return;}
- host.innerHTML=visible.map(key=>{const [div,round]=key.split('|'),list=groups.get(key)||[];return '<div class="roster-group"><h3>'+esc(div)+' 리그 · '+esc(round)+' · '+list.length+'경기</h3>'+list.map(m=>'<article class="match"><div><div class="team">'+esc(clubLabel(m.home))+'</div><div class="meta">HOME</div></div><div class="score" style="font-size:13px;letter-spacing:0;color:var(--gold)">VS</div><div class="right"><div class="team">'+esc(clubLabel(m.away))+'</div><div class="meta">AWAY</div></div></article>').join('')+'</div>';}).join('');
+ host.innerHTML=visible.map(round=>{const list=groups.get(fixtureDivision+'|'+round)||[];return '<div class="roster-group"><h3>'+esc(fixtureDivision)+' 리그 · '+esc(round)+' · '+list.length+'경기</h3>'+list.map(m=>'<article class="match"><div><div class="team">'+esc(clubLabel(m.home))+'</div><div class="meta">HOME</div></div><div class="score">VS</div><div class="right"><div class="team">'+esc(clubLabel(m.away))+'</div><div class="meta">AWAY</div></div></article>').join('')+'</div>';}).join('');
 }
 document.querySelector('#fixtureRoundSelect').addEventListener('change',renderFixtures);
+document.querySelectorAll('[data-fixture-division]').forEach(b=>b.addEventListener('click',()=>{fixtureDivision=b.dataset.fixtureDivision;document.querySelector('#fixtureRoundSelect').value='all';renderFixtures();}));
+document.querySelector('#fixtureRoundChips').addEventListener('click',e=>{const b=e.target.closest('[data-fixture-round]');if(!b)return;document.querySelector('#fixtureRoundSelect').value=b.dataset.fixtureRound;renderFixtures();});
+
 function render(){
  document.querySelector('#matches').innerHTML=data.matches.length?data.matches.map(m=>'<article class="match match-clickable" role="button" tabindex="0" data-match-detail="'+esc(m.id)+'" aria-label="'+esc(clubLabel(m.home))+' 대 '+esc(clubLabel(m.away))+' 경기 상세 보기"><div><div class="team">'+esc(clubLabel(m.home))+'</div><div class="meta">'+esc(m.match_date||'')+(m.division==='ARCHIVE'?' · 이전 시즌 기록':'')+'</div></div><div class="score">'+Number(m.home_score)+' : '+Number(m.away_score)+'</div><div class="right"><div class="team">'+esc(clubLabel(m.away))+'</div><div class="meta">'+esc(m.round_label||'')+' · 경기 정보 보기</div></div></article>').join(''):'<div class="empty">등록된 경기 결과가 없습니다.</div>';
  const standings=(division,target)=>{
@@ -694,6 +741,24 @@ async function loadLeague(){
   showMessage('#scorerRows','득점 정보를 불러오지 못했습니다.');
  }
 }
+
+let globalPlayerCache=[];
+async function searchAllLeaguePlayers(){
+ const input=document.querySelector('#globalPlayerSearch'),host=document.querySelector('#globalPlayerSearchResults');
+ const q=(input.value||'').trim().toLocaleLowerCase('ko');
+ if(!q){host.innerHTML='<div class="empty">선수 이름, 구단 또는 포지션을 입력하세요.</div>';return;}
+ host.innerHTML='<div class="empty">전체 구단 선수단을 검색하고 있습니다...</div>';
+ try{
+  if(!globalPlayerCache.length){
+   const lists=await Promise.all((data.teams||[]).map(async club=>{try{const r=await teamRequest('listPublicRoster',{club_id:club.id},'');return (r.roster||[]).filter(p=>p.entry_type==='선수').map(p=>({...p,club_name:clubLabel(club),club_id:club.id}));}catch(e){return []}}));
+   globalPlayerCache=lists.flat();
+  }
+  const found=globalPlayerCache.filter(p=>[p.name,p.club_name,p.position,p.nationality].join(' ').toLocaleLowerCase('ko').includes(q)).slice(0,60);
+  host.innerHTML=found.length?found.map(p=>'<article class="global-player-card">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="" loading="lazy">':'<div class="global-player-photo">PLAYER</div>')+'<div class="global-player-info"><strong>'+esc(p.name)+'</strong><small>'+esc(p.club_name)+' · '+esc(p.position||'포지션 미정')+(p.age?' · '+esc(p.age)+'세':'')+(p.nationality?' · '+esc(p.nationality):'')+'</small></div><div class="global-player-ovr">'+(p.overall?'OVR '+esc(p.overall):'—')+'</div></article>').join(''):'<div class="empty">검색 결과가 없습니다.</div>';
+ }catch(error){host.innerHTML='<div class="empty">선수 검색에 실패했습니다: '+esc(error.message)+'</div>';}
+}
+document.querySelector('#globalPlayerSearchBtn').addEventListener('click',searchAllLeaguePlayers);
+document.querySelector('#globalPlayerSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchAllLeaguePlayers();});
 async function loadPublicRoster(clubId,typeFilter='',target='#publicRosterList'){
  await loadPublicSeasonStats();const host=document.querySelector(target);if(!clubId){showMessage(target,'구단을 선택해 주세요.');return;}
  showMessage(target,'선수단을 불러오는 중입니다.');
