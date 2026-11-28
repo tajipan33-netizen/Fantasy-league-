@@ -103,6 +103,44 @@ header.site-header{padding-top:16px;padding-bottom:12px}
  .admin-event-list{display:grid;gap:10px;margin:10px 0}.admin-event-row{display:grid;grid-template-columns:1fr 1fr 90px 1.2fr auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);background:#171819}.admin-event-row select,.admin-event-row input{width:100%;min-width:0}.admin-event-row .delete-btn{white-space:nowrap}@media(max-width:680px){.admin-event-row{grid-template-columns:1fr 1fr}.admin-event-row .event-note{grid-column:1/-1}.admin-event-row .delete-btn{grid-column:1/-1}}
 /* Transfer market workflow refresh */
 .transfer-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#bdb6a5;font-size:12px;margin-top:22px}.transfer-flow span{padding:8px 11px;border:1px solid #343536;background:#111213}.transfer-flow b{color:var(--gold)}#transfers .market-search-row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;padding:0;border:0;background:transparent}#transferBrowseSearch,#transferBrowseClub{width:100%;min-width:0;min-height:48px;background:#090a0b;border:1px solid #414141;color:#fff;padding:0 13px;font:inherit}.market-player-card{position:relative;flex-wrap:wrap}.market-player-card .market-player-info{flex:1 1 110px}.market-offer-btn{margin-left:auto;padding:9px 12px;background:#d5b775;color:#17130b;border:0;font-weight:850;cursor:pointer}.transfer-inbox{min-width:0}.transfer-inbox-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #333;padding-bottom:12px;margin-bottom:12px}.transfer-inbox-tabs button{border:1px solid #444;background:#101112;color:#bbb;padding:10px 14px;font-weight:750;cursor:pointer}.transfer-inbox-tabs button.active{border-color:#d5b775;background:#292315;color:#f0d89e}.transfer-count{color:#d5b775;font-size:12px;font-weight:800}.transfer-offer{border:1px solid #343536;padding:16px;background:linear-gradient(145deg,#141516,#0e0f10);margin:10px 0}.transfer-offer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.transfer-offer-head h3{font-size:17px;margin:0 0 7px}.transfer-direction{font-size:11px;color:#d5b775;letter-spacing:.08em;font-weight:850}.transfer-offer .transfer-meta{line-height:1.85}.transfer-offer .transfer-actions button{min-width:110px}.transfer-status{padding:6px 9px;border-radius:3px}.market-club-group{margin:24px 0}.market-club-group .section-head{border-bottom:1px solid #343536;padding-bottom:9px}.market-player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.market-player-card{gap:11px}.market-player-card .market-offer-btn{flex-basis:100%;margin:0}.transfer-note{margin-top:12px}@media(max-width:620px){.transfer-flow{gap:6px}.transfer-flow span{font-size:10px;padding:7px}.transfer-flow b{font-size:10px}#transfers .market-search-row{grid-template-columns:1fr}.market-player-grid{grid-template-columns:1fr}.transfer-inbox-tabs button{flex:1;padding:10px 7px;font-size:12px}.transfer-offer-head{display:block}.transfer-offer-head .transfer-status{display:inline-block;margin:5px 0}.transfer-offer{padding:13px}}
+
+/* Transfer market: black / gold / orange player selector */
+#transfers{--gold:#e7c45f;--orange:#f28a32;--market-black:#090a0c}
+#transfers>.panel:first-child,#transfers .available-market,#transfers .transfer-inbox{background:linear-gradient(145deg,#17140e 0%,#0b0c0e 58%,#17100b 100%);border-color:#665022}
+#transfers .market-kicker{color:#f28a32}
+#transfers .market-title,#transfers .available-market h2{color:#f4d477}
+#transfers .market-intro,#transfers .market-copy{color:#c3b99e}
+#transfers .market-actions button,#transfers .transfer-inbox-tabs button{border-color:#8b632e;color:#f0c66c;background:#12100c}
+#transfers .market-actions button:first-child,#transfers .transfer-inbox-tabs button.active{background:linear-gradient(110deg,#a76b20,#e5bd54);color:#171009;border-color:#f2a33a}
+#transfers .transfer-flow span{background:#17130d;border-color:#65471d;color:#e7c45f}
+#transfers .transfer-flow b{color:#f28a32}
+#transferForm{background:linear-gradient(145deg,#17130d,#0b0c0e);border-color:#73501e}
+#transferForm label{color:#f0cf7c}
+#transferForm input,#transferForm select{background:#090a0c;border-color:#65471d;color:#fff}
+#transferForm .action,.market-offer-btn{background:linear-gradient(110deg,#b97624,#f0a33d);color:#160f06;border:1px solid #ffc56a}
+#transfers .market-search-row input,#transfers .market-search-row select{background:#090a0c;border:1px solid #68491f;color:#fff}
+.market-player-card,.transfer-offer{background:linear-gradient(145deg,#19150e,#0d0e10);border-color:#5a431e}
+.market-player-card .market-player-ovr{color:#f4bd4e}
+.market-club-group .section-head h3{color:#f0cf7c}
+.transfer-status{background:#2b2112;border:1px solid #8a6026;color:#f4c66b}
+.transfer-picker-field{min-width:0}
+#transferPlayerSearch{width:100%;min-height:50px;background:#090a0c;border:1px solid #73501e;color:#fff;padding:0 14px;font:inherit;margin-bottom:12px}
+.transfer-native-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.transfer-player-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:520px;overflow:auto;padding:4px 3px 8px}
+.transfer-pick-card{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;padding:12px;background:linear-gradient(135deg,#17140e,#0d0e10);border:1px solid #3f3522;color:#eee;cursor:pointer}
+.transfer-pick-card.selected{border:2px solid #f28a32;background:linear-gradient(135deg,#33220e,#17130b);box-shadow:0 0 0 1px #8c571e}
+.transfer-pick-card img,.transfer-pick-photo{width:66px;height:76px;flex:0 0 66px;object-fit:cover;background:#25221b;border:1px solid #65502c}
+.transfer-pick-photo{display:grid;place-items:center;color:#e0b95b;font-size:11px;font-weight:900}
+.transfer-pick-copy{min-width:0;flex:1}
+.transfer-pick-copy strong{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere;color:#fff}
+.transfer-pick-copy small{display:block;color:#b8b0a0;font-size:11px;line-height:1.5;margin-top:4px}
+.transfer-pick-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.transfer-pick-stats em{font-style:normal;font-size:11px;color:#f3c35b;background:#29200f;border:1px solid #6b4c20;padding:3px 6px}
+.transfer-selected-player{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #a36b26;background:#20170c;min-height:66px;color:#f5d88c}
+.transfer-selected-player img{width:48px;height:56px;object-fit:cover}
+.transfer-selected-player strong{display:block;color:#fff}
+.transfer-selected-player small{display:block;color:#c4ad7b;margin-top:3px}
+@media(max-width:620px){.transfer-player-picker{grid-template-columns:1fr;max-height:460px}.transfer-pick-card{padding:10px}.transfer-pick-card img,.transfer-pick-photo{width:58px;height:66px;flex-basis:58px}}
 </style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
 html{scroll-behavior:smooth}
@@ -242,7 +280,7 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
   <form id="transferForm" class="transfer-form hidden">
    <div class="field"><label for="transferClubFilter">영입 대상 구단</label><select id="transferClubFilter"><option value="">전체 구단</option></select></div>
    
-   <div class="field wide"><label for="transferPlayerSelect">영입 희망 선수 *</label><select id="transferPlayerSelect" required><option value="">구단을 선택하거나 선수를 검색하세요.</option></select><div class="photo-help">구단별로 구분된 선수 목록에서 선택할 수 있습니다.</div></div>
+   <div class="field wide transfer-picker-field"><label for="transferPlayerSearch">영입 희망 선수 선택 *</label><input id="transferPlayerSearch" type="search" placeholder="선수 이름·포지션 검색"><select id="transferPlayerSelect" class="transfer-native-select" required aria-label="선택된 선수"><option value="">선수를 선택하세요.</option></select><div id="transferPlayerCards" class="transfer-player-picker"><div class="empty">구단을 선택하면 선수가 표시됩니다.</div></div><div id="transferSelectedPlayer" class="transfer-selected-player"><span>선택된 선수 없음</span></div></div>
    <div class="field"><label for="transferFee">제안 이적료 (M) *</label><input id="transferFee" type="number" min="0" max="999999999" step="0.01" value="1" required></div>
    <div class="field"><label>제안 구단</label><input id="transferBuyerName" disabled value="로그인 후 표시"></div>
    <div class="field wide"><label for="transferMessage">제안 메시지 / 조건</label><input id="transferMessage" maxlength="500" placeholder="선수에게 전달할 제안 내용 (선택)"></div>
@@ -759,23 +797,25 @@ const transferStatusText={pending_seller:'상대 구단 검토 중',pending_admi
 function moneyText(value){return Number(value||0).toLocaleString('ko-KR',{maximumFractionDigits:2})+'M'}
 function transferStatusBadge(status){return '<span class="transfer-status">'+esc(transferStatusText[status]||status)+'</span>'}
 function renderTransferPlayerOptions(){
- const clubFilter=document.querySelector('#transferClubFilter');
- const select=document.querySelector('#transferPlayerSelect');
+ const clubFilter=document.querySelector('#transferClubFilter'),select=document.querySelector('#transferPlayerSelect');
  if(!clubFilter||!select)return;
- const selectedClub=clubFilter.value;
+ const selectedClub=clubFilter.value,query=(document.querySelector('#transferPlayerSearch')?.value||'').trim().toLocaleLowerCase('ko');
  const eligible=transferPlayers.filter(p=>!currentClubId||p.club_id!==currentClubId);
- const filtered=eligible.filter(p=>!selectedClub||p.club_id===selectedClub).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko'));
- const groups=new Map();
- filtered.forEach(p=>{
-  const clubId=p.club_id||'unknown';
-  const clubName=p.club?.name||'소속 미상';
-  if(!groups.has(clubId))groups.set(clubId,{name:clubName,players:[]});
-  groups.get(clubId).players.push(p);
- });
+ const filtered=eligible.filter(p=>(!selectedClub||p.club_id===selectedClub)&&(!query||[p.name,p.position,p.nationality,p.club?.name].join(' ').toLocaleLowerCase('ko').includes(query))).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko'));
  const previous=select.value;
- select.innerHTML='<option value="">선수를 선택하세요 ('+filtered.length+'명)</option>'+[...groups.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name,'ko')).map(([id,g])=>'<optgroup label="'+esc(g.name)+' · '+g.players.length+'명">'+g.players.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+esc(p.position||'포지션 미정')+(p.overall?' · OVR '+esc(p.overall):'')+'</option>').join('')+'</optgroup>').join('');
+ select.innerHTML='<option value="">선수를 선택하세요.</option>'+filtered.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+esc(p.position||'포지션 미정')+(p.overall?' · OVR '+esc(p.overall):'')+'</option>').join('');
  if(filtered.some(p=>p.id===previous))select.value=previous;
- if(!filtered.length)select.innerHTML='<option value="">등록된 선수가 없습니다.</option>';
+ const host=document.querySelector('#transferPlayerCards');
+ if(!filtered.length){host.innerHTML='<div class="empty">조건에 맞는 선수가 없습니다.</div>';renderTransferSelectedPlayer();return;}
+ host.innerHTML=filtered.map(p=>'<button type="button" class="transfer-pick-card '+(p.id===select.value?'selected':'')+'" data-pick-player="'+esc(p.id)+'">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="" loading="lazy">':'<span class="transfer-pick-photo">PLAYER</span>')+'<span class="transfer-pick-copy"><strong>'+esc(p.name)+'</strong><small>'+esc(p.club?.name||'소속 미상')+' · '+esc(p.position||'포지션 미정')+'</small><span class="transfer-pick-stats">'+(p.overall?'<em>OVR '+esc(p.overall)+'</em>':'')+(p.age?'<em>'+esc(p.age)+'세</em>':'')+(p.nationality?'<em>'+esc(p.nationality)+'</em>':'')+(p.market_value_eur!=null?'<em>'+formatMarketValue(p.market_value_eur)+'</em>':'')+'</span></span></button>').join('');
+ renderTransferSelectedPlayer();
+}
+function renderTransferSelectedPlayer(){
+ const host=document.querySelector('#transferSelectedPlayer'),id=document.querySelector('#transferPlayerSelect')?.value;
+ if(!host)return;
+ const p=transferPlayers.find(x=>x.id===id);
+ if(!p){host.innerHTML='<span>선택된 선수 없음 · 위 선수 카드를 눌러 선택하세요.</span>';return;}
+ host.innerHTML=(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'<span class="transfer-pick-photo">PLAYER</span>')+'<div><strong>'+esc(p.name)+' 선택 완료</strong><small>'+esc(p.club?.name||'소속 미상')+' · '+esc(p.position||'포지션 미정')+(p.overall?' · OVR '+esc(p.overall):'')+(p.age?' · '+esc(p.age)+'세':'')+'</small></div>';
 }
 function renderTransferBrowseResults(){
  const host=document.querySelector('#transferBrowseResults');if(!host)return;
@@ -817,6 +857,9 @@ async function loadTransferMarket(){
 document.querySelector('#transferBrowseJump').addEventListener('click',()=>document.querySelector('.available-market').scrollIntoView({behavior:'smooth'}));
 document.querySelector('#transferHistoryJump').addEventListener('click',()=>document.querySelector('#transferHistory').scrollIntoView({behavior:'smooth'}));
 document.querySelector('#transferClubFilter').addEventListener('change',renderTransferPlayerOptions);
+document.querySelector('#transferPlayerSearch').addEventListener('input',renderTransferPlayerOptions);
+document.querySelector('#transferPlayerCards').addEventListener('click',e=>{const card=e.target.closest('[data-pick-player]');if(!card)return;document.querySelector('#transferPlayerSelect').value=card.dataset.pickPlayer;document.querySelectorAll('.transfer-pick-card').forEach(x=>x.classList.toggle('selected',x===card));renderTransferSelectedPlayer();});
+document.querySelector('#transferPlayerSelect').addEventListener('change',()=>{document.querySelectorAll('.transfer-pick-card').forEach(x=>x.classList.toggle('selected',x.dataset.pickPlayer===document.querySelector('#transferPlayerSelect').value));renderTransferSelectedPlayer();});
 document.querySelector('#transferBrowseSearch').addEventListener('input',renderTransferBrowseResults);
 document.querySelector('#transferBrowseClub').addEventListener('change',renderTransferBrowseResults);
 document.querySelector('.transfer-inbox-tabs').addEventListener('click',e=>{const btn=e.target.closest('[data-offer-filter]');if(!btn)return;transferOfferFilter=btn.dataset.offerFilter;document.querySelectorAll('[data-offer-filter]').forEach(x=>x.classList.toggle('active',x===btn));renderClubTransferOffers();});
