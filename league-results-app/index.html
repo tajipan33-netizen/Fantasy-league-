@@ -295,6 +295,44 @@ html body .section-head h2,html body .page-title,html body .hero-kicker,html bod
 .global-player-info small{display:block;color:#aaa!important;line-height:1.5;margin-top:4px}
 .global-player-ovr{color:#d8b45c!important;font-weight:900;white-space:nowrap;font-size:12px}
 @media(max-width:600px){.site-header{padding:14px 16px!important}.brand-mark{font-size:14px}.single-row-nav .tab{padding:12px 13px!important;font-size:13px!important}.fotmob-fixtures{margin-left:-4px;margin-right:-4px}.fixture-round-chips button{padding:9px 13px!important}#fixtureList .match{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)!important;gap:6px!important;padding:17px 7px!important}#fixtureList .match .team{font-size:12px!important}.global-player-card{gap:9px;padding:10px}.global-player-card img,.global-player-photo{width:50px;height:58px;flex-basis:50px}.player-search-box button{padding:0 13px}}
+
+/* Compact FotMob-style results and standings */
+.home-news{background:#111214!important;border:1px solid #303034!important;border-radius:16px!important;padding:18px!important}
+.home-news>.section-head{margin-bottom:6px!important}
+.home-news>.section-head h2{font-size:20px!important;letter-spacing:-.02em}
+#matches{display:flex;flex-direction:column}
+.result-row{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:4px 8px;padding:13px 2px!important;margin:0!important;min-height:66px;border:0!important;border-bottom:1px solid #353539!important;border-radius:0!important;background:transparent!important;cursor:pointer}
+.result-row:last-child{border-bottom:0!important}
+.result-team{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:750;line-height:1.25}
+.result-team span:not(.club-crest-fallback){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-team.away-team{justify-content:flex-end;text-align:right}
+.club-crest-mini,.club-crest-fallback{width:27px;height:27px;flex:0 0 27px;object-fit:contain;border-radius:50%}
+.club-crest-fallback{display:grid;place-items:center;background:#292929;color:#d8b45c!important;font-size:11px}
+.result-score{text-align:center;white-space:nowrap;font-size:19px;font-weight:900;letter-spacing:.04em;color:#fff}
+.result-score i{font-style:normal;color:#d8b45c}
+.result-meta{grid-column:1/-1;text-align:center;color:#85858d!important;font-size:10px;line-height:1.2;margin-top:2px}
+.result-meta span{color:#aaa!important}
+.result-row:active{background:#1a1a1d!important}
+.table-wrap{overflow:visible!important}
+#standings1,#standings2{width:100%!important;min-width:0!important;table-layout:auto}
+#standings1 th,#standings1 td,#standings2 th,#standings2 td{padding:9px 4px!important;font-size:11px!important;text-align:center;white-space:nowrap}
+#standings1 th:first-child,#standings2 th:first-child{text-align:center}
+#standings1 .table-rank,#standings2 .table-rank{width:22px;color:#aaa;font-weight:800}
+#standings1 .table-club,#standings2 .table-club{display:flex;align-items:center;gap:6px;text-align:left!important;font-size:11px!important;font-weight:750;max-width:130px;overflow:hidden}
+#standings1 .table-club span:last-child,#standings2 .table-club span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#standings1 .club-crest-mini,#standings2 .club-crest-mini,#standings1 .club-crest-fallback,#standings2 .club-crest-fallback{width:20px;height:20px;flex-basis:20px}
+#standings1 .table-points,#standings2 .table-points{color:#d8b45c!important;font-weight:900}
+@media(max-width:600px){
+ .home-news{padding:14px!important;margin-left:-4px;margin-right:-4px}
+ .result-row{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:3px 5px;padding:12px 0!important;min-height:61px}
+ .result-team{font-size:11px;gap:5px}
+ .club-crest-mini,.club-crest-fallback{width:22px;height:22px;flex-basis:22px}
+ .result-score{font-size:17px}
+ .result-meta{font-size:9px}
+ #standings1 th,#standings1 td,#standings2 th,#standings2 td{padding:8px 2px!important;font-size:10px!important}
+ #standings1 .table-club,#standings2 .table-club{max-width:112px;font-size:10px!important;gap:4px}
+ #standings1 .club-crest-mini,#standings2 .club-crest-mini,#standings1 .club-crest-fallback,#standings2 .club-crest-fallback{width:17px;height:17px;flex-basis:17px}
+}
 </style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
 html{scroll-behavior:smooth}
@@ -677,12 +715,13 @@ document.querySelectorAll('[data-fixture-division]').forEach(b=>b.addEventListen
 document.querySelector('#fixtureRoundChips').addEventListener('click',e=>{const b=e.target.closest('[data-fixture-round]');if(!b)return;document.querySelector('#fixtureRoundSelect').value=b.dataset.fixtureRound;renderFixtures();});
 
 function render(){
- document.querySelector('#matches').innerHTML=data.matches.length?data.matches.map(m=>'<article class="match match-clickable" role="button" tabindex="0" data-match-detail="'+esc(m.id)+'" aria-label="'+esc(clubLabel(m.home))+' 대 '+esc(clubLabel(m.away))+' 경기 상세 보기"><div><div class="team">'+esc(clubLabel(m.home))+'</div><div class="meta">'+esc(m.match_date||'')+(m.division==='ARCHIVE'?' · 이전 시즌 기록':'')+'</div></div><div class="score">'+Number(m.home_score)+' : '+Number(m.away_score)+'</div><div class="right"><div class="team">'+esc(clubLabel(m.away))+'</div><div class="meta">'+esc(m.round_label||'')+' · 경기 정보 보기</div></div></article>').join(''):'<div class="empty">등록된 경기 결과가 없습니다.</div>';
+ const crest=club=>club?.logo_url?'<img class="club-crest-mini" src="'+esc(club.logo_url)+'" alt="" loading="lazy">':'<span class="club-crest-fallback">'+esc((clubLabel(club)||'팀').slice(0,1))+'</span>';
+ document.querySelector('#matches').innerHTML=data.matches.length?data.matches.map(m=>'<article class="result-row match-clickable" role="button" tabindex="0" data-match-detail="'+esc(m.id)+'" aria-label="'+esc(clubLabel(m.home))+' 대 '+esc(clubLabel(m.away))+' 경기 상세 보기"><div class="result-team home-team">'+crest(m.home)+'<span>'+esc(clubLabel(m.home))+'</span></div><div class="result-score">'+Number(m.home_score)+' <i>:</i> '+Number(m.away_score)+'</div><div class="result-team away-team"><span>'+esc(clubLabel(m.away))+'</span>'+crest(m.away)+'</div><div class="result-meta">'+esc(m.round_label||'')+(m.division==='ARCHIVE'?' · 이전 시즌':'')+' <span>· 경기 정보 보기 ›</span></div></article>').join(''):'<div class="empty">등록된 경기 결과가 없습니다.</div>';
  const standings=(division,target)=>{
   const stats=new Map(data.teams.filter(t=>t.division===division).map(t=>[t.id,{...t,played:0,w:0,d:0,l:0,gf:0,ga:0,points:0}]));
-  data.matches.filter(m=>m.division===division).forEach(m=>{const h=stats.get(m.home_club_id),a=stats.get(m.away_club_id);if(!h||!a||m.home_score===null||m.away_score===null)return;const hs=Number(m.home_score),as=Number(m.away_score);h.played++;a.played++;h.gf+=hs;h.ga+=as;a.gf+=as;a.ga+=hs;if(hs>as){h.w++;h.points+=3;a.l++;}else if(hs<as){a.w++;a.points+=3;h.l++;}else{h.d++;a.d++;h.points++;a.points++;}});
+  data.matches.filter(m=>m.division===division).forEach(m=>{const home=stats.get(m.home_club_id),away=stats.get(m.away_club_id);if(!home||!away||m.home_score===null||m.away_score===null)return;const hs=Number(m.home_score),as=Number(m.away_score);home.played++;away.played++;home.gf+=hs;home.ga+=as;away.gf+=as;away.ga+=hs;if(hs>as){home.w++;home.points+=3;away.l++;}else if(hs<as){away.w++;away.points+=3;home.l++;}else{home.d++;away.d++;home.points++;away.points++;}});
   const sorted=[...stats.values()].map(t=>({...t,gd:t.gf-t.ga})).sort((a,b)=>b.points-a.points||b.gd-a.gd||b.gf-a.gf||a.sort_order-b.sort_order);
-  document.querySelector(target).innerHTML=sorted.map((t,i)=>'<tr><td class="club"><span class="rank">'+(i+1)+'</span>　'+esc(clubLabel(t))+'</td><td>'+t.played+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+(t.gd>0?'+':'')+t.gd+'</td><td class="top"><b>'+t.points+'</b></td></tr>').join('');
+  document.querySelector(target).innerHTML=sorted.map((t,i)=>'<tr><td class="table-rank">'+(i+1)+'</td><td class="table-club">'+crest(t)+'<span>'+esc(clubLabel(t))+'</span></td><td>'+t.played+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+(t.gd>0?'+':'')+t.gd+'</td><td class="table-points"><b>'+t.points+'</b></td></tr>').join('');
  };
  standings('1부','#standings1');standings('2부','#standings2');
  document.querySelector('#scorerRows').innerHTML=data.scorers.length?data.scorers.map((p,i)=>'<tr><td class="club"><span class="rank">'+(i+1)+'</span>　'+esc(p.player_name)+'</td><td>'+esc(p.club_name)+'</td><td class="top"><b>'+p.goals+'</b></td></tr>').join(''):'<tr><td colspan="3" class="empty">등록된 득점 기록이 없습니다.</td></tr>';
@@ -717,8 +756,8 @@ async function loadLeague(){
  try{
   const [clubRes,matchRes,fixtureRes]=await Promise.all([
    db.from('spfl_clubs').select('id,name,display_name,division,logo_url,sort_order,funds,main_sponsor,secondary_sponsor').order('sort_order'),
-   db.from('spfl_matches').select('id,match_date,round_label,division,home_club_id,away_club_id,home_score,away_score,venue,status,home:spfl_clubs!spfl_matches_home_club_id_fkey(name,display_name),away:spfl_clubs!spfl_matches_away_club_id_fkey(name,display_name)').eq('status','finished').order('match_date',{ascending:false}),
-   db.from('spfl_matches').select('id,match_date,round_label,division,home_club_id,away_club_id,venue,status,home:spfl_clubs!spfl_matches_home_club_id_fkey(name,display_name),away:spfl_clubs!spfl_matches_away_club_id_fkey(name,display_name)').eq('status','scheduled').order('round_label',{ascending:true})
+   db.from('spfl_matches').select('id,match_date,round_label,division,home_club_id,away_club_id,home_score,away_score,venue,status,home:spfl_clubs!spfl_matches_home_club_id_fkey(name,display_name,logo_url),away:spfl_clubs!spfl_matches_away_club_id_fkey(name,display_name,logo_url)').eq('status','finished').order('match_date',{ascending:false}),
+   db.from('spfl_matches').select('id,match_date,round_label,division,home_club_id,away_club_id,venue,status,home:spfl_clubs!spfl_matches_home_club_id_fkey(name,display_name,logo_url),away:spfl_clubs!spfl_matches_away_club_id_fkey(name,display_name,logo_url)').eq('status','scheduled').order('round_label',{ascending:true})
   ]);
   if(clubRes.error)throw clubRes.error;if(matchRes.error)throw matchRes.error;if(fixtureRes.error)throw fixtureRes.error;
   data.teams=clubRes.data||[];data.matches=matchRes.data||[];data.fixtures=fixtureRes.data||[];renderFixtures();
