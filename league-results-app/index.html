@@ -141,6 +141,58 @@ header.site-header{padding-top:16px;padding-bottom:12px}
 .transfer-selected-player strong{display:block;color:#fff}
 .transfer-selected-player small{display:block;color:#c4ad7b;margin-top:3px}
 @media(max-width:620px){.transfer-player-picker{grid-template-columns:1fr;max-height:460px}.transfer-pick-card{padding:10px}.transfer-pick-card img,.transfer-pick-photo{width:58px;height:66px;flex-basis:58px}}
+
+/* SUPER LEAGUE global identity: gold / deep red / black */
+:root{
+ --bg:#080809!important;--panel:#111012!important;--line:#382629!important;
+ --muted:#b3a6a3!important;--gold:#e2bd63!important;--purple:#8f202c!important;
+ --market-black:#080809;--deep-red:#4a0d18;--red:#8f1d2c;--warm-gold:#e2bd63;
+ color-scheme:dark;
+}
+html,body{background:#080809!important;color:#f5eee5!important}
+body{background:radial-gradient(ellipse at 50% -15%,#381018 0%,#160b0e 36%,#080809 75%)!important}
+header.site-header{background:linear-gradient(110deg,#080809 0%,#21090f 58%,#080809 100%)!important;border-bottom:1px solid #6b2831!important}
+.brand-mark{border-color:#e2bd63!important;color:#e2bd63!important;box-shadow:0 0 24px #8f1d2c22}
+.eyebrow,.rank,.top,.person-type,.roster-group h3{color:#e2bd63!important}
+.tabs{background:#100b0d!important;border-color:#4a2027!important}
+.tab{background:#100b0d!important;color:#d2c3bc!important;border-color:#392126!important}
+.tab.active{background:linear-gradient(110deg,#5a101c,#8e1d2b)!important;color:#f5d98e!important;border-bottom-color:#e2bd63!important}
+.panel,.person-card,.public-person-card,.transfer-offer,.club-tile,.news-card,.admin-manage-pane,.modal-content{
+ background:linear-gradient(145deg,#1b1114 0%,#100d0f 62%,#0a0a0b 100%)!important;
+ border-color:#48252c!important;color:#f5eee5!important;
+}
+.section-head{border-color:#48252c}
+.section-head h2,.page-title,.hero-copy h2{color:#f0d38a!important}
+.page-title{border-bottom-color:#762532!important}
+.home-hero{background:#0a090a!important;border-color:#63212d!important}
+.hero-image-space{background:linear-gradient(145deg,#1b0a0f,#080809)!important}
+.hero-kicker,.hero-link{color:#e2bd63!important}
+.hero-copy{background:linear-gradient(180deg,transparent,#090809 12%)!important}
+.match,th,td,.section-head{border-color:#3b2529!important}
+.action,.header-login,button.primary,.submit-row button,.roster-form button[type=submit]{
+ background:linear-gradient(110deg,#9b2634,#e2bd63)!important;color:#140d0d!important;
+ border:1px solid #d6a94d!important;font-weight:850
+}
+.header-admin{background:#1a0d11!important;color:#e6c978!important;border-color:#8a3440!important}
+button:not(.delete-btn):not(.tab):not(.header-admin):not(.header-login):not(.market-offer-btn):not(.transfer-pick-card){
+ accent-color:#e2bd63
+}
+input,select,textarea{background:#0a090a!important;border-color:#563039!important;color:#f7eee7!important}
+input:focus,select:focus,textarea:focus{outline:1px solid #e2bd63!important;border-color:#e2bd63!important}
+.field label,label{color:#d2b66f}
+.person-photo,.person-photo-placeholder,.photo-preview{border-color:#60313a!important;background:#241216!important}
+.person-photo-placeholder{color:#d5b66a!important}
+.delete-btn{background:#260c12!important;border-color:#8d2b3a!important;color:#f0a7a9!important}
+.transfer-status,.badge,.status-badge{background:#321018!important;border-color:#9a3946!important;color:#f0ce79!important}
+.admin-panel{background:linear-gradient(145deg,#351018,#120c0e)!important;border-color:#a07835!important}
+.admin-manage-nav .action.active{background:linear-gradient(110deg,#8f1d2c,#e2bd63)!important;color:#140d0d!important}
+table th{background:#1b0e12!important;color:#e2bd63!important}
+table tr:hover td,.person-card:hover,.club-tile:hover{background-color:#251116!important}
+footer{background:#080809;color:#9c8585}
+a{color:#e5c36d}
+hr,.divider{border-color:#48252c!important}
+.empty{color:#b5a2a1}
+@media(max-width:620px){.tabs{background:#100b0d!important}}
 </style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
 html{scroll-behavior:smooth}
