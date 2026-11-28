@@ -100,7 +100,10 @@ header.site-header{padding-top:16px;padding-bottom:12px}
 .tabs>.tab{flex:1 1 auto;min-width:max-content;text-align:center;justify-content:center;padding:12px 13px}
 .tabs>a.tab{color:#bdbbc9}
 @media(max-width:520px){.tabs{gap:5px;margin:14px 0 18px}.tabs>.tab{flex:1 1 calc(33.333% - 5px);min-width:0;padding:11px 7px;font-size:12px}.tabs>.tab[data-tab="ea-ratings"],.tabs>a.tab{flex:1 1 calc(50% - 5px)}}
- .admin-event-list{display:grid;gap:10px;margin:10px 0}.admin-event-row{display:grid;grid-template-columns:1fr 1fr 90px 1.2fr auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);background:#171819}.admin-event-row select,.admin-event-row input{width:100%;min-width:0}.admin-event-row .delete-btn{white-space:nowrap}@media(max-width:680px){.admin-event-row{grid-template-columns:1fr 1fr}.admin-event-row .event-note{grid-column:1/-1}.admin-event-row .delete-btn{grid-column:1/-1}}</style><style id="ftma-editorial-theme">
+ .admin-event-list{display:grid;gap:10px;margin:10px 0}.admin-event-row{display:grid;grid-template-columns:1fr 1fr 90px 1.2fr auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);background:#171819}.admin-event-row select,.admin-event-row input{width:100%;min-width:0}.admin-event-row .delete-btn{white-space:nowrap}@media(max-width:680px){.admin-event-row{grid-template-columns:1fr 1fr}.admin-event-row .event-note{grid-column:1/-1}.admin-event-row .delete-btn{grid-column:1/-1}}
+/* Transfer market workflow refresh */
+.transfer-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#bdb6a5;font-size:12px;margin-top:22px}.transfer-flow span{padding:8px 11px;border:1px solid #343536;background:#111213}.transfer-flow b{color:var(--gold)}#transfers .market-search-row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;padding:0;border:0;background:transparent}#transferBrowseSearch,#transferBrowseClub{width:100%;min-width:0;min-height:48px;background:#090a0b;border:1px solid #414141;color:#fff;padding:0 13px;font:inherit}.market-player-card{position:relative;flex-wrap:wrap}.market-player-card .market-player-info{flex:1 1 110px}.market-offer-btn{margin-left:auto;padding:9px 12px;background:#d5b775;color:#17130b;border:0;font-weight:850;cursor:pointer}.transfer-inbox{min-width:0}.transfer-inbox-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #333;padding-bottom:12px;margin-bottom:12px}.transfer-inbox-tabs button{border:1px solid #444;background:#101112;color:#bbb;padding:10px 14px;font-weight:750;cursor:pointer}.transfer-inbox-tabs button.active{border-color:#d5b775;background:#292315;color:#f0d89e}.transfer-count{color:#d5b775;font-size:12px;font-weight:800}.transfer-offer{border:1px solid #343536;padding:16px;background:linear-gradient(145deg,#141516,#0e0f10);margin:10px 0}.transfer-offer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.transfer-offer-head h3{font-size:17px;margin:0 0 7px}.transfer-direction{font-size:11px;color:#d5b775;letter-spacing:.08em;font-weight:850}.transfer-offer .transfer-meta{line-height:1.85}.transfer-offer .transfer-actions button{min-width:110px}.transfer-status{padding:6px 9px;border-radius:3px}.market-club-group{margin:24px 0}.market-club-group .section-head{border-bottom:1px solid #343536;padding-bottom:9px}.market-player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.market-player-card{gap:11px}.market-player-card .market-offer-btn{flex-basis:100%;margin:0}.transfer-note{margin-top:12px}@media(max-width:620px){.transfer-flow{gap:6px}.transfer-flow span{font-size:10px;padding:7px}.transfer-flow b{font-size:10px}#transfers .market-search-row{grid-template-columns:1fr}.market-player-grid{grid-template-columns:1fr}.transfer-inbox-tabs button{flex:1;padding:10px 7px;font-size:12px}.transfer-offer-head{display:block}.transfer-offer-head .transfer-status{display:inline-block;margin:5px 0}.transfer-offer{padding:13px}}
+</style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
 html{scroll-behavior:smooth}
 body{background:#090a0b;color:var(--cream);font-family:Inter,"Noto Sans KR",system-ui,-apple-system,sans-serif;letter-spacing:-.015em}
@@ -234,7 +237,7 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 <section id="fa" class="hidden"><div class="page-title">FREE AGENT MARKET</div><div class="panel"><div class="section-head"><h2>자유계약 선수</h2><span class="hint">FREE AGENTS</span></div><p class="hint">구단에서 방출된 선수들이 이곳에 표시됩니다. 로그인한 구단은 FA 선수를 영입할 수 있습니다.</p><div id="faRosterList" class="roster-list"><div class="empty">FA 명단을 불러오는 중입니다.</div></div></div></section>
 <section id="transfers" class="hidden">
  <div class="panel">
-  <div class="market-kicker">SUPER LEAGUE · TRANSFER MARKET</div><h1 class="market-title">이적시장</h1><p class="market-intro">슈퍼리그에 등록된 선수와 공식 이적 기록을 확인하세요. 구단 로그인 후 원하는 선수에게 정식 영입 제안을 보낼 수 있습니다.</p><div class="market-actions"><button type="button" id="transferHistoryJump">이적 기록 보기 →</button><button type="button" id="transferBrowseJump">전체 선수 검색 →</button></div>
+  <div class="market-kicker">SUPER LEAGUE · TRANSFER MARKET</div><h1 class="market-title">이적시장</h1><p class="market-intro">슈퍼리그에 등록된 선수와 공식 이적 기록을 확인하세요. 구단 로그인 후 원하는 선수에게 정식 영입 제안을 보낼 수 있습니다.</p><div class="market-actions"><button type="button" id="transferBrowseJump">① 선수 찾기</button><button type="button" id="transferHistoryJump">② 공식 이적 기록</button></div><div class="transfer-flow"><span>선수 선택</span><b>→</b><span>이적료 제안</span><b>→</b><span>상대 구단 승낙</span><b>→</b><span>관리자 최종 승인</span></div>
   <div id="transferLoginHint" class="empty">이적 제안을 보내거나 받은 제안에 응답하려면 먼저 구단 로그인을 해주세요.</div>
   <form id="transferForm" class="transfer-form hidden">
    <div class="field"><label for="transferClubFilter">영입 대상 구단</label><select id="transferClubFilter"><option value="">전체 구단</option></select></div>
@@ -247,9 +250,9 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
    <div class="login-status wide" id="transferFormStatus">선수를 선택하고 이적료를 제시하세요.</div>
   </form>
  </div>
- <section class="available-market"><div class="market-kicker">AVAILABLE PLAYERS</div><h2>시장 등록 선수</h2><p class="market-copy">현재 슈퍼리그에 등록된 전체 선수 목록입니다. 검색 없이 모든 선수를 한 번에 확인할 수 있습니다. 로그인한 구단은 선수에게 이적 제안을 보낼 수 있습니다.</p><div id="transferBrowseCount" class="market-copy">등록된 전체 선수를 불러오는 중입니다.</div><div id="transferBrowseResults"><div class="empty">이적시장 선수를 불러오는 중입니다.</div></div></section>
+ <section class="available-market"><div class="market-kicker">AVAILABLE PLAYERS</div><h2>시장 등록 선수</h2><p class="market-copy">현재 슈퍼리그에 등록된 전체 선수 목록입니다. 검색 없이 모든 선수를 한 번에 확인할 수 있습니다. 로그인한 구단은 선수에게 이적 제안을 보낼 수 있습니다.</p><div id="transferBrowseCount" class="market-copy">등록된 전체 선수를 불러오는 중입니다.</div><div class="market-search-row"><input id="transferBrowseSearch" type="search" placeholder="선수명·구단명·포지션 검색"><select id="transferBrowseClub"><option value="">전체 구단</option></select></div><div id="transferBrowseResults"><div class="empty">이적시장 선수를 불러오는 중입니다.</div></div></section>
  <div class="transfer-grid">
-  <div class="panel"><div class="section-head"><h2>받은 제안 / 보낸 제안</h2><span class="hint">CLUB OFFERS</span></div><div id="clubTransferOffers"><div class="empty">구단 로그인 후 확인할 수 있습니다.</div></div></div>
+  <div class="panel transfer-inbox"><div class="section-head"><div><h2>구단 협상함</h2><span class="hint">INCOMING & OUTGOING OFFERS</span></div><span id="transferOfferCount" class="transfer-count">0건</span></div><div class="transfer-inbox-tabs"><button type="button" class="active" data-offer-filter="incoming">받은 제안 <span id="incomingOfferCount">0</span></button><button type="button" data-offer-filter="outgoing">보낸 제안 <span id="outgoingOfferCount">0</span></button><button type="button" data-offer-filter="all">전체 내역</button></div><div id="clubTransferOffers"><div class="empty">구단 로그인 후 확인할 수 있습니다.</div></div></div>
   <div class="panel"><div class="section-head"><h2>관리자 승인 센터</h2><span class="hint">ADMIN APPROVAL</span></div>
    <div id="adminLoginBox">
     <p class="hint">상대 구단이 수락한 제안은 관리자 최종 승인이 필요합니다.</p>
@@ -752,7 +755,7 @@ document.querySelector('#rosterList').addEventListener('click',async e=>{
 let adminSession=sessionStorage.getItem('spfl_admin_session')||'';
 let transferPlayers=[];
 let transferOffers=[];
-const transferStatusText={pending_seller:'상대 구단 응답 대기',pending_admin:'관리자 승인 대기',completed:'이적 완료',rejected_seller:'상대 구단 거절',rejected_admin:'관리자 거절',closed_player_transferred:'다른 이적으로 종료'};
+const transferStatusText={pending_seller:'상대 구단 검토 중',pending_admin:'구단 승낙 · 관리자 승인 대기',completed:'이적 완료',rejected_seller:'상대 구단 거절',rejected_admin:'관리자 거절',closed_player_transferred:'다른 이적으로 종료'};
 function moneyText(value){return Number(value||0).toLocaleString('ko-KR',{maximumFractionDigits:2})+'M'}
 function transferStatusBadge(status){return '<span class="transfer-status">'+esc(transferStatusText[status]||status)+'</span>'}
 function renderTransferPlayerOptions(){
@@ -776,20 +779,18 @@ function renderTransferPlayerOptions(){
 }
 function renderTransferBrowseResults(){
  const host=document.querySelector('#transferBrowseResults');if(!host)return;
- const items=[...transferPlayers].sort((a,b)=>{
-  const club=String(a.club?.name||'소속 미상').localeCompare(String(b.club?.name||'소속 미상'),'ko');
-  return club||String(a.name||'').localeCompare(String(b.name||''),'ko');
- });
+ const query=(document.querySelector('#transferBrowseSearch')?.value||'').trim().toLocaleLowerCase('ko');
+ const clubId=document.querySelector('#transferBrowseClub')?.value||'';
+ const items=[...transferPlayers].filter(p=>{
+  const hay=[p.name,p.club?.name,p.position,p.nationality].join(' ').toLocaleLowerCase('ko');
+  return (!query||hay.includes(query))&&(!clubId||p.club_id===clubId);
+ }).sort((a,b)=>String(a.club?.name||'').localeCompare(String(b.club?.name||''),'ko')||String(a.name||'').localeCompare(String(b.name||''),'ko'));
  const count=document.querySelector('#transferBrowseCount');
- if(count)count.textContent='현재 등록 선수 '+items.length+'명 · 전체 선수 표시 중';
- if(!items.length){host.innerHTML='<div class="empty">아직 등록된 선수가 없습니다.</div>';return;}
+ if(count)count.textContent='검색 결과 '+items.length+'명 · 전체 선수 '+transferPlayers.length+'명';
+ if(!items.length){host.innerHTML='<div class="empty">조건에 맞는 선수가 없습니다.</div>';return;}
  const groups=new Map();
- items.forEach(p=>{
-  const key=p.club_id||'unknown';
-  if(!groups.has(key))groups.set(key,{name:p.club?.name||'소속 미상',players:[]});
-  groups.get(key).players.push(p);
- });
- host.innerHTML=[...groups.entries()].map(([id,g])=>'<section class="market-club-group"><div class="section-head"><h3>'+esc(g.name)+'</h3><span class="hint">'+g.players.length+'명</span></div><div class="market-player-grid">'+g.players.map(p=>'<article class="market-player-card">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="" loading="lazy">':'<div class="person-photo-placeholder">PLAYER</div>')+'<div class="market-player-info"><h3>'+esc(p.name)+'</h3><p>'+esc([p.position||'포지션 미정',p.shirt_number?'#'+p.shirt_number:''].filter(Boolean).join(' · '))+'</p></div><span class="market-player-ovr">'+(p.overall?'OVR '+esc(p.overall):'OVR —')+'<br>'+(p.market_value_eur!=null?formatMarketValue(p.market_value_eur):'가치 미등록')+'</span></article>').join('')+'</div></section>').join('');
+ items.forEach(p=>{const key=p.club_id||'unknown';if(!groups.has(key))groups.set(key,{name:p.club?.name||'소속 미상',players:[]});groups.get(key).players.push(p);});
+ host.innerHTML=[...groups.entries()].map(([id,g])=>'<section class="market-club-group"><div class="section-head"><h3>'+esc(g.name)+'</h3><span class="hint">'+g.players.length+'명</span></div><div class="market-player-grid">'+g.players.map(p=>'<article class="market-player-card">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="" loading="lazy">':'<div class="person-photo-placeholder">PLAYER</div>')+'<div class="market-player-info"><h3>'+esc(p.name)+'</h3><p>'+esc([p.position||'포지션 미정',p.shirt_number?'#'+p.shirt_number:''].filter(Boolean).join(' · '))+'</p></div><span class="market-player-ovr">'+(p.overall?'OVR '+esc(p.overall):'OVR —')+'<br>'+(p.market_value_eur!=null?formatMarketValue(p.market_value_eur):'가치 미등록')+'</span><button type="button" class="market-offer-btn" data-market-offer="'+esc(p.id)+'">이 선수에게 제안하기</button></article>').join('')+'</div></section>').join('');
 }
 async function loadTransferMarket(){
  const playerHost=document.querySelector('#transferBrowseResults'),historyHost=document.querySelector('#transferHistory');
@@ -801,6 +802,7 @@ async function loadTransferMarket(){
   const clubs=new Map();
   transferPlayers.forEach(p=>{if(p.club_id&&p.club?.name)clubs.set(p.club_id,p.club.name);});
   clubFilter.innerHTML='<option value="">전체 구단</option>'+[...clubs.entries()].sort((a,b)=>a[1].localeCompare(b[1],'ko')).map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join('');
+  const browseClub=document.querySelector('#transferBrowseClub');browseClub.innerHTML='<option value="">전체 구단</option>'+[...clubs.entries()].sort((a,b)=>a[1].localeCompare(b[1],'ko')).map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join('');
   if(clubs.has(previousClub))clubFilter.value=previousClub;
   renderTransferPlayerOptions();renderTransferBrowseResults();
  }catch(error){
@@ -815,22 +817,37 @@ async function loadTransferMarket(){
 document.querySelector('#transferBrowseJump').addEventListener('click',()=>document.querySelector('.available-market').scrollIntoView({behavior:'smooth'}));
 document.querySelector('#transferHistoryJump').addEventListener('click',()=>document.querySelector('#transferHistory').scrollIntoView({behavior:'smooth'}));
 document.querySelector('#transferClubFilter').addEventListener('change',renderTransferPlayerOptions);
+document.querySelector('#transferBrowseSearch').addEventListener('input',renderTransferBrowseResults);
+document.querySelector('#transferBrowseClub').addEventListener('change',renderTransferBrowseResults);
+document.querySelector('.transfer-inbox-tabs').addEventListener('click',e=>{const btn=e.target.closest('[data-offer-filter]');if(!btn)return;transferOfferFilter=btn.dataset.offerFilter;document.querySelectorAll('[data-offer-filter]').forEach(x=>x.classList.toggle('active',x===btn));renderClubTransferOffers();});
+document.querySelector('#transferBrowseResults').addEventListener('click',e=>{const btn=e.target.closest('[data-market-offer]');if(!btn)return;if(!teamSession){alert('먼저 구단 로그인을 해주세요.');return;}const player=transferPlayers.find(p=>p.id===btn.dataset.marketOffer);if(!player)return;document.querySelector('#transferClubFilter').value=player.club_id;renderTransferPlayerOptions();document.querySelector('#transferPlayerSelect').value=player.id;document.querySelector('#transferForm').scrollIntoView({behavior:'smooth',block:'center'});document.querySelector('#transferFee').focus();});
 function renderTransferHistory(items){
  const host=document.querySelector('#transferHistory');
  if(!items.length){host.innerHTML='<div class="empty">아직 완료된 이적이 없습니다.</div>';return;}
  host.innerHTML=items.map(t=>'<article class="transfer-offer"><h3>'+esc(t.player_name_snapshot)+'</h3><div class="transfer-meta">'+esc(t.seller?.name||'')+' → '+esc(t.buyer?.name||'')+'<br>'+esc(t.position_snapshot||'')+(t.overall_snapshot?' · OVR '+esc(t.overall_snapshot):'')+' · '+moneyText(t.offered_fee)+'<br>완료: '+esc(t.completed_at?new Date(t.completed_at).toLocaleString('ko-KR'):'')+'</div>'+transferStatusBadge('completed')+'</article>').join('');
 }
+let transferOfferFilter='incoming';
+function renderClubTransferOffers(){
+ const host=document.querySelector('#clubTransferOffers');if(!host)return;
+ const incoming=transferOffers.filter(o=>o.seller_club_id===currentClubId);
+ const outgoing=transferOffers.filter(o=>o.buyer_club_id===currentClubId);
+ const counts={incoming:incoming.length,outgoing:outgoing.length,all:transferOffers.length};
+ document.querySelector('#incomingOfferCount').textContent=counts.incoming;
+ document.querySelector('#outgoingOfferCount').textContent=counts.outgoing;
+ document.querySelector('#transferOfferCount').textContent=counts.all+'건';
+ const items=transferOfferFilter==='incoming'?incoming:transferOfferFilter==='outgoing'?outgoing:transferOffers;
+ if(!items.length){host.innerHTML='<div class="empty">'+(transferOfferFilter==='incoming'?'아직 받은 이적 제안이 없습니다.':transferOfferFilter==='outgoing'?'아직 보낸 이적 제안이 없습니다.':'이적 협상 내역이 없습니다.')+'</div>';return;}
+ host.innerHTML=items.map(o=>transferOfferCard(o)).join('');
+}
 function transferOfferCard(o,isAdmin=false){
  const buyer=o.buyer?.name||'',seller=o.seller?.name||'';
- const route=esc(seller)+' → '+esc(buyer);
+ const incoming=teamSession&&o.seller_club_id===currentClubId;
+ const direction=isAdmin?'CLUB TRANSFER':incoming?'받은 제안 · '+buyer+'에서 도착':'보낸 제안 · '+seller+'에게 전송';
  let actions='';
- if(!isAdmin&&teamSession&&o.seller_club_id===currentClubId&&o.status==='pending_seller'){
-  actions='<div class="transfer-actions"><button class="action" data-transfer-response="accept" data-id="'+esc(o.id)+'">제안 수락</button><button class="action" data-transfer-response="reject" data-id="'+esc(o.id)+'">거절</button></div>';
- }
- if(isAdmin&&o.status==='pending_admin'){
-  actions='<div class="transfer-actions"><button class="action" data-admin-decision="approve" data-id="'+esc(o.id)+'">최종 승인</button><button class="action" data-admin-decision="reject" data-id="'+esc(o.id)+'">거절</button></div>';
- }
- return '<article class="transfer-offer"><h3>'+esc(o.player_name_snapshot)+'</h3><div class="transfer-meta">'+route+'<br>'+esc(o.position_snapshot||'')+(o.overall_snapshot?' · OVR '+esc(o.overall_snapshot):'')+' · 제안 '+moneyText(o.offered_fee)+'<br>제안일: '+esc(new Date(o.created_at).toLocaleString('ko-KR'))+(o.message?'<br>메시지: '+esc(o.message):'')+(o.seller_note?'<br>상대 구단 답변: '+esc(o.seller_note):'')+(o.admin_note?'<br>관리자 메모: '+esc(o.admin_note):'')+'</div>'+transferStatusBadge(o.status)+actions+'</article>';
+ if(!isAdmin&&incoming&&o.status==='pending_seller')actions='<div class="transfer-actions"><button class="action" data-transfer-response="accept" data-id="'+esc(o.id)+'">제안 승낙</button><button class="delete-btn" data-transfer-response="reject" data-id="'+esc(o.id)+'">거절</button></div>';
+ if(isAdmin&&o.status==='pending_admin')actions='<div class="transfer-actions"><button class="action" data-admin-decision="approve" data-id="'+esc(o.id)+'">최종 승인 · 이적 완료</button><button class="delete-btn" data-admin-decision="reject" data-id="'+esc(o.id)+'">최종 거절</button></div>';
+ const route=esc(seller)+' → '+esc(buyer),fee=Number(o.offered_fee||0).toLocaleString('ko-KR',{maximumFractionDigits:2})+'M';
+ return '<article class="transfer-offer"><div class="transfer-offer-head"><div><div class="transfer-direction">'+esc(direction)+'</div><h3>'+esc(o.player_name_snapshot)+'</h3></div>'+transferStatusBadge(o.status)+'</div><div class="transfer-meta">'+route+'<br>'+esc(o.position_snapshot||'포지션 미정')+(o.overall_snapshot?' · OVR '+esc(o.overall_snapshot):'')+(o.age_snapshot?' · '+esc(o.age_snapshot)+'세':'')+'<br><strong style="color:#e8d6ad">제안 이적료 '+fee+'</strong><br>제안일: '+esc(new Date(o.created_at).toLocaleString('ko-KR'))+(o.message?'<br>제안 메시지: '+esc(o.message):'')+(o.seller_note?'<br>구단 답변: '+esc(o.seller_note):'')+(o.admin_note?'<br>관리자 메모: '+esc(o.admin_note):'')+'</div>'+actions+'</article>';
 }
 let currentClubId='';
 async function loadTransferDashboard(){
@@ -844,8 +861,7 @@ async function loadTransferDashboard(){
   renderTransferPlayerOptions();
   const result=await teamRequest('listTransferOffers');
   transferOffers=result.offers||[];
-  const host=document.querySelector('#clubTransferOffers');
-  host.innerHTML=transferOffers.length?transferOffers.map(o=>transferOfferCard(o)).join(''):'<div class="empty">아직 받은 제안이나 보낸 제안이 없습니다.</div>';
+  renderClubTransferOffers();
  }catch(error){document.querySelector('#transferFormStatus').textContent=error.message;}
 }
 document.querySelector('#transferForm').addEventListener('submit',async e=>{
