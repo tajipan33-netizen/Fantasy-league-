@@ -345,7 +345,7 @@ html body .section-head h2,html body .page-title,html body .hero-kicker,html bod
 #results .result-row{min-height:72px}
 #results .table-wrap{overflow-x:auto}
 #results .table-wrap table{min-width:100%;width:100%}
-</style><style id="ftma-editorial-theme">
+.squad-bench-wrap{margin-top:18px;padding:15px;border:1px solid #51462e;background:#0c0d0e}.squad-bench-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.squad-bench-slot{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;padding:10px;border:1px solid #343536;background:#111214;color:#eee;cursor:pointer}.squad-bench-slot b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.squad-bench-slot small{color:#d5b775;font-size:10px}.squad-bench-slot .bench-no{flex:0 0 25px;color:#d5b775;font-weight:900}.squad-save-tools{display:grid;grid-template-columns:1fr auto 1fr auto auto;gap:8px;align-items:end;margin-top:14px;padding:14px;border:1px solid #343536;background:#0c0d0e}.squad-leadership-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.squad-leadership-grid select{width:100%;min-width:0;background:#0b0c0d;border:1px solid #343536;color:#fff;padding:11px}@media(max-width:650px){.squad-bench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.squad-save-tools{grid-template-columns:1fr 1fr}.squad-leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
 html{scroll-behavior:smooth}
 body{background:#090a0b;color:var(--cream);font-family:Inter,"Noto Sans KR",system-ui,-apple-system,sans-serif;letter-spacing:-.015em}
@@ -748,7 +748,20 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
  </div>
 </section>
 
-<section id="squadBuilderPanel" class="hidden"><div class="page-title">스쿼드 메이커</div><div class="panel"><div class="section-head"><h2>SUPER LEAGUE SQUAD BUILDER</h2><span class="hint" id="squadClubLabel">MY CLUB</span></div><p class="hint">우리 구단에 등록된 1군 선수 중 11명을 선택해 선발 라인업을 구성하세요.</p><div class="squad-tools"><div class="field" style="min-width:190px;flex:1"><label for="squadFormationSelect">포메이션 선택</label><select id="squadFormationSelect"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>4-1-4-1</option><option>4-3-2-1</option><option>3-4-3</option><option>3-5-2</option><option>3-4-2-1</option><option>3-4-1-2</option><option>5-3-2</option><option>5-4-1</option><option>4-2-2-2</option><option>4-2-4</option><option>3-2-4-1</option><option>4-5-1</option><option>4-1-2-1-2</option><option>4-3-1-2</option><option>4-1-3-2</option><option>4-4-1-1</option><option>4-2-1-3</option><option>3-1-4-2</option><option>3-3-2-2</option><option>5-2-3</option><option>5-2-1-2</option><option>3-5-1-1</option></select></div><button class="delete-btn" type="button" id="squadClearBtn">전체 비우기</button><span class="hint" id="squadCount">0 / 11명</span></div><div class="squad-pitch" id="squadPitch" aria-label="선발 라인업 경기장"></div><div class="hint" id="squadStatus">포지션을 눌러 선수를 배치하세요. 구성은 이 기기에 자동 저장됩니다.</div></div></section>
+<section id="squadBuilderPanel" class="hidden"><div class="page-title">스쿼드 메이커</div><div class="panel"><div class="section-head"><h2>SUPER LEAGUE SQUAD BUILDER</h2><span class="hint" id="squadClubLabel">MY CLUB</span></div><p class="hint">우리 구단에 등록된 1군 선수 중 11명을 선택해 선발 라인업을 구성하세요.</p><div class="squad-tools"><div class="field" style="min-width:190px;flex:1"><label for="squadFormationSelect">포메이션 선택</label><select id="squadFormationSelect"><option>4-3-3</option><option>4-2-3-1</option><option>4-2-2-2</option><option>5-3-2</option><option>5-4-1</option><option>4-4-2</option><option>4-4-1-1</option><option>3-4-3</option><option>3-5-2</option><option>4-3-3 CM</option><option>4-1-4-1</option><option>4-3-3 DM</option><option>3-4-2-1</option><option>4-1-4-1</option><option>4-3-2-1</option><option>3-4-3</option><option>3-5-2</option><option>3-4-2-1</option><option>3-4-1-2</option><option>5-3-2</option><option>5-4-1</option><option>4-2-2-2</option><option>4-2-4</option><option>3-2-4-1</option><option>4-5-1</option><option>4-1-2-1-2</option><option>4-3-1-2</option><option>4-1-3-2</option><option>4-4-1-1</option><option>4-2-1-3</option><option>3-1-4-2</option><option>3-3-2-2</option><option>5-2-3</option><option>5-2-1-2</option><option>3-5-1-1</option></select></div><button class="delete-btn" type="button" id="squadClearBtn">전체 비우기</button><span class="hint" id="squadCount">0 / 11명</span></div><div class="squad-pitch" id="squadPitch" aria-label="선발 라인업 경기장"></div>
+<div class="squad-bench-wrap"><div class="section-head"><h2>교체 선수단 · 16명</h2><span class="hint" id="squadBenchCount">0 / 16명</span></div><div id="squadBenchSlots" class="squad-bench-grid"></div></div>
+<div class="squad-save-tools"><div class="field"><label for="squadSaveName">전술·스쿼드 저장 이름</label><input id="squadSaveName" maxlength="48" placeholder="예: 리그 5R 선발"></div><button class="action" type="button" id="squadSaveBtn">새 저장 슬롯</button><div class="field"><label for="squadSavedSelect">저장된 스쿼드</label><select id="squadSavedSelect"><option value="">저장 슬롯 선택</option></select></div><button class="delete-btn" type="button" id="squadLoadBtn">불러오기</button><button class="delete-btn" type="button" id="squadDeleteSaveBtn">슬롯 삭제</button></div>
+<div class="squad-bench-wrap"><div class="section-head"><h2>주장단 · 세트피스 키커</h2><span class="hint">TEAM LEADERSHIP</span></div><div class="squad-leadership-grid">
+<div class="field"><label for="squadCaptain">주장</label><select id="squadCaptain"><option value="">선수 선택</option></select></div>
+<div class="field"><label for="squadViceCaptain">부주장</label><select id="squadViceCaptain"><option value="">선수 선택</option></select></div>
+<div class="field"><label for="squadThirdCaptain">3순위 주장</label><select id="squadThirdCaptain"><option value="">선수 선택</option></select></div>
+<div class="field"><label for="squadFourthCaptain">4순위 주장</label><select id="squadFourthCaptain"><option value="">선수 선택</option></select></div>
+<div class="field"><label for="squadCornerLeft">왼쪽 코너킥</label><select id="squadCornerLeft"><option value="">선수 선택</option></select></div>
+<div class="field"><label for="squadCornerRight">오른쪽 코너킥</label><select id="squadCornerRight"><option value="">선수 선택</option></select></div>
+<div class="field"><label for="squadFreeKick">프리킥</label><select id="squadFreeKick"><option value="">선수 선택</option></select></div>
+<div class="field"><label for="squadPenalty">페널티킥</label><select id="squadPenalty"><option value="">선수 선택</option></select></div>
+</div><div class="hint" id="squadLeadershipStatus">선택한 선수는 이 기기에 자동 저장됩니다.</div></div>
+<div class="hint" id="squadStatus">포지션을 눌러 선수를 배치하세요. 구성은 이 기기에 자동 저장됩니다.</div></div></section>
 <div id="squadPlayerPicker" class="squad-player-picker hidden"><div class="squad-picker-card"><div class="section-head"><div><h2 id="squadPickerTitle">선수 선택</h2><span class="hint" id="squadPickerPosition"></span></div><button type="button" class="delete-btn" id="squadPickerClose">닫기 ✕</button></div><div class="field"><label for="squadPlayerSearch">선수 검색</label><input id="squadPlayerSearch" placeholder="선수 이름, 포지션 검색"></div><div class="squad-picker-list" id="squadPickerList"></div></div></div>
 
 <section id="tacticalPlannerPanel" class="hidden">
@@ -1917,6 +1930,28 @@ const squadFormations={
  '3-5-1-1':[['ST'],['CAM'],['LM','CM1','CDM','CM2','RM'],['CB1','CB2','CB3'],['GK']]
 };
 let squadAssignments={};let squadActiveSlot='';let squadPlayerPool=[];let squadPoolClubId='';let squadFormation='4-3-3';
+squadFormations['4-3-3 CM']=[['LW','ST','RW'],['CM1','CM2','CM3'],['LB','CB1','CB2','RB'],['GK']];
+squadFormations['4-3-3 DM']=[['LW','ST','RW'],['CM1','CDM','CM2'],['LB','CB1','CB2','RB'],['GK']];
+const squadBenchKeys=Array.from({length:16},(_,i)=>'BENCH'+(i+1));
+const squadLeadershipIds=['squadCaptain','squadViceCaptain','squadThirdCaptain','squadFourthCaptain','squadCornerLeft','squadCornerRight','squadFreeKick','squadPenalty'];
+function squadSavedKey(){return 'spfl_squad_saves_'+(currentClubId||'unknown');}
+function squadLeadershipKey(){return 'spfl_squad_leadership_'+(currentClubId||'unknown');}
+function loadSquadLeadership(){let saved={};try{saved=JSON.parse(localStorage.getItem(squadLeadershipKey())||'{}')||{};}catch{};squadLeadershipIds.forEach(id=>{const el=document.getElementById(id);if(el)el.value=saved[id]||'';});}
+function renderSquadLeadership(){
+ const options='<option value="">선수 선택</option>'+squadPlayerPool.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+esc(p.position||'POS')+'</option>').join('');
+ squadLeadershipIds.forEach(id=>{const el=document.getElementById(id);if(el){const old=el.value;el.innerHTML=options;el.value=old;}});
+ loadSquadLeadership();
+}
+function renderBenchSlots(){
+ const host=document.getElementById('squadBenchSlots');if(!host)return;
+ host.innerHTML=squadBenchKeys.map((key,i)=>{const p=squadPlayerPool.find(x=>x.id===squadAssignments[key]);return '<button class="squad-bench-slot" type="button" data-slot="'+key+'"><span class="bench-no">'+String(i+1).padStart(2,'0')+'</span><span style="min-width:0"><small>SUBSTITUTE</small><b>'+esc(p?p.name:'선수 선택')+'</b></span></button>';}).join('');
+ const count=squadBenchKeys.filter(k=>squadAssignments[k]).length;document.getElementById('squadBenchCount').textContent=count+' / 16명';
+}
+function renderSquadSaveList(){
+ const select=document.getElementById('squadSavedSelect');if(!select)return;
+ let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
+ select.innerHTML='<option value="">저장 슬롯 선택 ('+rows.length+'개)</option>'+rows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' · '+new Date(x.savedAt).toLocaleString('ko-KR')+'</option>').join('');
+}
 function squadStorageKey(){return 'spfl_squad_'+(currentClubId||'unknown');}
 function squadFormationKey(){return squadStorageKey()+'_formation';}
 function loadSquadAssignments(){try{squadAssignments=JSON.parse(localStorage.getItem(squadStorageKey())||'{}')||{};}catch{squadAssignments={};}const saved=localStorage.getItem(squadFormationKey());squadFormation=squadFormations[saved]?saved:'4-3-3';}
@@ -1944,6 +1979,7 @@ async function renderSquadBuilder(){
   else slot.querySelector('strong').removeAttribute('title');
  });
  document.querySelector('#squadCount').textContent=count+' / 11명';
+ renderBenchSlots();renderSquadLeadership();renderSquadSaveList();
 }
 async function openSquadPicker(slot){
  squadActiveSlot=slot;const pos=slot.replace(/[0-9]/g,'');
@@ -1958,7 +1994,7 @@ async function openSquadPicker(slot){
 function formatMarketValue(value){if(value===null||value===undefined||value==='')return '가치 미등록';return '€'+Number(value).toLocaleString('en-US',{maximumFractionDigits:2})+'M';}
 function renderSquadPicker(){
  const q=document.querySelector('#squadPlayerSearch').value.trim().toLowerCase();
- const activeSlots=new Set(squadFormations[squadFormation].flat());
+ const activeSlots=new Set([...squadFormations[squadFormation].flat(),...squadBenchKeys]);
  const assigned=Object.entries(squadAssignments).filter(([k])=>k!==squadActiveSlot&&activeSlots.has(k)).map(([,v])=>v);
  const players=squadPlayerPool.filter(p=>!assigned.includes(p.id)&&[p.name,p.position,p.nationality,p.club?.name].some(v=>String(v||'').toLowerCase().includes(q)));
  const host=document.querySelector('#squadPickerList');
@@ -1967,6 +2003,23 @@ function renderSquadPicker(){
 document.querySelector('#squadBuilderPanel').addEventListener('click',e=>{const slot=e.target.closest('[data-slot]');if(slot)openSquadPicker(slot.dataset.slot);});
 document.querySelector('#squadPickerList').addEventListener('click',e=>{const b=e.target.closest('[data-squad-player]');if(!b)return;squadAssignments[squadActiveSlot]=b.dataset.squadPlayer;saveSquadAssignments();document.querySelector('#squadPlayerPicker').classList.add('hidden');renderSquadBuilder();document.querySelector('#squadStatus').textContent='선발 선수를 저장했습니다.';});
 document.querySelector('#squadPlayerSearch').addEventListener('input',renderSquadPicker);
+document.querySelector('#squadSaveBtn').addEventListener('click',()=>{
+ const name=document.querySelector('#squadSaveName').value.trim();if(!name){document.querySelector('#squadStatus').textContent='저장 슬롯 이름을 입력하세요.';return;}
+ let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
+ rows.push({id:'save_'+Date.now()+'_'+Math.random().toString(16).slice(2,7),name,formation:squadFormation,assignments:JSON.parse(JSON.stringify(squadAssignments)),leadership:Object.fromEntries(squadLeadershipIds.map(id=>[id,document.getElementById(id)?.value||''])),savedAt:new Date().toISOString()});
+ localStorage.setItem(squadSavedKey(),JSON.stringify(rows));document.querySelector('#squadSaveName').value='';renderSquadSaveList();document.querySelector('#squadStatus').textContent='새 스쿼드 저장 슬롯을 추가했습니다.';
+});
+document.querySelector('#squadLoadBtn').addEventListener('click',()=>{
+ const id=document.querySelector('#squadSavedSelect').value;if(!id)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
+ const row=rows.find(x=>x.id===id);if(!row)return;squadAssignments=JSON.parse(JSON.stringify(row.assignments||{}));squadFormation=squadFormations[row.formation]?row.formation:'4-3-3';localStorage.setItem(squadStorageKey(),JSON.stringify(squadAssignments));localStorage.setItem(squadFormationKey(),squadFormation);localStorage.setItem(squadLeadershipKey(),JSON.stringify(row.leadership||{}));renderSquadBuilder();document.querySelector('#squadStatus').textContent='저장한 스쿼드를 불러왔습니다.';
+});
+document.querySelector('#squadDeleteSaveBtn').addEventListener('click',()=>{
+ const id=document.querySelector('#squadSavedSelect').value;if(!id)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
+ if(!confirm('선택한 저장 슬롯을 삭제할까요?'))return;localStorage.setItem(squadSavedKey(),JSON.stringify(rows.filter(x=>x.id!==id)));renderSquadSaveList();document.querySelector('#squadStatus').textContent='저장 슬롯을 삭제했습니다.';
+});
+squadLeadershipIds.forEach(id=>document.getElementById(id)?.addEventListener('change',()=>{
+ const value=Object.fromEntries(squadLeadershipIds.map(key=>[key,document.getElementById(key)?.value||'']));localStorage.setItem(squadLeadershipKey(),JSON.stringify(value));document.getElementById('squadLeadershipStatus').textContent='주장단 및 키커 설정을 저장했습니다.';
+}));
 document.querySelector('#squadPickerClose').addEventListener('click',()=>document.querySelector('#squadPlayerPicker').classList.add('hidden'));
 document.querySelector('#squadFormationSelect').addEventListener('change',e=>{if(!squadFormations[e.target.value])return;squadFormation=e.target.value;saveSquadFormation();renderSquadBuilder();document.querySelector('#squadStatus').textContent=squadFormation+' 포메이션으로 변경했습니다.';});
 document.querySelector('#squadClearBtn').addEventListener('click',()=>{if(!confirm('선발 배치를 모두 비울까요?'))return;squadAssignments={};saveSquadAssignments();renderSquadBuilder();document.querySelector('#squadStatus').textContent='선발 배치를 모두 비웠습니다.';});
