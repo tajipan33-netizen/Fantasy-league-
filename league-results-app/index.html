@@ -1994,7 +1994,8 @@ function showTab(id){
  document.querySelector('#teamFinancePanel').classList.toggle('hidden',!(teamMode&&id==='team-finance'));
  document.querySelector('#teamProfilePanel').classList.toggle('hidden',!(teamMode&&id==='club-profile'));
  document.querySelector('#teamPlayerRecordsPanel').classList.add('hidden');
- if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();}\n if(id==='sponsors')renderOfficialSponsors();
+ if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();}
+ if(id==='sponsors')renderOfficialSponsors();
  if(id==='player-stats')loadPublicSeasonStats();
  if(id==='player-news')loadPlayerRecords();
  
