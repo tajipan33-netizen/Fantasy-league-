@@ -530,6 +530,63 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 .fotmob-match:active{background:#242427}
 @media(max-width:600px){#results .home-news>.section-head{padding:16px 14px 12px}.results-division-group{padding:0 10px 6px}.fotmob-match{grid-template-columns:34px minmax(0,1fr) 30px;column-gap:8px;padding:14px 1px 12px}.fotmob-team{font-size:13px;gap:8px}.fotmob-team .club-crest-mini,.fotmob-team .club-crest-fallback{width:23px;height:23px;flex-basis:23px}.fotmob-score{font-size:14px}}
 </style>
+
+<style id="spfl-community-chat-style">
+#community{max-width:980px;margin:0 auto;padding:0 12px 36px}
+.community-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 22px}
+.community-topbar .page-title{margin:0;font-size:26px;font-weight:850}
+.community-subtitle{color:#92929b;font-size:13px;margin-top:6px}
+.community-notification-wrap{position:relative}
+.community-bell{width:46px;height:46px;border-radius:15px;border:1px solid #34343b;background:#1b1b20;color:#fff;font-size:19px;position:relative}
+.community-bell i{position:absolute;right:-5px;top:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#d9b65e;color:#171717;font-size:11px;font-style:normal;font-weight:900;display:grid;place-items:center}
+.community-notification-panel{position:absolute;z-index:30;right:0;top:54px;width:min(340px,calc(100vw - 30px));max-height:420px;overflow:auto;background:#1c1c22;border:1px solid #393941;border-radius:16px;box-shadow:0 16px 42px #0009;padding:12px}
+.community-notification-head{display:flex;justify-content:space-between;align-items:center;padding:5px 4px 12px}
+.community-notification-head button{background:transparent;color:#d9b65e;border:0;font-size:12px}
+.community-notification-item{display:flex;width:100%;flex-direction:column;gap:4px;text-align:left;padding:12px;border:0;border-radius:10px;background:transparent;color:#eee}
+.community-notification-item.unread{background:#29272a}
+.community-notification-item span{font-size:13px;color:#d0d0d4;line-height:1.5}
+.community-notification-item time{font-size:11px;color:#888}
+.community-layout{display:flex;flex-direction:column;gap:18px}
+.community-compose-card,.community-post-card{background:#17171b;border:1px solid #303037;border-radius:16px;padding:17px}
+.community-compose-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.community-compose-title b,.community-feed-head b{font-size:16px}
+.community-compose-title span,.community-feed-head span{font-size:11px;letter-spacing:.08em;color:#bda35c}
+#communityPostForm{display:flex;flex-direction:column;gap:8px}
+#communityPostForm .field{margin:0}
+#communityPostForm input,#communityPostForm textarea{width:100%;box-sizing:border-box;background:#101014;border:1px solid #383840;border-radius:10px;padding:12px;color:#fff}
+.community-compose-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.community-compose-footer .action{white-space:nowrap}
+.community-login-hint{color:#92929b;font-size:12px;padding:8px 0}
+.community-feed-head{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0}
+.community-post-list{display:flex;flex-direction:column;gap:12px}
+.community-post-card{transition:border-color .2s,background .2s}
+.community-post-highlight{border-color:#d9b65e;background:#211f19}
+.community-post-author{display:flex;align-items:center;gap:10px}
+.community-avatar,.community-comment-avatar{width:38px;height:38px;border-radius:50%;background:#292a30;color:#d9b65e;display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+.community-avatar img{width:100%;height:100%;object-fit:contain}
+.community-author-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.community-author-meta b{font-size:13px}
+.community-author-meta time,.community-comment time{font-size:11px;color:#888}
+.community-post-tag{margin-left:auto;color:#bda35c;font-size:10px;border:1px solid #51472b;padding:4px 7px;border-radius:20px}
+.community-post-card h3{font-size:17px;margin:15px 0 7px}
+.community-post-content{font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#dedee2;margin:0}
+.community-post-actions{border-top:1px solid #303037;margin-top:15px;padding-top:10px}
+.community-post-actions button{border:0;background:transparent;color:#bcbcc3;padding:5px 0;font-size:13px}
+.community-comments{display:none;border-top:1px solid #303037;margin-top:10px;padding-top:12px}
+.community-post-card.comments-open .community-comments{display:block}
+.community-comment-list{display:flex;flex-direction:column;gap:12px}
+.community-comment{display:flex;gap:9px;align-items:flex-start}
+.community-comment-avatar{width:30px;height:30px;font-size:12px}
+.community-comment-body{min-width:0;flex:1;background:#202026;border-radius:0 12px 12px 12px;padding:9px 11px}
+.community-comment-body>div{display:flex;gap:8px;align-items:center}
+.community-comment-body b{font-size:12px}
+.community-comment-body p{margin:5px 0 0;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.community-no-comments{font-size:12px;color:#777;padding:5px 0 10px}
+.community-comment-form{display:flex;gap:8px;margin-top:12px}
+.community-comment-form input{min-width:0;flex:1;background:#101014;color:#fff;border:1px solid #3a3a42;border-radius:22px;padding:10px 14px}
+.community-comment-form button{border:0;border-radius:22px;background:#d9b65e;color:#171717;font-weight:800;padding:0 16px}
+@media(max-width:600px){#community{padding:0 8px 28px}.community-topbar .page-title{font-size:22px}.community-compose-card,.community-post-card{padding:14px}.community-compose-footer{align-items:flex-end}.community-compose-footer .login-status{font-size:11px}.community-compose-footer .action{font-size:12px;padding:10px}.community-post-tag{display:none}}
+</style>
 </head><body><header class="site-header"><div class="brand-row"><div class="brand-mark"><span>⚽</span><b>SUPER<br>LEAGUE</b><small>EST. 2024</small></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
 <section id="team-login" class="login-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="teamLoginTitle"><div class="login-backdrop" data-close-login></div><div class="login-dialog"><div class="login-dialog-head"><h2 id="teamLoginTitle">구단 로그인</h2><button class="login-close" type="button" data-close-login>닫기 ✕</button></div><div class="login-panel"><div class="field"><label for="teamSelect">소속 팀</label><select id="teamSelect"><option value="">팀을 선택하세요</option></select></div><div class="field"><label for="teamCode">팀 로그인 코드</label><input id="teamCode" type="password" minlength="4" maxlength="16" autocomplete="off" placeholder="4~16자리 영문 대문자·숫자"></div><button class="action" id="loginBtn">로그인</button><div class="login-status" id="loginStatus">팀을 선택하고 발급받은 코드를 입력하세요.</div></div></div></section>
 <section id="rosterPanel" class="hidden"><div class="panel">
@@ -691,11 +748,14 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
  </div>
 </section>
 
-<section id="community" class="hidden"><div class="page-title">축구 커뮤니티</div><div class="panel">
- <div class="section-head"><h2>SPFL COMMUNITY</h2><span class="hint">ALL CLUBS</span></div>
- <form id="communityPostForm" class="roster-form hidden"><div class="field"><label for="communityTitle">게시글 제목</label><input id="communityTitle" maxlength="100" required placeholder="제목을 입력하세요"></div><div class="field"><label for="communityContent">내용</label><textarea id="communityContent" rows="4" maxlength="2000" required placeholder="리그 소식, 경기 이야기, 이적 의견 등을 자유롭게 작성하세요."></textarea></div><button class="action" type="submit" id="communitySubmit">게시글 등록</button><div class="login-status" id="communityStatus"></div></form>
- <div id="communityPosts" class="roster-list"><div class="empty">커뮤니티를 불러오는 중입니다.</div></div>
-</div></section>
+<section id="community" class="hidden">
+ <div class="community-topbar"><div><div class="page-title">SPFL 커뮤니티</div><div class="community-subtitle">구단 소식과 경기 이야기를 나눠보세요</div></div><div class="community-notification-wrap"><button type="button" id="communityBell" class="community-bell" aria-label="알림"><span>🔔</span><i id="communityUnreadBadge" class="hidden">0</i></button><div id="communityNotificationPanel" class="community-notification-panel hidden"><div class="community-notification-head"><b>알림</b><button type="button" id="communityEnableNotifications">브라우저 알림 켜기</button></div><div id="communityNotificationList"><div class="empty">알림이 없습니다.</div></div></div></div></div>
+ <div class="community-layout">
+  <div class="community-compose-card"><div class="community-compose-title"><b>새 게시글 작성</b><span>TEAM COMMUNITY</span></div><form id="communityPostForm" class="roster-form hidden"><div class="field"><input id="communityTitle" maxlength="100" required placeholder="제목을 입력하세요"></div><div class="field"><textarea id="communityContent" rows="3" maxlength="2000" required placeholder="리그 소식, 경기 이야기, 이적 의견을 자유롭게 나눠보세요."></textarea></div><div class="community-compose-footer"><span id="communityStatus" class="login-status">구단 로그인 후 글을 작성할 수 있습니다.</span><button class="action" type="submit" id="communitySubmit">게시글 올리기</button></div></form><div id="communityLoginHint" class="community-login-hint">게시글과 댓글 작성은 구단 로그인 후 이용할 수 있습니다.</div></div>
+  <div class="community-feed-head"><b>최신 게시글</b><span id="communityPostCount">실시간 커뮤니티</span></div>
+  <div id="communityPosts" class="community-post-list"><div class="empty">커뮤니티를 불러오는 중입니다.</div></div>
+ </div>
+</section>
 <section id="player-news" class="hidden"><div class="page-title">선수 부상 · 징계 · 수상</div><div class="panel">
  <div class="section-head"><h2>PLAYER STATUS & AWARDS</h2><span class="hint">LEAGUE RECORDS</span></div>
  <div id="playerRecordsList" class="roster-list"><div class="empty">선수 소식을 불러오는 중입니다.</div></div>
@@ -1901,7 +1961,7 @@ function showTab(id){
  document.querySelector('#teamFinancePanel').classList.toggle('hidden',!(teamMode&&id==='team-finance'));
  document.querySelector('#teamProfilePanel').classList.toggle('hidden',!(teamMode&&id==='club-profile'));
  document.querySelector('#teamPlayerRecordsPanel').classList.add('hidden');
- if(id==='community')loadCommunityPosts();
+ if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();}
  if(id==='player-stats')loadPublicSeasonStats();
  if(id==='player-news')loadPlayerRecords();
  
@@ -1916,6 +1976,8 @@ function showTab(id){
  if(id==='admin')setTimeout(()=>{const target=document.querySelector('#adminDashboard:not(.hidden)')||document.querySelector('#adminLoginBox');target?.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
 function applyTeamMode(loggedIn){
+ if(!loggedIn&&communityNotificationTimer){clearInterval(communityNotificationTimer);communityNotificationTimer=null;}
+
  const nav=document.querySelector('.tabs');
  nav.classList.toggle('team-tabs-inline',!!loggedIn);
  teamWorkspaceMode=!!loggedIn;
@@ -1964,14 +2026,66 @@ document.querySelector('#youthTeamSelect').addEventListener('change',refreshYout
 document.querySelector('#youthTypeSelect').addEventListener('change',refreshYouthRoster);
 
 
+let communityNotificationTimer=null,communitySeenNotificationIds=new Set(),communityCommentsCache=[];
+function communityTime(value){const d=new Date(value);return isNaN(d)?'':d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
 async function loadCommunityPosts(){
- const host=document.querySelector('#communityPosts');host.innerHTML='<div class="empty">커뮤니티를 불러오는 중입니다.</div>';
+ const host=document.querySelector('#communityPosts');if(!host)return;
  document.querySelector('#communityPostForm').classList.toggle('hidden',!teamSession);
+ document.querySelector('#communityLoginHint').classList.toggle('hidden',!!teamSession);
+ host.innerHTML='<div class="empty">커뮤니티를 불러오는 중입니다.</div>';
  try{
-  const r=await teamRequest('listCommunityPosts',{},'');
-  host.innerHTML=r.posts.length?r.posts.map(p=>'<article class="transfer-offer"><div class="section-head"><b>'+(p.club?.logo_url?'<img src="'+esc(p.club.logo_url)+'" style="width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:8px">':'')+esc(p.club?.name||'구단')+'</b><span class="hint">'+esc(new Date(p.created_at).toLocaleString('ko-KR'))+'</span></div><h3>'+esc(p.title)+'</h3><p style="white-space:pre-wrap;line-height:1.7">'+esc(p.content)+'</p></article>').join(''):'<div class="empty">아직 게시글이 없습니다. 첫 글을 작성해 보세요.</div>';
+  const [r,cr]=await Promise.all([teamRequest('listCommunityPosts',{},''),teamRequest('listCommunityComments',{},'')]);
+  communityCommentsCache=cr.comments||[];
+  const commentsByPost=new Map();communityCommentsCache.forEach(c=>{if(!commentsByPost.has(c.post_id))commentsByPost.set(c.post_id,[]);commentsByPost.get(c.post_id).push(c);});
+  document.querySelector('#communityPostCount').textContent=(r.posts||[]).length+'개 게시글';
+  host.innerHTML=r.posts.length?r.posts.map(p=>{
+   const comments=commentsByPost.get(p.id)||[];
+   return '<article class="community-post-card" data-community-post="'+esc(p.id)+'"><div class="community-post-author"><div class="community-avatar">'+(p.club?.logo_url?'<img src="'+esc(p.club.logo_url)+'" alt="">':esc((p.club?.name||'구단').slice(0,1)))+'</div><div class="community-author-meta"><b>'+esc(p.club?.name||'구단')+'</b><time>'+esc(communityTime(p.created_at))+'</time></div><span class="community-post-tag">구단 게시글</span></div><h3>'+esc(p.title)+'</h3><p class="community-post-content">'+esc(p.content)+'</p><div class="community-post-actions"><button type="button" data-community-comments="'+esc(p.id)+'">💬 댓글 <b>'+comments.length+'</b></button></div><div class="community-comments"><div class="community-comment-list">'+(comments.length?comments.map(c=>'<div class="community-comment"><div class="community-comment-avatar">'+esc((c.club?.name||'구단').slice(0,1))+'</div><div class="community-comment-body"><div><b>'+esc(c.club?.name||'구단')+'</b><time>'+esc(communityTime(c.created_at))+'</time></div><p>'+esc(c.content)+'</p></div></div>').join(''):'<div class="community-no-comments">첫 댓글을 남겨보세요.</div>')+'</div>'+(teamSession?'<form class="community-comment-form" data-community-comment-form="'+esc(p.id)+'"><input name="content" maxlength="1000" required placeholder="댓글을 입력하세요"><button type="submit">전송</button></form>':'<div class="community-login-hint">로그인하면 댓글을 작성할 수 있습니다.</div>')+'</div></article>';
+  }).join(''):'<div class="empty">아직 게시글이 없습니다. 첫 글을 작성해 보세요.</div>';
  }catch(e){host.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 }
+async function loadCommunityNotifications(showBrowserAlert=false){
+ if(!teamSession)return;
+ try{
+  const r=await teamRequest('listCommunityNotifications');
+  const items=r.notifications||[],unread=items.filter(n=>!n.is_read);
+  const badge=document.querySelector('#communityUnreadBadge');badge.textContent=unread.length>99?'99+':String(unread.length);badge.classList.toggle('hidden',!unread.length);
+  const list=document.querySelector('#communityNotificationList');
+  list.innerHTML=items.length?items.map(n=>'<button type="button" class="community-notification-item '+(!n.is_read?'unread':'')+'" data-community-notification="'+esc(n.id)+'" data-community-post-target="'+esc(n.post_id||'')+'"><b>'+esc(n.actor?.name||'커뮤니티')+'</b><span>'+esc(n.message)+'</span><time>'+esc(communityTime(n.created_at))+'</time></button>').join(''):'<div class="empty">새로운 알림이 없습니다.</div>';
+  if(showBrowserAlert&&'Notification'in window&&Notification.permission==='granted'){
+   unread.forEach(n=>{if(!communitySeenNotificationIds.has(n.id)){new Notification('SPFL 커뮤니티',{body:n.message,tag:n.id});communitySeenNotificationIds.add(n.id);}});
+  }else items.forEach(n=>communitySeenNotificationIds.add(n.id));
+ }catch(e){console.warn('community notifications',e);}
+}
+function startCommunityNotificationPolling(){
+ if(communityNotificationTimer)clearInterval(communityNotificationTimer);
+ if(!teamSession)return;
+ loadCommunityNotifications(false);
+ communityNotificationTimer=setInterval(()=>{if(teamSession)loadCommunityNotifications(true);},15000);
+}
+document.querySelector('#communityBell').addEventListener('click',async()=>{
+ const panel=document.querySelector('#communityNotificationPanel');panel.classList.toggle('hidden');
+ if(!panel.classList.contains('hidden')&&teamSession){const unread=[...document.querySelectorAll('.community-notification-item.unread')].map(x=>x.dataset.communityNotification);if(unread.length){await teamRequest('markCommunityNotificationsRead',{ids:unread});await loadCommunityNotifications(false);}}
+});
+document.querySelector('#communityEnableNotifications').addEventListener('click',async()=>{
+ if(!('Notification'in window)){alert('이 브라우저는 알림을 지원하지 않습니다.');return;}
+ const permission=await Notification.requestPermission();document.querySelector('#communityEnableNotifications').textContent=permission==='granted'?'브라우저 알림 켜짐':'알림 권한이 허용되지 않았습니다.';
+});
+document.querySelector('#communityPosts').addEventListener('click',async e=>{
+ const toggle=e.target.closest('[data-community-comments]');if(toggle){const card=toggle.closest('.community-post-card');card.classList.toggle('comments-open');return;}
+ const notice=e.target.closest('[data-community-notification]');if(notice){const postId=notice.dataset.communityPostTarget;document.querySelector('#communityNotificationPanel').classList.add('hidden');if(postId){const card=document.querySelector('[data-community-post="'+CSS.escape(postId)+'"]');card?.scrollIntoView({behavior:'smooth',block:'center'});card?.classList.add('community-post-highlight');setTimeout(()=>card?.classList.remove('community-post-highlight'),1800);}return;}
+});
+document.querySelector('#communityNotificationList').addEventListener('click',async e=>{
+ const item=e.target.closest('[data-community-notification]');if(!item)return;
+ const postId=item.dataset.communityPostTarget;document.querySelector('#communityNotificationPanel').classList.add('hidden');
+ if(postId){const card=document.querySelector('[data-community-post="'+CSS.escape(postId)+'"]');card?.scrollIntoView({behavior:'smooth',block:'center'});card?.classList.add('community-post-highlight');setTimeout(()=>card?.classList.remove('community-post-highlight'),1800);}
+});
+document.querySelector('#communityPosts').addEventListener('submit',async e=>{
+ const form=e.target.closest('[data-community-comment-form]');if(!form)return;e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;
+ try{await teamRequest('createCommunityComment',{post_id:form.dataset.communityCommentForm,content:form.elements.content.value});await loadCommunityPosts();await loadCommunityNotifications(false);}
+ catch(err){alert(err.message);}finally{btn.disabled=false;}
+});
+
 async function loadPlayerRecords(){
  const host=document.querySelector('#playerRecordsList');host.innerHTML='<div class="empty">선수 소식을 불러오는 중입니다.</div>';
  try{
