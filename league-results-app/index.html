@@ -2006,12 +2006,12 @@ document.querySelector('#squadPlayerSearch').addEventListener('input',renderSqua
 document.querySelector('#squadSaveBtn').addEventListener('click',()=>{
  const name=document.querySelector('#squadSaveName').value.trim();if(!name){document.querySelector('#squadStatus').textContent='저장 슬롯 이름을 입력하세요.';return;}
  let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
- rows.push({id:'save_'+Date.now()+'_'+Math.random().toString(16).slice(2,7),name,formation:squadFormation,assignments:JSON.parse(JSON.stringify(squadAssignments)),leadership:Object.fromEntries(squadLeadershipIds.map(id=>[id,document.getElementById(id)?.value||''])),savedAt:new Date().toISOString()});
+ rows.push({id:'save_'+Date.now()+'_'+Math.random().toString(16).slice(2,7),name,formation:squadFormation,assignments:JSON.parse(JSON.stringify(squadAssignments)),leadership:Object.fromEntries(squadLeadershipIds.map(id=>[id,document.getElementById(id)?.value||''])),tactics:JSON.parse(localStorage.getItem(tacticStorageKey())||'{}'),savedAt:new Date().toISOString()});
  localStorage.setItem(squadSavedKey(),JSON.stringify(rows));document.querySelector('#squadSaveName').value='';renderSquadSaveList();document.querySelector('#squadStatus').textContent='새 스쿼드 저장 슬롯을 추가했습니다.';
 });
 document.querySelector('#squadLoadBtn').addEventListener('click',()=>{
  const id=document.querySelector('#squadSavedSelect').value;if(!id)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
- const row=rows.find(x=>x.id===id);if(!row)return;squadAssignments=JSON.parse(JSON.stringify(row.assignments||{}));squadFormation=squadFormations[row.formation]?row.formation:'4-3-3';localStorage.setItem(squadStorageKey(),JSON.stringify(squadAssignments));localStorage.setItem(squadFormationKey(),squadFormation);localStorage.setItem(squadLeadershipKey(),JSON.stringify(row.leadership||{}));renderSquadBuilder();document.querySelector('#squadStatus').textContent='저장한 스쿼드를 불러왔습니다.';
+ const row=rows.find(x=>x.id===id);if(!row)return;squadAssignments=JSON.parse(JSON.stringify(row.assignments||{}));squadFormation=squadFormations[row.formation]?row.formation:'4-3-3';localStorage.setItem(squadStorageKey(),JSON.stringify(squadAssignments));localStorage.setItem(squadFormationKey(),squadFormation);localStorage.setItem(squadLeadershipKey(),JSON.stringify(row.leadership||{}));localStorage.setItem(tacticStorageKey(),JSON.stringify(row.tactics||{}));renderSquadBuilder();renderTacticalPlanner();document.querySelector('#squadStatus').textContent='스쿼드와 전술을 함께 불러왔습니다.';
 });
 document.querySelector('#squadDeleteSaveBtn').addEventListener('click',()=>{
  const id=document.querySelector('#squadSavedSelect').value;if(!id)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
