@@ -532,6 +532,7 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 </style>
 
 <style id="spfl-community-chat-style">
+.community-nickname-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px;margin:0 0 14px;border:1px solid #3a3528;border-radius:12px;background:#201e19}.community-nickname-box>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:130px}.community-nickname-box>div b{font-size:13px}.community-nickname-box>div span,.community-nickname-box small{font-size:11px;color:#999}.community-nickname-box form{display:flex;gap:6px;min-width:0}.community-nickname-box input{width:150px;max-width:42vw;min-width:0;background:#101014;color:#fff;border:1px solid #454047;border-radius:8px;padding:9px;font-size:12px}.community-nickname-box button{border:0;border-radius:8px;background:#d9b65e;color:#171717;padding:0 12px;font-weight:800;font-size:12px}.community-nickname-box small{width:100%}
 #community{max-width:980px;margin:0 auto;padding:0 12px 36px}
 .community-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 22px}
 .community-topbar .page-title{margin:0;font-size:26px;font-weight:850}
@@ -751,7 +752,7 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 <section id="community" class="hidden">
  <div class="community-topbar"><div><div class="page-title">SPFL 커뮤니티</div><div class="community-subtitle">구단 소식과 경기 이야기를 나눠보세요</div></div><div class="community-notification-wrap"><button type="button" id="communityBell" class="community-bell" aria-label="알림"><span>🔔</span><i id="communityUnreadBadge" class="hidden">0</i></button><div id="communityNotificationPanel" class="community-notification-panel hidden"><div class="community-notification-head"><b>알림</b><button type="button" id="communityEnableNotifications">브라우저 알림 켜기</button></div><div id="communityNotificationList"><div class="empty">알림이 없습니다.</div></div></div></div></div>
  <div class="community-layout">
-  <div class="community-compose-card"><div class="community-compose-title"><b>새 게시글 작성</b><span>TEAM COMMUNITY</span></div><form id="communityPostForm" class="roster-form hidden"><div class="field"><input id="communityTitle" maxlength="100" required placeholder="제목을 입력하세요"></div><div class="field"><textarea id="communityContent" rows="3" maxlength="2000" required placeholder="리그 소식, 경기 이야기, 이적 의견을 자유롭게 나눠보세요."></textarea></div><div class="community-compose-footer"><span id="communityStatus" class="login-status">구단 로그인 후 글을 작성할 수 있습니다.</span><button class="action" type="submit" id="communitySubmit">게시글 올리기</button></div></form><div id="communityLoginHint" class="community-login-hint">게시글과 댓글 작성은 구단 로그인 후 이용할 수 있습니다.</div></div>
+  <div class="community-compose-card"><div class="community-compose-title"><b>새 게시글 작성</b><span>TEAM COMMUNITY</span></div><div id="communityNicknameBox" class="community-nickname-box hidden"><div><b>커뮤니티 닉네임</b><span>댓글과 게시글에 표시됩니다</span></div><form id="communityNicknameForm"><input id="communityNicknameInput" maxlength="20" minlength="2" placeholder="사용할 닉네임 (2~20자)" required><button type="submit">저장</button></form><small id="communityNicknameStatus"></small></div><form id="communityPostForm" class="roster-form hidden"><div class="field"><input id="communityTitle" maxlength="100" required placeholder="제목을 입력하세요"></div><div class="field"><textarea id="communityContent" rows="3" maxlength="2000" required placeholder="리그 소식, 경기 이야기, 이적 의견을 자유롭게 나눠보세요."></textarea></div><div class="community-compose-footer"><span id="communityStatus" class="login-status">구단 로그인 후 글을 작성할 수 있습니다.</span><button class="action" type="submit" id="communitySubmit">게시글 올리기</button></div></form><div id="communityLoginHint" class="community-login-hint">게시글과 댓글 작성은 구단 로그인 후 이용할 수 있습니다.</div></div>
   <div class="community-feed-head"><b>최신 게시글</b><span id="communityPostCount">실시간 커뮤니티</span></div>
   <div id="communityPosts" class="community-post-list"><div class="empty">커뮤니티를 불러오는 중입니다.</div></div>
  </div>
@@ -2027,11 +2028,26 @@ document.querySelector('#youthTypeSelect').addEventListener('change',refreshYout
 
 
 let communityNotificationTimer=null,communitySeenNotificationIds=new Set(),communityCommentsCache=[];
+let currentCommunityNickname='';
+async function loadCommunityNickname(){
+ const box=document.querySelector('#communityNicknameBox');
+ if(!box)return;box.classList.toggle('hidden',!teamSession);
+ if(!teamSession)return;
+ try{const me=await teamRequest('me');currentCommunityNickname=me.community_nickname||'';document.querySelector('#communityNicknameInput').value=currentCommunityNickname;document.querySelector('#communityNicknameStatus').textContent=currentCommunityNickname?'현재 닉네임: '+currentCommunityNickname:'닉네임을 설정하면 구단명 대신 표시됩니다.';}
+ catch(e){document.querySelector('#communityNicknameStatus').textContent=e.message;}
+}
+document.querySelector('#communityNicknameForm').addEventListener('submit',async e=>{
+ e.preventDefault();const input=document.querySelector('#communityNicknameInput'),status=document.querySelector('#communityNicknameStatus'),btn=e.target.querySelector('button');btn.disabled=true;
+ try{const r=await teamRequest('updateCommunityNickname',{nickname:input.value.trim()});currentCommunityNickname=r.nickname;input.value=r.nickname;status.textContent='닉네임이 저장되었습니다.';await loadCommunityPosts();}
+ catch(err){status.textContent=err.message;}finally{btn.disabled=false;}
+});
+
 function communityTime(value){const d=new Date(value);return isNaN(d)?'':d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
 async function loadCommunityPosts(){
  const host=document.querySelector('#communityPosts');if(!host)return;
  document.querySelector('#communityPostForm').classList.toggle('hidden',!teamSession);
  document.querySelector('#communityLoginHint').classList.toggle('hidden',!!teamSession);
+ await loadCommunityNickname();
  host.innerHTML='<div class="empty">커뮤니티를 불러오는 중입니다.</div>';
  try{
   const [r,cr]=await Promise.all([teamRequest('listCommunityPosts',{},''),teamRequest('listCommunityComments',{},'')]);
@@ -2040,7 +2056,7 @@ async function loadCommunityPosts(){
   document.querySelector('#communityPostCount').textContent=(r.posts||[]).length+'개 게시글';
   host.innerHTML=r.posts.length?r.posts.map(p=>{
    const comments=commentsByPost.get(p.id)||[];
-   return '<article class="community-post-card" data-community-post="'+esc(p.id)+'"><div class="community-post-author"><div class="community-avatar">'+(p.club?.logo_url?'<img src="'+esc(p.club.logo_url)+'" alt="">':esc((p.club?.name||'구단').slice(0,1)))+'</div><div class="community-author-meta"><b>'+esc(p.club?.name||'구단')+'</b><time>'+esc(communityTime(p.created_at))+'</time></div><span class="community-post-tag">구단 게시글</span></div><h3>'+esc(p.title)+'</h3><p class="community-post-content">'+esc(p.content)+'</p><div class="community-post-actions"><button type="button" data-community-comments="'+esc(p.id)+'">💬 댓글 <b>'+comments.length+'</b></button></div><div class="community-comments"><div class="community-comment-list">'+(comments.length?comments.map(c=>'<div class="community-comment"><div class="community-comment-avatar">'+esc((c.club?.name||'구단').slice(0,1))+'</div><div class="community-comment-body"><div><b>'+esc(c.club?.name||'구단')+'</b><time>'+esc(communityTime(c.created_at))+'</time></div><p>'+esc(c.content)+'</p></div></div>').join(''):'<div class="community-no-comments">첫 댓글을 남겨보세요.</div>')+'</div>'+(teamSession?'<form class="community-comment-form" data-community-comment-form="'+esc(p.id)+'"><input name="content" maxlength="1000" required placeholder="댓글을 입력하세요"><button type="submit">전송</button></form>':'<div class="community-login-hint">로그인하면 댓글을 작성할 수 있습니다.</div>')+'</div></article>';
+   return '<article class="community-post-card" data-community-post="'+esc(p.id)+'"><div class="community-post-author"><div class="community-avatar">'+(p.club?.logo_url?'<img src="'+esc(p.club.logo_url)+'" alt="">':esc((p.club?.name||'구단').slice(0,1)))+'</div><div class="community-author-meta"><b>'+esc(p.club?.community_nickname||p.club?.name||'구단')+'</b><time>'+esc(communityTime(p.created_at))+'</time></div><span class="community-post-tag">구단 게시글</span></div><h3>'+esc(p.title)+'</h3><p class="community-post-content">'+esc(p.content)+'</p><div class="community-post-actions"><button type="button" data-community-comments="'+esc(p.id)+'">💬 댓글 <b>'+comments.length+'</b></button></div><div class="community-comments"><div class="community-comment-list">'+(comments.length?comments.map(c=>'<div class="community-comment"><div class="community-comment-avatar">'+esc((c.club?.community_nickname||c.club?.name||'구단').slice(0,1))+'</div><div class="community-comment-body"><div><b>'+esc(c.club?.community_nickname||c.club?.name||'구단')+'</b><time>'+esc(communityTime(c.created_at))+'</time></div><p>'+esc(c.content)+'</p></div></div>').join(''):'<div class="community-no-comments">첫 댓글을 남겨보세요.</div>')+'</div>'+(teamSession?'<form class="community-comment-form" data-community-comment-form="'+esc(p.id)+'"><input name="content" maxlength="1000" required placeholder="댓글을 입력하세요"><button type="submit">전송</button></form>':'<div class="community-login-hint">로그인하면 댓글을 작성할 수 있습니다.</div>')+'</div></article>';
   }).join(''):'<div class="empty">아직 게시글이 없습니다. 첫 글을 작성해 보세요.</div>';
  }catch(e){host.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 }
