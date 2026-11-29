@@ -588,7 +588,26 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 .community-comment-form button{border:0;border-radius:22px;background:#d9b65e;color:#171717;font-weight:800;padding:0 16px}
 @media(max-width:600px){#community{padding:0 8px 28px}.community-topbar .page-title{font-size:22px}.community-compose-card,.community-post-card{padding:14px}.community-compose-footer{align-items:flex-end}.community-compose-footer .login-status{font-size:11px}.community-compose-footer .action{font-size:12px;padding:10px}.community-post-tag{display:none}}
 </style>
-</head><body><header class="site-header"><div class="brand-row"><div class="brand-mark"><span>⚽</span><b>SUPER<br>LEAGUE</b><small>EST. 2024</small></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
+<style id="official-sponsors-style">
+#sponsors .sponsor-hero{background:linear-gradient(125deg,#19151f,#211b2b 60%,#17151d);border-color:#8a7140}
+#sponsors .sponsor-hero h2{font-size:clamp(25px,5vw,38px);margin:10px 0 6px;letter-spacing:-.04em}
+.sponsor-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.sponsor-stat{padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#1a1820,#121116)}
+.sponsor-stat small{display:block;color:var(--muted);font-size:11px}.sponsor-stat strong{display:block;margin-top:6px;color:var(--gold);font-size:clamp(21px,4vw,29px);font-variant-numeric:tabular-nums}
+.sponsor-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.sponsor-tools input{flex:1;min-width:170px}.sponsor-tools select{min-width:150px}
+.sponsor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sponsor-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:#111016;min-width:0}
+.sponsor-clubhead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sponsor-monogram{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border:1px solid #8d7543;border-radius:10px;color:var(--gold);font-weight:950;font-size:11px}
+.sponsor-clubname{font-weight:850;font-size:15px}.sponsor-meta{font-size:10px;color:var(--muted);margin-top:4px}
+.sponsor-unique{margin-left:auto;color:#d8c18b;font-size:9px;border:1px solid #635334;border-radius:20px;padding:4px 7px;white-space:nowrap}
+.sponsor-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px}
+.sponsor-label{font-size:9px;letter-spacing:.13em;color:var(--muted);font-weight:850}.sponsor-brand{font-size:16px;font-weight:900;margin-top:3px;overflow-wrap:anywhere}.sponsor-fee{font-size:15px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sponsor-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:11px;font-size:11px;color:var(--muted);font-weight:800}.sponsor-total strong{color:var(--gold);font-size:21px}
+.sponsor-disclaimer{padding:0 4px 18px;line-height:1.7}.sponsor-empty{text-align:center;color:var(--muted);padding:28px}
+@media(max-width:620px){.sponsor-grid{grid-template-columns:1fr}.sponsor-summary{gap:6px}.sponsor-stat{padding:12px 9px}.sponsor-stat small{font-size:9px}.sponsor-tools{display:grid;grid-template-columns:1fr}.sponsor-tools input,.sponsor-tools select{width:100%}}
+</style>
+</head><body><header class="site-header"><div class="brand-row"><div class="brand-mark"><span>⚽</span><b>SUPER<br>LEAGUE</b><small>EST. 2024</small></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><button class="tab" data-tab="sponsors">공식 후원사</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
 <section id="team-login" class="login-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="teamLoginTitle"><div class="login-backdrop" data-close-login></div><div class="login-dialog"><div class="login-dialog-head"><h2 id="teamLoginTitle">구단 로그인</h2><button class="login-close" type="button" data-close-login>닫기 ✕</button></div><div class="login-panel"><div class="field"><label for="teamSelect">소속 팀</label><select id="teamSelect"><option value="">팀을 선택하세요</option></select></div><div class="field"><label for="teamCode">팀 로그인 코드</label><input id="teamCode" type="password" minlength="4" maxlength="16" autocomplete="off" placeholder="4~16자리 영문 대문자·숫자"></div><button class="action" id="loginBtn">로그인</button><div class="login-status" id="loginStatus">팀을 선택하고 발급받은 코드를 입력하세요.</div></div></div></section>
 <section id="rosterPanel" class="hidden"><div class="panel">
  <div class="section-head"><h2>우리 팀 선수단 관리</h2><span class="hint" id="rosterTeamName">TEAM ROSTER</span></div>
@@ -786,6 +805,19 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
  </form>
 </div></section>
 <section id="teamFinancePanel" class="hidden"><div class="page-title">구단 자금 관리</div><div class="panel"><div class="section-head"><h2 id="teamFinanceClubName">CLUB FINANCE</h2><span class="hint">MY CLUB · FINANCIAL OVERVIEW</span></div><div class="transfer-offer"><div class="transfer-meta">현재 구단 보유 자본</div><h2 id="teamFinanceBalance" style="font-size:clamp(32px,7vw,48px);color:#d5b775;margin:10px 0">불러오는 중...</h2><div class="transfer-meta">단위: M</div></div><div class="section-head" style="margin-top:24px"><h2>수입 및 지출 내역</h2><span class="hint">INCOME · EXPENSE HISTORY</span></div><div id="teamFinanceHistory" class="roster-list"><div class="empty">자금 내역을 불러오는 중입니다.</div></div></div></section>
+<section id="sponsors" class="hidden">
+ <div class="panel sponsor-hero"><div class="eyebrow">SUPER LEAGUE · COMMERCIAL PARTNERS</div><h2 class="page-title">OFFICIAL SPONSORS</h2><p class="hint">구단별 메인 스폰서 · 슬리브 스폰서 · 시즌 계약 현황</p></div>
+ <div class="sponsor-summary">
+  <article class="sponsor-stat"><small>등록 구단</small><strong id="sponsorClubCount">11</strong></article>
+  <article class="sponsor-stat"><small>고유 브랜드</small><strong id="sponsorBrandCount">22</strong></article>
+  <article class="sponsor-stat"><small>리그 총 계약 규모</small><strong id="sponsorLeagueTotal">617M</strong></article>
+ </div>
+ <div class="panel">
+  <div class="sponsor-tools"><input id="sponsorSearch" type="search" placeholder="구단 또는 스폰서 검색"><select id="sponsorSort"><option value="total">총 계약액 높은 순</option><option value="name">구단명 순</option></select></div>
+  <div id="sponsorCards" class="sponsor-grid" aria-live="polite"></div>
+ </div>
+ <div class="hint sponsor-disclaimer">계약 금액은 시즌 단위이며 메인·슬리브 계약을 합산했습니다. 구단별 총 계약 상한은 70M입니다. 브랜드는 리그 내 중복 없이 배정했습니다.</div>
+</section>
 </main><footer>SUPER LEAGUE · SPFL</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script>
@@ -1948,12 +1980,12 @@ const publicNavMarkup='<button class="tab active" data-tab="home">홈</button><b
 let teamWorkspaceMode=false;
 function showTab(id){
  const teamMode=teamWorkspaceMode&&!!teamSession;
- const valid=teamMode?['team-roster','squad-builder','tactical-planner','community','player-news','club-profile','transfers','fa','team-finance','standings','admin']:['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','admin'];
+ const valid=teamMode?['team-roster','squad-builder','tactical-planner','community','player-news','club-profile','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','sponsors','admin'];
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
  if(['results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
  const visibleSection=id==='admin'?'transfers':id;
- ['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
+ ['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','sponsors'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
  document.querySelector('#rosterPanel').classList.toggle('hidden',!(teamMode&&id==='team-roster'));
  document.querySelector('#squadBuilderPanel').classList.toggle('hidden',!(teamMode&&id==='squad-builder'));
  document.querySelector('#tacticalPlannerPanel').classList.toggle('hidden',!(teamMode&&id==='tactical-planner'));
@@ -1962,7 +1994,7 @@ function showTab(id){
  document.querySelector('#teamFinancePanel').classList.toggle('hidden',!(teamMode&&id==='team-finance'));
  document.querySelector('#teamProfilePanel').classList.toggle('hidden',!(teamMode&&id==='club-profile'));
  document.querySelector('#teamPlayerRecordsPanel').classList.add('hidden');
- if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();}
+ if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();}\n if(id==='sponsors')renderOfficialSponsors();
  if(id==='player-stats')loadPublicSeasonStats();
  if(id==='player-news')loadPlayerRecords();
  
@@ -2428,4 +2460,34 @@ a{color:#c9b5f3}
  #player-stats .player-cumulative-scroll th:nth-child(6),#player-stats .player-cumulative-scroll td:nth-child(6){font-size:9px!important}
 }
 </style>
+<script id="official-sponsors-data">
+const officialSponsorDeals=[
+{club:'FC Barcelona',abbr:'BAR',main:'Spotify',mainFee:60,sleeve:'UNHCR',sleeveFee:8},
+{club:'Manchester City',abbr:'MCI',main:'Etihad Airways',mainFee:55,sleeve:'OKX',sleeveFee:10},
+{club:'Real Madrid',abbr:'RMA',main:'Emirates',mainFee:65,sleeve:'BMW',sleeveFee:4},
+{club:'Bayern Munich',abbr:'FCB',main:'Deutsche Telekom',mainFee:58,sleeve:'MAN',sleeveFee:7},
+{club:'Borussia Dortmund',abbr:'BVB',main:'1&1',mainFee:43,sleeve:'Wilo',sleeveFee:6},
+{club:'Bayer Leverkusen',abbr:'B04',main:'Barmenia',mainFee:32,sleeve:'Kieser',sleeveFee:5},
+{club:'Tottenham Hotspur',abbr:'TOT',main:'AIA',mainFee:48,sleeve:'HPE',sleeveFee:8},
+{club:'Arsenal',abbr:'ARS',main:'Adidas',mainFee:60,sleeve:'Visit Rwanda',sleeveFee:9},
+{club:'Paris Saint-Germain',abbr:'PSG',main:'Qatar Airways',mainFee:62,sleeve:'Dior',sleeveFee:7},
+{club:'Everton',abbr:'EVE',main:'B&M',mainFee:21,sleeve:'Christopher Ward',sleeveFee:4},
+{club:'Inter Milan',abbr:'INT',main:'Pirelli',mainFee:38,sleeve:'Brembo',sleeveFee:7}
+].map(x=>({...x,total:x.mainFee+x.sleeveFee}));
+function renderOfficialSponsors(){
+ const host=document.querySelector('#sponsorCards');if(!host)return;
+ const query=(document.querySelector('#sponsorSearch')?.value||'').trim().toLowerCase();
+ const sort=document.querySelector('#sponsorSort')?.value||'total';
+ const allBrands=officialSponsorDeals.flatMap(x=>[x.main,x.sleeve]);
+ document.querySelector('#sponsorClubCount').textContent=officialSponsorDeals.length;
+ document.querySelector('#sponsorBrandCount').textContent=new Set(allBrands.map(x=>x.toLowerCase())).size;
+ document.querySelector('#sponsorLeagueTotal').textContent=officialSponsorDeals.reduce((n,x)=>n+x.total,0)+'M';
+ const rows=officialSponsorDeals.filter(x=>[x.club,x.main,x.sleeve].join(' ').toLowerCase().includes(query));
+ rows.sort((a,b)=>sort==='name'?a.club.localeCompare(b.club):b.total-a.total);
+ if(!rows.length){host.innerHTML='<div class="sponsor-empty">검색 결과가 없습니다.</div>';return;}
+ host.innerHTML=rows.map(x=>'<article class="sponsor-card"><div class="sponsor-clubhead"><div class="sponsor-monogram">'+x.abbr+'</div><div><div class="sponsor-clubname">'+x.club+'</div><div class="sponsor-meta">OFFICIAL CLUB PARTNERS</div></div><span class="sponsor-unique">✓ UNIQUE</span></div><div class="sponsor-line"><div><div class="sponsor-label">MAIN SPONSOR</div><div class="sponsor-brand">'+x.main+'</div></div><div class="sponsor-fee">'+x.mainFee+'M</div></div><div class="sponsor-line"><div><div class="sponsor-label">SLEEVE SPONSOR</div><div class="sponsor-brand">'+x.sleeve+'</div></div><div class="sponsor-fee">'+x.sleeveFee+'M</div></div><div class="sponsor-total"><span>SEASON TOTAL</span><strong>'+x.total+'M</strong></div></article>').join('');
+}
+document.addEventListener('input',e=>{if(e.target?.id==='sponsorSearch')renderOfficialSponsors();});
+document.addEventListener('change',e=>{if(e.target?.id==='sponsorSort')renderOfficialSponsors();});
+</script>
 </body></html>
