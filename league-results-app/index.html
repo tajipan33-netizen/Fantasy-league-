@@ -2137,7 +2137,8 @@ function showTab(id){
  document.querySelector('#clubBackHome').classList.toggle('hidden',!teamMode);
  document.querySelector('#clubGoDirectory').classList.toggle('hidden',teamMode);
  document.querySelector('#clubGoDirectory').textContent='팀 관리하러 가기';
- if(id==='fa')loadFAMarket();\n if(id==='external-players')loadExternalPlayers();
+ if(id==='fa')loadFAMarket();
+ if(id==='external-players')loadExternalPlayers();
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==='admin')setTimeout(()=>{const target=document.querySelector('#adminDashboard:not(.hidden)')||document.querySelector('#adminLoginBox');target?.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
