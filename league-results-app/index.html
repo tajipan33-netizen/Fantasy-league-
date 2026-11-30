@@ -620,7 +620,21 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 .sponsor-disclaimer{padding:0 4px 18px;line-height:1.7}.sponsor-empty{text-align:center;color:var(--muted);padding:28px}
 @media(max-width:620px){.sponsor-grid{grid-template-columns:1fr}.sponsor-summary{gap:6px}.sponsor-stat{padding:12px 9px}.sponsor-stat small{font-size:9px}.sponsor-tools{display:grid;grid-template-columns:1fr}.sponsor-tools input,.sponsor-tools select{width:100%}}
 </style>
-</head><body><header class="site-header"><div class="brand-row"><div class="brand-mark"><span>⚽</span><b>SUPER<br>LEAGUE</b><small>EST. 2024</small></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><button class="tab" data-tab="sponsors">공식 후원사</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
+<style id="external-player-directory-style">
+#external-players .external-player-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:14px 0}
+#externalPlayerSearch{min-width:0;background:#101114;border:1px solid #414148;color:#fff;border-radius:8px;padding:12px;font:inherit}
+.external-player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.external-player-card{display:flex;gap:12px;align-items:center;min-width:0;padding:12px;border:1px solid #35353b;border-radius:12px;background:#17171b}
+.external-player-card img,.external-player-no-photo{width:76px;height:86px;flex:0 0 76px;object-fit:cover;border-radius:8px;background:#24242a}
+.external-player-no-photo{display:grid;place-items:center;color:#d5b775;font-size:12px;font-weight:800}
+.external-player-copy{min-width:0;flex:1}
+.external-player-copy b{display:block;font-size:15px;overflow-wrap:anywhere}
+.external-player-copy small{display:block;color:#aaa;margin-top:4px;font-size:12px;line-height:1.45}
+.external-player-value{color:#e0bd6a;font-weight:850;font-size:13px;margin-top:7px}
+.external-player-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.external-player-form input{width:100%;min-width:0;box-sizing:border-box;background:#101114;border:1px solid #414148;color:#fff;border-radius:8px;padding:11px}
+@media(max-width:620px){.external-player-grid{grid-template-columns:1fr}.external-player-form{grid-template-columns:1fr}}
+</style></head><body><header class="site-header"><div class="brand-row"><div class="brand-mark"><span>⚽</span><b>SUPER<br>LEAGUE</b><small>EST. 2024</small></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="external-players">슈퍼리그 외 선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><button class="tab" data-tab="sponsors">공식 후원사</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
 <section id="team-login" class="login-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="teamLoginTitle"><div class="login-backdrop" data-close-login></div><div class="login-dialog"><div class="login-dialog-head"><h2 id="teamLoginTitle">구단 로그인</h2><button class="login-close" type="button" data-close-login>닫기 ✕</button></div><div class="login-panel"><div class="field"><label for="teamSelect">소속 팀</label><select id="teamSelect"><option value="">팀을 선택하세요</option></select></div><div class="field"><label for="teamCode">팀 로그인 코드</label><input id="teamCode" type="password" minlength="4" maxlength="16" autocomplete="off" placeholder="4~16자리 영문 대문자·숫자"></div><button class="action" id="loginBtn">로그인</button><div class="login-status" id="loginStatus">팀을 선택하고 발급받은 코드를 입력하세요.</div></div></div></section>
 <section id="rosterPanel" class="hidden"><div class="panel">
  <div class="section-head"><h2>우리 팀 선수단 관리</h2><span class="hint" id="rosterTeamName">TEAM ROSTER</span></div>
@@ -660,6 +674,31 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
  <div class="notice">완료된 공식 경기 결과를 기준으로 승점·득실차·다득점 순으로 자동 정렬됩니다.</div>
 </section>
 <section id="player-stats" class="hidden"><div class="page-title">PLAYER SEASON LEADERS</div><div class="panel"><div class="section-head"><h2>득점 순위</h2><span class="hint">TOP SCORERS</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>득점</th></tr></thead><tbody id="topScorer1Rows"></tbody></table></div><h3 style="margin-top:18px">2부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>득점</th></tr></thead><tbody id="topScorer2Rows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>어시스트 순위</h2><span class="hint">TOP ASSISTS</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>도움</th></tr></thead><tbody id="topAssist1Rows"></tbody></table></div><h3 style="margin-top:18px">2부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>도움</th></tr></thead><tbody id="topAssist2Rows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>평점 순위</h2><span class="hint">TOP RATINGS</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>평균 평점</th></tr></thead><tbody id="topRating1Rows"></tbody></table></div><h3 style="margin-top:18px">2부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>평균 평점</th></tr></thead><tbody id="topRating2Rows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>선방 순위</h2><span class="hint">TOP SAVES</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>선방</th></tr></thead><tbody id="topSave1Rows"></tbody></table></div><h3 style="margin-top:18px">2부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>선방</th></tr></thead><tbody id="topSave2Rows"></tbody></table></div></div><div class="panel player-cumulative-panel"><div class="section-head"><h2>선수 누적 기록</h2><span class="hint">REGISTERED MATCH STATS ONLY</span></div><div class="table-wrap player-cumulative-scroll" role="region" aria-label="선수 누적 기록 표" tabindex="0"><table><thead><tr><th>선수</th><th>구단</th><th>출장</th><th>득점</th><th>도움</th><th>평균 평점</th><th>선방</th></tr></thead><tbody id="seasonPlayerStats"></tbody></table></div></div></section><section id="players" class="hidden"><div class="page-title">선수단</div><div class="panel"><div class="section-head"><h2>PLAYER SEARCH</h2><span class="hint">ALL CLUBS · PLAYER FINDER</span></div><div class="player-search-box"><input id="globalPlayerSearch" type="search" placeholder="선수 이름, 구단, 포지션 검색"><button type="button" class="action" id="globalPlayerSearchBtn">검색</button></div><div id="globalPlayerSearchResults" class="global-player-results"><div class="empty">선수 이름을 검색하세요.</div></div></div><div class="panel"><div class="section-head"><h2>PLAYER DIRECTORY</h2><span class="hint">ALL CLUB PLAYERS</span></div><div class="public-roster-tools"><div class="field"><label for="browseTeamSelect">구단 선택</label><select id="browseTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><button class="action" id="browseRosterBtn" type="button">선수단 보기</button></div><div class="field" style="max-width:240px"><label for="publicRosterSort">정렬 기준</label><select id="publicRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="publicRosterList" class="roster-list" style="margin-top:16px"><div class="empty">구단을 선택해 선수단을 확인하세요.</div></div></div></section>
+<section id="external-players" class="hidden">
+ <div class="page-title">슈퍼리그 외 선수</div>
+ <div class="panel">
+  <div class="section-head"><h2>GLOBAL PLAYER DIRECTORY</h2><span class="hint">OUTSIDE SUPER LEAGUE</span></div>
+  <p class="hint">슈퍼리그에 등록되지 않은 선수도 별도 목록으로 확인합니다. 시장 가치와 선수 사진은 관리자 등록 자료를 기준으로 표시합니다.</p>
+  <div class="external-player-search"><input id="externalPlayerSearch" type="search" placeholder="선수 이름, 소속 구단, 포지션 검색"><button class="action" id="externalPlayerSearchBtn" type="button">검색</button></div>
+  <div id="externalPlayerCount" class="hint">선수 목록을 불러오는 중...</div>
+  <div id="externalPlayerResults" class="external-player-grid"><div class="empty">선수 목록을 불러오는 중입니다.</div></div>
+ </div>
+ <div class="panel">
+  <div class="section-head"><h2>외부 선수 등록</h2><span class="hint">ADMIN ONLY</span></div>
+  <div id="externalPlayerAdminLogin" class="empty">관리자 로그인 후 외부 선수를 등록할 수 있습니다. 이적시장 → 관리자 승인 센터에서 로그인하세요.</div>
+  <form id="externalPlayerForm" class="external-player-form hidden">
+   <div class="field"><label for="externalName">선수 이름 *</label><input id="externalName" required maxlength="100" placeholder="예: Mohamed Salah"></div>
+   <div class="field"><label for="externalClub">현재 소속 구단</label><input id="externalClub" maxlength="100" placeholder="예: Liverpool"></div>
+   <div class="field"><label for="externalPosition">포지션</label><input id="externalPosition" maxlength="40" placeholder="예: RW"></div>
+   <div class="field"><label for="externalAge">나이</label><input id="externalAge" type="number" min="14" max="60" placeholder="예: 33"></div>
+   <div class="field"><label for="externalNationality">국적</label><input id="externalNationality" maxlength="80" placeholder="예: Egypt"></div>
+   <div class="field"><label for="externalValue">시장 가치 (€M)</label><input id="externalValue" type="number" min="0" step="0.1" placeholder="예: 45"></div>
+   <div class="field wide"><label for="externalPhoto">선수 사진 URL (https://)</label><input id="externalPhoto" type="url" placeholder="선수 사진 주소"></div>
+   <div class="field wide"><label for="externalSource">가치·사진 출처 URL</label><input id="externalSource" type="url" placeholder="Transfermarkt 등 출처 링크"></div>
+   <button class="action wide" type="submit" id="externalPlayerSubmit">외부 선수 등록</button><div id="externalPlayerStatus" class="login-status wide"></div>
+  </form>
+ </div>
+</section>
 <section id="clubs" class="hidden"><div class="page-title">참가 구단</div><div class="panel"><div class="section-head"><h2>OFFICIAL CLUBS</h2><span class="hint">SUPER LEAGUE TEAMS</span></div><div id="clubDirectory" class="club-directory"><div class="empty">구단 정보를 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2>구단 자금 및 지출 내역</h2><span class="hint">CLUB FINANCE · PUBLIC LEDGER</span></div><div class="field" style="max-width:320px"><label for="publicFinanceClub">구단 선택</label><select id="publicFinanceClub"><option value="">구단을 불러오는 중...</option></select></div><div id="publicClubFinance" class="roster-list" style="margin-top:14px"><div class="empty">자금 내역을 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2 id="clubRosterTitle">구단 선수단</h2><span class="hint">CLUB ROSTER</span></div><div class="field" style="max-width:240px"><label for="clubRosterSort">정렬 기준</label><select id="clubRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="clubRosterList" class="roster-list"><div class="empty">위에서 구단을 선택하세요.</div></div></div></section>
 <section id="youth" class="hidden"><div class="page-title">유스 및 코치진</div><div class="panel"><div class="section-head"><h2>YOUTH & STAFF DIRECTORY</h2><span class="hint">YOUTH · MANAGER · COACH · STAFF</span></div><div class="public-roster-tools"><div class="field"><label for="youthTeamSelect">구단 선택</label><select id="youthTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><div class="field"><label for="youthTypeSelect">분류</label><select id="youthTypeSelect"><option value="유스">유스 선수</option><option value="감독">감독</option><option value="코치">코치</option><option value="스태프">스태프</option><option value="">전체 보기</option></select></div><button class="action" id="youthRosterBtn" type="button">명단 보기</button></div><div class="field" style="max-width:240px"><label for="youthRosterSort">정렬 기준</label><select id="youthRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="youthRosterList" class="roster-list" style="margin-top:14px"><div class="empty">구단과 분류를 선택하세요.</div></div></div></section>
 <section id="fa" class="hidden"><div class="page-title">FREE AGENT MARKET</div><div class="panel"><div class="section-head"><h2>자유계약 선수</h2><span class="hint">FREE AGENTS</span></div><p class="hint">구단에서 방출된 선수들이 이곳에 표시됩니다. 로그인한 구단은 FA 선수를 영입할 수 있습니다.</p><div id="faRosterList" class="roster-list"><div class="empty">FA 명단을 불러오는 중입니다.</div></div></div></section>
@@ -1285,6 +1324,33 @@ function renderTransferBrowseResults(){
  items.forEach(p=>{const key=p.club_id||'unknown';if(!groups.has(key))groups.set(key,{name:p.club?.name||'소속 미상',players:[]});groups.get(key).players.push(p);});
  host.innerHTML=[...groups.entries()].map(([id,g])=>'<section class="market-club-group"><div class="section-head"><h3>'+esc(g.name)+'</h3><span class="hint">'+g.players.length+'명</span></div><div class="market-player-grid">'+g.players.map(p=>'<article class="market-player-card">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="" loading="lazy">':'<div class="person-photo-placeholder">PLAYER</div>')+'<div class="market-player-info"><h3>'+esc(p.name)+'</h3><p>'+esc([p.position||'포지션 미정',p.shirt_number?'#'+p.shirt_number:''].filter(Boolean).join(' · '))+'</p></div><span class="market-player-ovr">'+(p.overall?'OVR '+esc(p.overall):'OVR —')+'<br>'+(p.market_value_eur!=null?formatMarketValue(p.market_value_eur):'가치 미등록')+'</span><button type="button" class="market-offer-btn" data-market-offer="'+esc(p.id)+'">이 선수에게 제안하기</button></article>').join('')+'</div></section>').join('');
 }
+let externalPlayers=[];
+function externalMoney(v){if(v===null||v===undefined||v==='')return '가치 미등록';const n=Number(v);return n>=1000?'€'+(n/1000).toFixed(2)+'B':'€'+n.toLocaleString('ko-KR',{maximumFractionDigits:1})+'M';}
+function renderExternalPlayers(){
+ const q=(document.querySelector('#externalPlayerSearch').value||'').trim().toLocaleLowerCase('ko');
+ const list=externalPlayers.filter(p=>!q||[p.name,p.club_name,p.position,p.nationality].join(' ').toLocaleLowerCase('ko').includes(q));
+ document.querySelector('#externalPlayerCount').textContent='등록 선수 '+list.length+'명 · 슈퍼리그 공식 선수단과 별도 관리';
+ const host=document.querySelector('#externalPlayerResults');
+ host.innerHTML=list.length?list.map(p=>'<article class="external-player-card">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;external-player-no-photo&quot;>NO PHOTO</div>\'">':'<div class="external-player-no-photo">NO PHOTO</div>')+'<div class="external-player-copy"><b>'+esc(p.name)+'</b><small>'+esc(p.club_name||'미등록')+' · '+esc(p.position||'미정')+(p.age?' · '+p.age+'세':'')+'</small><small>'+esc(p.nationality||'국적 미등록')+'</small><div class="external-player-value">'+externalMoney(p.market_value_eur)+'</div>'+(p.source_url?'<a href="'+esc(p.source_url)+'" target="_blank" rel="noopener" class="hint">출처 확인 ↗</a>':'')+'</div>'+(adminSession?'<button type="button" class="delete-btn" data-external-delete="'+esc(p.id)+'">삭제</button>':'')+'</article>').join(''):'<div class="empty">검색 결과가 없습니다. 아직 등록된 외부 선수가 없다면 관리자에게 등록을 요청하세요.</div>';
+}
+async function loadExternalPlayers(){
+ const host=document.querySelector('#externalPlayerResults');if(!host)return;
+ try{const r=await teamRequest('listExternalPlayers',{},'');externalPlayers=r.players||[];renderExternalPlayers();}
+ catch(e){host.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
+ const form=document.querySelector('#externalPlayerForm');form.classList.toggle('hidden',!adminSession);document.querySelector('#externalPlayerAdminLogin').classList.toggle('hidden',!!adminSession);
+}
+document.querySelector('#externalPlayerSearch').addEventListener('input',renderExternalPlayers);
+document.querySelector('#externalPlayerSearchBtn').addEventListener('click',renderExternalPlayers);
+document.querySelector('#externalPlayerForm').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=document.querySelector('#externalPlayerSubmit'),status=document.querySelector('#externalPlayerStatus');btn.disabled=true;
+ try{await teamRequest('adminCreateExternalPlayer',{name:document.querySelector('#externalName').value,club_name:document.querySelector('#externalClub').value,position:document.querySelector('#externalPosition').value,age:document.querySelector('#externalAge').value,nationality:document.querySelector('#externalNationality').value,market_value_eur:document.querySelector('#externalValue').value,photo_url:document.querySelector('#externalPhoto').value,source_url:document.querySelector('#externalSource').value},adminSession);e.target.reset();status.textContent='외부 선수를 등록했습니다.';await loadExternalPlayers();}
+ catch(err){status.textContent=err.message;}finally{btn.disabled=false;}
+});
+document.querySelector('#externalPlayerResults').addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-external-delete]');if(!btn)return;if(!confirm('이 외부 선수 등록을 삭제할까요?'))return;btn.disabled=true;
+ try{await teamRequest('adminDeleteExternalPlayer',{id:btn.dataset.externalDelete},adminSession);await loadExternalPlayers();}
+ catch(err){alert(err.message);btn.disabled=false;}
+});
 async function loadTransferMarket(){
  const playerHost=document.querySelector('#transferBrowseResults'),historyHost=document.querySelector('#transferHistory');
  try{
@@ -1383,7 +1449,7 @@ document.querySelector('#transferAdminLogin').addEventListener('click',async()=>
  try{
   const result=await teamRequest('adminLogin',{code:document.querySelector('#transferAdminCode').value.trim().toUpperCase()},'');
   adminSession=result.token;sessionStorage.setItem('spfl_admin_session',adminSession);document.querySelector('#transferAdminCode').value='';
-  document.querySelector('#adminLoginBox').classList.add('hidden');document.querySelector('#adminDashboard').classList.remove('hidden');document.querySelector('#adminLoginStatus').textContent='관리자 인증 성공';await loadAdminTransfers();await loadAdminFriendlies();setAdminPane('core');loadAdminManagementData();loadAdminMatchManager();
+  document.querySelector('#adminLoginBox').classList.add('hidden');document.querySelector('#adminDashboard').classList.remove('hidden');document.querySelector('#adminLoginStatus').textContent='관리자 인증 성공';if(document.querySelector('#external-players:not(.hidden)'))loadExternalPlayers();await loadAdminTransfers();await loadAdminFriendlies();setAdminPane('core');loadAdminManagementData();loadAdminMatchManager();
  }catch(error){document.querySelector('#adminLoginStatus').textContent=error.message;}
  finally{btn.disabled=false;}
 });
@@ -2046,12 +2112,12 @@ const publicNavMarkup='<button class="tab active" data-tab="home">홈</button><b
 let teamWorkspaceMode=false;
 function showTab(id){
  const teamMode=teamWorkspaceMode&&!!teamSession;
- const valid=teamMode?['team-roster','squad-builder','tactical-planner','community','player-news','club-profile','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','sponsors','admin'];
+ const valid=teamMode?['team-roster','squad-builder','tactical-planner','community','player-news','club-profile','external-players','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','player-news','transfers','players','external-players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','sponsors','admin'];
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
  if(['results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
  const visibleSection=id==='admin'?'transfers':id;
- ['home','results','standings','community','player-news','transfers','players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','sponsors'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
+ ['home','results','standings','community','player-news','transfers','players','external-players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','sponsors'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
  document.querySelector('#rosterPanel').classList.toggle('hidden',!(teamMode&&id==='team-roster'));
  document.querySelector('#squadBuilderPanel').classList.toggle('hidden',!(teamMode&&id==='squad-builder'));
  document.querySelector('#tacticalPlannerPanel').classList.toggle('hidden',!(teamMode&&id==='tactical-planner'));
@@ -2071,7 +2137,7 @@ function showTab(id){
  document.querySelector('#clubBackHome').classList.toggle('hidden',!teamMode);
  document.querySelector('#clubGoDirectory').classList.toggle('hidden',teamMode);
  document.querySelector('#clubGoDirectory').textContent='팀 관리하러 가기';
- if(id==='fa')loadFAMarket();
+ if(id==='fa')loadFAMarket();\n if(id==='external-players')loadExternalPlayers();
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==='admin')setTimeout(()=>{const target=document.querySelector('#adminDashboard:not(.hidden)')||document.querySelector('#adminLoginBox');target?.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
@@ -2082,7 +2148,7 @@ function applyTeamMode(loggedIn){
  nav.classList.toggle('team-tabs-inline',!!loggedIn);
  teamWorkspaceMode=!!loggedIn;
  if(loggedIn){
-  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="tactical-planner">전술</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">선수 소식</button><button class="tab" data-tab="club-profile">구단 프로필</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="team-finance">자금 관리</button><button class="tab" data-tab="standings">리그 순위표</button>';
+  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="tactical-planner">전술</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">선수 소식</button><button class="tab" data-tab="club-profile">구단 프로필</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="external-players">외부 선수</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="team-finance">자금 관리</button><button class="tab" data-tab="standings">리그 순위표</button>';
   document.querySelector('#clubShortcuts').classList.add('visible');
   showTab('team-roster');
  }else{
