@@ -2281,7 +2281,24 @@ async function openPublicMatchDetail(matchId){
   const report=r.report||{},stats=r.stats||[];
   const events=Array.isArray(report.events)?report.events:[];
   const playerRows=stats.length?'<div class="table-wrap"><table><thead><tr><th>선수</th><th>구단</th><th>평점</th><th>득점</th><th>도움</th><th>선방</th><th>출장</th></tr></thead><tbody>'+stats.map(p=>'<tr><td>'+esc(p.player_name)+'</td><td>'+esc(p.club?.name||'-')+'</td><td>'+(p.rating??'-')+'</td><td>'+Number(p.goals||0)+'</td><td>'+Number(p.assists||0)+'</td><td>'+Number(p.saves||0)+'</td><td>'+((p.minutes_played||0)>0?esc(p.minutes_played)+'분':(p.played?'출전':'-'))+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">등록된 선수별 경기 기록이 없습니다.</div>';
-  const eventLabels={goal:'득점',assist:'도움',lineup:'선발 / BEST 11',sub:'교체 출전',yellow:'경고',red:'퇴장',injury:'부상',discipline:'징계'};const eventRows=events.length?'<h3>경기 주요 이벤트</h3>'+events.map(x=>'<div class="match-report-event">'+esc([x.minute?x.minute+"'":'',x.club||'',x.player_name||x.player||'',x.description||x.note||eventLabels[x.type]||x.event||''].filter(Boolean).join(' · '))+'</div>').join(''):'';
+  const eventLabels={goal:'득점',assist:'도움',lineup:'선발 / BEST 11',sub:'교체 출전',yellow:'경고',red:'퇴장',injury:'부상',discipline:'징계'};
+  // 경기 이벤트에서도 같은 선수의 득점/도움은 시간과 언어 표기가 달라도 한 줄로 합칩니다.
+  const groupedEvents=new Map(),otherEvents=[];
+  events.forEach(x=>{
+   const type=x.type||'',rawName=x.player_name||x.player||'',club=x.club||x.club_name||'';
+   if((type==='goal'||type==='assist')&&rawName){
+    const name=canonicalSeasonPlayerName(club,rawName),key=type+'|'+String(club).normalize('NFKC').trim().toLocaleLowerCase('ko-KR')+'|'+String(name).normalize('NFKC').trim().toLocaleLowerCase('ko-KR').replace(/[\\s.·'’_-]/g,'');
+    let item=groupedEvents.get(key);if(!item){item={type,name,club,minutes:[],count:0,description:x.description||x.note||''};groupedEvents.set(key,item);}
+    if(x.minute!==undefined&&x.minute!==null&&String(x.minute).trim())item.minutes.push(String(x.minute).trim());
+    item.count+=Math.max(1,Number(x.count)||1);
+    if(/[가-힣]/.test(name)&&!/[가-힣]/.test(item.name))item.name=name;
+   }else otherEvents.push(x);
+  });
+  const mergedEvents=[...groupedEvents.values()].map(x=>({...x,minute:[...new Set(x.minutes)].join(', ')})).concat(otherEvents);
+  const eventRows=mergedEvents.length?'<h3>경기 주요 이벤트</h3>'+mergedEvents.map(x=>{
+   if(x.type==='goal'||x.type==='assist')return '<div class="match-report-event">'+esc([x.minute?(x.minute.split(', ').map(m=>m+"'").join(', ')):'',x.club,x.name,(x.type==='goal'?'득점':'도움')+' '+x.count].filter(Boolean).join(' · '))+'</div>';
+   return '<div class="match-report-event">'+esc([x.minute?x.minute+"'":'',x.club||'',x.player_name||x.player||'',x.description||x.note||eventLabels[x.type]||x.event||''].filter(Boolean).join(' · '))+'</div>';
+  }).join(''):'';
   body.innerHTML=(report.match_report?'<p style="white-space:pre-wrap;line-height:1.8">'+esc(report.match_report)+'</p>':'<p class="empty">등록된 경기 내용이 없습니다.</p>')+eventRows+'<h3 style="margin-top:18px">선수별 경기 기록</h3>'+playerRows;
  }catch(err){body.innerHTML='<div class="empty">경기 정보를 불러오지 못했습니다: '+esc(err.message)+'</div>'}
 }
