@@ -2659,7 +2659,9 @@ const officialSponsorDeals=[
 {club:'Arsenal',abbr:'ARS',main:'Adidas',mainFee:60,sleeve:'Visit Rwanda',sleeveFee:9},
 {club:'Paris Saint-Germain',abbr:'PSG',main:'Qatar Airways',mainFee:62,sleeve:'Dior',sleeveFee:7},
 {club:'Everton',abbr:'EVE',main:'B&M',mainFee:21,sleeve:'Christopher Ward',sleeveFee:4},
-{club:'Inter Milan',abbr:'INT',main:'Pirelli',mainFee:38,sleeve:'Brembo',sleeveFee:7}
+{club:'Inter Milan',abbr:'INT',main:'Pirelli',mainFee:38,sleeve:'Brembo',sleeveFee:7},
+{club:'COMOΣCA FC',abbr:'COM',main:'BPER Banca',mainFee:25,sleeve:'Poliform',sleeveFee:6},
+{club:'Chelsea',abbr:'CHE',main:'Infinite Athlete',mainFee:50,sleeve:'BingX',sleeveFee:8}
 ].map(x=>({...x,total:x.mainFee+x.sleeveFee}));
 function renderOfficialSponsors(){
  const host=document.querySelector('#sponsorCards');if(!host)return;
