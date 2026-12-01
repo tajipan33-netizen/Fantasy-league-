@@ -1091,8 +1091,22 @@ async function loadLeague(){
    if(statRes.error)throw statRes.error;
    const clubNames=new Map(data.teams.map(c=>[c.id,c.name]));
    const aggregate=new Map();
-   (statRes.data||[]).forEach(s=>{const key=s.club_id+'|'+s.player_name;const item=aggregate.get(key)||{player_name:s.player_name,club_name:clubNames.get(s.club_id)||'',goals:0,assists:0};item.goals+=Number(s.goals||0);item.assists+=Number(s.assists||0);aggregate.set(key,item)});
-   data.scorers=[...aggregate.values()].filter(p=>p.goals>0).sort((a,b)=>b.goals-a.goals||b.assists-a.assists);
+   (statRes.data||[]).forEach(s=>{
+    const playerName=String(s.player_name||'').normalize('NFKC').trim().replace(/\\s+/g,' ');
+    if(!playerName)return;
+    // 선수의 누적 기록은 소속 구단이 아니라 선수 이름을 기준으로 합산합니다.
+    const key=playerName.toLocaleLowerCase('ko-KR');
+    let item=aggregate.get(key);
+    if(!item){item={player_name:playerName,club_names:new Set(),goals:0,assists:0};aggregate.set(key,item);}
+    const clubName=clubNames.get(s.club_id);
+    if(clubName)item.club_names.add(clubName);
+    item.goals+=Number(s.goals||0);
+    item.assists+=Number(s.assists||0);
+   });
+   data.scorers=[...aggregate.values()]
+    .map(p=>({...p,club_name:[...p.club_names].join(' · ')||'-'}))
+    .filter(p=>p.goals>0)
+    .sort((a,b)=>b.goals-a.goals||b.assists-a.assists||a.player_name.localeCompare(b.player_name,'ko'));
   }
   render();
   try{const savedPublicTab=localStorage.getItem('spfl_public_active_tab');if(['results','standings'].includes(savedPublicTab))showTab(savedPublicTab);}catch{}
