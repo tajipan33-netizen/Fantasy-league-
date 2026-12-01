@@ -1683,12 +1683,29 @@ const PLAYER_NAME_ALIASES={
  '요스날':{'가브리엘 마갈량이스':'가브리에우 마갈량이스'},
  '존잘꽃미남':{'Aleksandar Pavlović':'파블로비치','Alphonso Davies':'알폰소 데이비스','Dayot Upamecano':'다요 우파메카노','Harry Kane':'해리 케인','Jamal Musiala':'자말 무시알라','Jonathan Tah':'요나단 타','Joshua Kimmich':'요주아 키미히','Josip Stanišić':'요시프 스타니시치','Kim Min-jae':'김민재','Konrad Laimer':'콘라트 라이머','Luis Díaz':'루이스 디아스','Manuel Neuer':'마누엘 노이어','Michael Olise':'마이클 올리세','Serge Gnabry':'세르주 그나브리','Tom Bischof':'톰 비쇼프'}
 };
-function canonicalSeasonPlayerName(clubName,playerName){return PLAYER_NAME_ALIASES[clubName]?.[playerName]||playerName;}
+const GLOBAL_PLAYER_NAME_ALIASES={
+ 'cole palmer':'콜 팔머','콜팔머':'콜 팔머','콜 팔머':'콜 팔머',
+ 'erling haaland':'엘링 홀란드','엘링 홀란':'엘링 홀란드','홀란':'엘링 홀란드',
+ 'son heung-min':'손흥민','son heung min':'손흥민',
+ 'mohamed salah':'모하메드 살라',
+ 'kevin de bruyne':'케빈 더브라위너','kevin debruyne':'케빈 더브라위너',
+ 'bukayo saka':'부카요 사카','declan rice':'데클란 라이스',
+ 'bruno fernandes':'브루노 페르난데스',
+ 'virgil van dijk':'버질 반 다이크',
+ 'kylian mbappe':'킬리안 음바페','kylian mbappé':'킬리안 음바페',
+ 'jude bellingham':'주드 벨링엄','lamine yamal':'라민 야말',
+ 'harry kane':'해리 케인','lionel messi':'리오넬 메시',
+ 'cristiano ronaldo':'크리스티아누 호날두'
+};
+function canonicalSeasonPlayerName(clubName,playerName){
+ const raw=String(playerName||'').normalize('NFKC').trim().replace(/\\s+/g,' ');
+ const lower=raw.toLocaleLowerCase('ko-KR');
+ return GLOBAL_PLAYER_NAME_ALIASES[lower]||GLOBAL_PLAYER_NAME_ALIASES[lower.replace(/[.·'’_-]/g,' ')]||PLAYER_NAME_ALIASES[clubName]?.[raw]||raw;
+}
 async function loadPublicSeasonStats(){
  const body=document.querySelector('#seasonPlayerStats');if(body)body.innerHTML='<tr><td colspan="7">불러오는 중...</td></tr>';
- try{const r=await teamRequest('listPublicSeasonStats',{},'');const map=new Map();(r.stats||[]).forEach(x=>{const clubName=x.club?.name||'-';const canonicalName=canonicalSeasonPlayerName(clubName,x.player_name);const k=x.club_id+'|'+canonicalName;let a=map.get(k);if(!a){a={name:canonicalName,club:clubName,club_id:x.club_id,apps:0,g:0,assists:0,saves:0,rs:0,rn:0,y:0,red:0};map.set(k,a)}if(x.played||x.minutes_played>0)a.apps++;a.g+=Number(x.goals||0);a.assists+=Number(x.assists||0);a.saves+=Number(x.saves||0);if(x.rating!=null&&(x.played||Number(x.minutes_played)>0)){const rawRating=Number(x.rating);a.rs+=rawRating>10?rawRating/10:rawRating;a.rn++}a.y+=Number(x.yellow_cards||0);a.red+=Number(x.red_cards||0)});seasonPlayerStatsMap=map;const vals=[...map.values()].filter(x=>x.apps||x.g||x.assists||x.saves||x.rn||x.y||x.red);
- const clubDivision=new Map((data.teams||[]).map(t=>[t.id,t.division]));
- const drawDivision=(id,key,division)=>{const el=document.querySelector('#'+id);if(!el)return;const rows=vals.filter(x=>clubDivision.get(x.club_id)===division&&(key==='rating'?x.rn>0:x[key]>0)).sort((a,b)=>(key==='rating'?(b.rs/b.rn)-(a.rs/a.rn):b[key]-a[key])||a.name.localeCompare(b.name));el.innerHTML=rows.length?rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.club)+'</td><td><b>'+(key==='rating'?(x.rs/x.rn).toFixed(1):x[key])+'</b></td></tr>').join(''):'<tr><td colspan="4">아직 등록된 기록이 없습니다.</td></tr>'};
+ try{const r=await teamRequest('listPublicSeasonStats',{},'');const map=new Map();(r.stats||[]).forEach(x=>{const clubName=x.club?.name||'-';const canonicalName=canonicalSeasonPlayerName(clubName,x.player_name);const k=canonicalName.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/[\\s.·'’_-]/g,'');let a=map.get(k);if(!a){a={name:canonicalName,clubs:new Set(),club_ids:new Set(),divisions:new Set(),apps:0,g:0,assists:0,saves:0,rs:0,rn:0,y:0,red:0};map.set(k,a)}if(clubName!=='-')a.clubs.add(clubName);if(x.club_id)a.club_ids.add(x.club_id);const division=(data.teams||[]).find(t=>t.id===x.club_id)?.division;if(division)a.divisions.add(division);if(/[가-힣]/.test(canonicalName)&&!/[가-힣]/.test(a.name))a.name=canonicalName;if(x.played||x.minutes_played>0)a.apps++;a.g+=Number(x.goals||0);a.assists+=Number(x.assists||0);a.saves+=Number(x.saves||0);if(x.rating!=null&&(x.played||Number(x.minutes_played)>0)){const rawRating=Number(x.rating);a.rs+=rawRating>10?rawRating/10:rawRating;a.rn++}a.y+=Number(x.yellow_cards||0);a.red+=Number(x.red_cards||0)});const vals=[...map.values()].map(x=>({...x,club:[...x.clubs].join(' · ')||'-'}));seasonPlayerStatsMap=map;
+ const drawDivision=(id,key,division)=>{const el=document.querySelector('#'+id);if(!el)return;const rows=vals.filter(x=>x.divisions.has(division)&&(key==='rating'?x.rn>0:x[key]>0)).sort((a,b)=>(key==='rating'?(b.rs/b.rn)-(a.rs/a.rn):b[key]-a[key])||a.name.localeCompare(b.name));el.innerHTML=rows.length?rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.club)+'</td><td><b>'+(key==='rating'?(x.rs/x.rn).toFixed(1):x[key])+'</b></td></tr>').join(''):'<tr><td colspan="4">아직 등록된 기록이 없습니다.</td></tr>'};
  ['1부','2부'].forEach((division,index)=>{const suffix=(index+1)+'Rows';drawDivision('topScorer'+suffix,'g',division);drawDivision('topAssist'+suffix,'assists',division);drawDivision('topRating'+suffix,'rating',division);drawDivision('topSave'+suffix,'saves',division)});
  if(body){const rows=vals.sort((a,b)=>b.g-a.g||b.assists-a.assists);body.innerHTML=rows.length?rows.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.club)+'</td><td>'+x.apps+'</td><td>'+x.g+'</td><td>'+x.assists+'</td><td>'+(x.rn?(x.rs/x.rn).toFixed(1):'-')+'</td><td>'+x.saves+'</td></tr>').join(''):'<tr><td colspan="7">아직 누적 기록이 등록된 선수가 없습니다.</td></tr>'}
  }catch(e){if(body)body.innerHTML='<tr><td colspan="7">'+esc(e.message)+'</td></tr>';['#topScorer1Rows','#topScorer2Rows','#topAssist1Rows','#topAssist2Rows','#topRating1Rows','#topRating2Rows','#topSave1Rows','#topSave2Rows'].forEach(id=>{const el=document.querySelector(id);if(el)el.innerHTML='<tr><td colspan="4">'+esc(e.message)+'</td></tr>'})}
