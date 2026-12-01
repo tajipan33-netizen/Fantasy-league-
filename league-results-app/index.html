@@ -1090,18 +1090,42 @@ async function loadLeague(){
    const statRes=await db.from('spfl_match_player_stats').select('match_id,club_id,player_name,goals,assists').in('match_id',ids);
    if(statRes.error)throw statRes.error;
    const clubNames=new Map(data.teams.map(c=>[c.id,c.name]));
+   // 한글/영문 표기와 흔한 별칭을 같은 선수 키로 정규화합니다.
+   const playerAliases={
+    'cole palmer':'colepalmer','콜 팔머':'colepalmer','콜팔머':'colepalmer',
+    'erling haaland':'erlinghaaland','엘링 홀란':'erlinghaaland','엘링 홀란드':'erlinghaaland','홀란':'erlinghaaland','홀란드':'erlinghaaland',
+    'mohamed salah':'mohamedsalah','모하메드 살라':'mohamedsalah','모 살라':'mohamedsalah',
+    'kevin de bruyne':'kevindebruyne','케빈 더브라위너':'kevindebruyne','케빈 데 브라위너':'kevindebruyne',
+    'son heung-min':'sonheungmin','손흥민':'sonheungmin',
+    'bukayo saka':'bukayosaka','부카요 사카':'bukayosaka',
+    'declan rice':'declanrice','데클란 라이스':'declanrice',
+    'bruno fernandes':'brunofernandes','브루노 페르난데스':'brunofernandes','브루노 페르난데스':'brunofernandes',
+    'virgil van dijk':'virgilvandijk','버질 반 다이크':'virgilvandijk',
+    'kylian mbappe':'kylianmbappe','킬리안 음바페':'kylianmbappe','킬리안 음바페':'kylianmbappe',
+    'jude bellingham':'judebellingham','주드 벨링엄':'judebellingham',
+    'pedri':'pedri','페드리':'pedri','lamine yamal':'lamineyamal','라민 야말':'lamineyamal',
+    'raphinha':'raphinha','하피냐':'raphinha','vinicius junior':'viniciusjunior','비니시우스 주니오르':'viniciusjunior','비니시우스':'viniciusjunior',
+    'harry kane':'harrykane','해리 케인':'harrykane','cristiano ronaldo':'cristianoronaldo','크리스티아누 호날두':'cristianoronaldo',
+    'lionel messi':'lionelmessi','리오넬 메시':'lionelmessi'
+   };
+   const playerKey=name=>{
+    const clean=String(name||'').normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/\\s+/g,' ').trim();
+    return playerAliases[clean]||clean.replace(/[\\s.·'’_-]/g,'');
+   };
    const aggregate=new Map();
    (statRes.data||[]).forEach(s=>{
     const playerName=String(s.player_name||'').normalize('NFKC').trim().replace(/\\s+/g,' ');
     if(!playerName)return;
-    // 선수의 누적 기록은 소속 구단이 아니라 선수 이름을 기준으로 합산합니다.
-    const key=playerName.toLocaleLowerCase('ko-KR');
+    // 득점 시간·소속 구단·언어 표기와 관계없이 선수별 득점과 도움을 누적합니다.
+    const key=playerKey(playerName);
     let item=aggregate.get(key);
     if(!item){item={player_name:playerName,club_names:new Set(),goals:0,assists:0};aggregate.set(key,item);}
     const clubName=clubNames.get(s.club_id);
     if(clubName)item.club_names.add(clubName);
     item.goals+=Number(s.goals||0);
     item.assists+=Number(s.assists||0);
+    // 표기 언어가 달라도 한글 이름을 우선 표시합니다.
+    if(/[가-힣]/.test(playerName)&&!/[가-힣]/.test(item.player_name))item.player_name=playerName;
    });
    data.scorers=[...aggregate.values()]
     .map(p=>({...p,club_name:[...p.club_names].join(' · ')||'-'}))
