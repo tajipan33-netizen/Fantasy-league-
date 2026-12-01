@@ -634,7 +634,60 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 .external-player-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .external-player-form input{width:100%;min-width:0;box-sizing:border-box;background:#101114;border:1px solid #414148;color:#fff;border-radius:8px;padding:11px}
 @media(max-width:620px){.external-player-grid{grid-template-columns:1fr}.external-player-form{grid-template-columns:1fr}}
-</style></head><body><header class="site-header"><div class="brand-row"><div class="brand-mark"><span>⚽</span><b>SUPER<br>LEAGUE</b><small>EST. 2024</small></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="external-players">슈퍼리그 외 선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><button class="tab" data-tab="sponsors">공식 후원사</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
+</style>
+<style id="spfl-ftma-ux-refresh">
+/* SUPER LEAGUE visual refresh — FTMA-inspired UX, existing data and workflows retained */
+:root{--bg:#090a0c;--panel:#121418;--line:#292c31;--muted:#9b9da4;--gold:#d8b45b;--gold2:#f0d58c}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -15%,#282114 0,#111216 38%,#090a0c 76%);color:#f5f4ef}
+header.site-header{max-width:1240px;padding:34px 24px 22px}
+.wrap{max-width:1240px}
+.tabs{gap:7px;padding:8px;margin:12px 0 22px;background:#101114;border:1px solid #282a2e;border-radius:15px}
+.tabs>.tab{border:1px solid transparent;border-radius:10px;background:transparent;color:#b9b8b1;transition:background .18s,border-color .18s,color .18s}
+.tabs>.tab:hover{background:#202126;color:#fff;border-color:#35373c}
+.tabs>.tab.active{background:linear-gradient(135deg,#f0d58c,#c8a44b);color:#17140d;border-color:#e2c574;box-shadow:0 4px 16px #d8b45b25}
+.panel{background:linear-gradient(145deg,#17191d,#111317);border:1px solid #2a2d32;border-radius:17px;padding:22px;box-shadow:0 14px 34px #0004}
+.section-head{padding-bottom:12px;border-bottom:1px solid #292c31}
+.section-head h2{font-size:17px;letter-spacing:.015em}
+.hint,.sub,.meta{color:#a0a2a8}
+.page-title,.market-kicker,.hero-kicker{color:var(--gold);letter-spacing:.16em;font-weight:850}
+.home-hero{overflow:hidden;border:1px solid #383126;border-radius:20px;background:radial-gradient(ellipse at 88% 18%,#51401f55,transparent 42%),linear-gradient(115deg,#191a1e,#0e0f12 70%);box-shadow:0 18px 48px #0005}
+.home-hero .hero-image-space{background:linear-gradient(135deg,#262117,#111216 70%);min-height:210px}
+.home-hero .hero-empty{color:#d9bd75;letter-spacing:.22em;font-weight:900}
+.home-hero .hero-copy{padding:30px}
+.home-hero .hero-copy h2{font-size:clamp(25px,4vw,40px);line-height:1.25;letter-spacing:-.04em}
+.home-hero .hero-copy p{color:#b4b4b8;line-height:1.7}
+.hero-link,.action{border-radius:10px;font-weight:800;transition:transform .16s,filter .16s}
+.hero-link{background:linear-gradient(135deg,#f0d58c,#c7a34e);color:#17140d;border:0;padding:12px 18px}
+.hero-link:hover,.action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.official-news-panel,.home-standings-panel,.fotmob-fixtures{border-radius:17px}
+.club-directory{gap:14px}
+.club-directory>*{border:1px solid #303238!important;border-radius:14px!important;background:linear-gradient(145deg,#1b1d21,#121418)!important;transition:border-color .18s,transform .18s}
+.club-directory>*:hover{border-color:#b99a53!important;transform:translateY(-2px)}
+.roster-list{gap:10px}
+.roster-list>*{border-radius:12px}
+.person-card,.roster-person-card{border:1px solid #2d3035;background:linear-gradient(120deg,#1b1d21,#131519);border-radius:13px}
+input,select,textarea{border-radius:9px!important;border-color:#373a40!important;background:#0e1013!important;color:#f5f4ef!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #d8b45b66!important;border-color:#d8b45b!important}
+button.action,.action{background:linear-gradient(135deg,#e5c575,#b99543);color:#17140d;border:1px solid #e4c574}
+table{border-collapse:separate;border-spacing:0}
+thead th{background:#202126;color:#e3c879;font-size:11px;letter-spacing:.05em}
+tbody tr:hover{background:#ffffff08}
+#transfers>.panel:first-child{border:1px solid #34302a;border-radius:20px;background:radial-gradient(circle at 88% 8%,#5a472455 0,transparent 36%),linear-gradient(145deg,#17191d,#0e1013);box-shadow:0 18px 45px #0005}
+.transfer-flow{border:1px solid #39342a;border-radius:12px;background:#0d0f12;padding:13px}
+.transfer-flow span{color:#e1c779;font-weight:750}
+@media(max-width:620px){
+ header.site-header{padding:22px 14px 16px}
+ .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:6px;border-radius:12px;scrollbar-width:thin}
+ .tabs>.tab,.tabs>a.tab{flex:0 0 auto;min-width:max-content;padding:11px 13px;font-size:12px}
+ .panel{margin:10px 8px;padding:15px;border-radius:14px}
+ .home-hero{margin:8px;border-radius:15px}
+ .home-hero .hero-copy{padding:22px 18px}
+ .home-hero .hero-image-space{min-height:130px}
+ #transfers>.panel:first-child{margin:8px;padding:23px 16px;border-radius:15px}
+}
+</style>
+</head><body><header class="site-header"><div class="brand-row"><div class="brand-mark"><span>⚽</span><b>SUPER<br>LEAGUE</b><small>EST. 2024</small></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="external-players">슈퍼리그 외 선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><button class="tab" data-tab="sponsors">공식 후원사</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
 <section id="team-login" class="login-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="teamLoginTitle"><div class="login-backdrop" data-close-login></div><div class="login-dialog"><div class="login-dialog-head"><h2 id="teamLoginTitle">구단 로그인</h2><button class="login-close" type="button" data-close-login>닫기 ✕</button></div><div class="login-panel"><div class="field"><label for="teamSelect">소속 팀</label><select id="teamSelect"><option value="">팀을 선택하세요</option></select></div><div class="field"><label for="teamCode">팀 로그인 코드</label><input id="teamCode" type="password" minlength="4" maxlength="16" autocomplete="off" placeholder="4~16자리 영문 대문자·숫자"></div><button class="action" id="loginBtn">로그인</button><div class="login-status" id="loginStatus">팀을 선택하고 발급받은 코드를 입력하세요.</div></div></div></section>
 <section id="rosterPanel" class="hidden"><div class="panel">
  <div class="section-head"><h2>우리 팀 선수단 관리</h2><span class="hint" id="rosterTeamName">TEAM ROSTER</span></div>
