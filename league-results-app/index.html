@@ -714,7 +714,7 @@ a{color:var(--mint)}
 <path d="M312 139 C420 147 396 211 300 250" fill="none" stroke="#f2cf69" stroke-width="12" stroke-linecap="round"/>
 <path d="M72 120 270 279 320 302 320 111 270 145 270 226 120 105Z" fill="none" stroke="#050505" stroke-width="2"/>
 </svg>
-<div class="brand-wordmark"><strong>뉴판타지리그</strong><span>NEW FANTASY LEAGUE</span></div></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="external-players">뉴판타지리그 외 선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="ea-ratings">EA 공식 RATING</button><button class="tab" data-tab="sponsors">공식 후원사</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
+<div class="brand-wordmark"><strong>뉴판타지리그</strong><span>NEW FANTASY LEAGUE</span></div></div><div class="header-actions"><button class="header-login" id="headerTeamLogin">구단 로그인</button><button class="header-admin" id="headerAdmin">관리자</button></div></div></header><main class="wrap"><div id="clubShortcuts" class="club-shortcuts" aria-label="구단 바로가기"><button type="button" id="clubBackHome">홈으로 가기</button><button type="button" class="primary" id="clubGoDirectory">팀으로 가기</button></div><nav class="tabs single-row-nav" aria-label="리그 메뉴"><button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="results">경기 결과</button><button class="tab" data-tab="standings">순위표</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="external-players">뉴판타지리그 외 선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치진</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="sponsors">공식 후원사</button><a class="tab" href="https://www.transfermarkt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center">Transfermarkt ↗</a></nav>
 <section id="team-login" class="login-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="teamLoginTitle"><div class="login-backdrop" data-close-login></div><div class="login-dialog"><div class="login-dialog-head"><h2 id="teamLoginTitle">구단 로그인</h2><button class="login-close" type="button" data-close-login>닫기 ✕</button></div><div class="login-panel"><div class="field"><label for="teamSelect">소속 팀</label><select id="teamSelect"><option value="">팀을 선택하세요</option></select></div><div class="field"><label for="teamCode">팀 로그인 코드</label><input id="teamCode" type="password" minlength="4" maxlength="16" autocomplete="off" placeholder="4~16자리 영문 대문자·숫자"></div><button class="action" id="loginBtn">로그인</button><div class="login-status" id="loginStatus">팀을 선택하고 발급받은 코드를 입력하세요.</div></div></div></section>
 <section id="rosterPanel" class="hidden"><div class="panel">
  <div class="section-head"><h2>우리 팀 선수단 관리</h2><span class="hint" id="rosterTeamName">TEAM ROSTER</span></div>
@@ -723,7 +723,7 @@ a{color:var(--mint)}
   <div class="field"><label for="personName">이름 *</label><input id="personName" required maxlength="80" placeholder="선수 또는 스태프 이름"></div>
   <div class="field"><label for="personPosition">포지션 / 역할</label><input id="personPosition" maxlength="60" placeholder="예: ST, CB, 감독"></div>
   <div class="field"><label for="personNumber">등번호</label><input id="personNumber" type="number" min="0" max="99" placeholder="선수만 입력"></div>
-  <div class="field"><label for="personOverall">OVR</label><input id="personOverall" type="number" min="1" max="99" placeholder="선수만 입력"></div><div class="field"><label for="personMarketValue">시장 가치 (Transfermarkt · €M)</label><input id="personMarketValue" type="number" min="0" max="999999" step="0.01" placeholder="예: 45"><button class="action" id="lookupTransfermarktValue" type="button" style="margin-top:8px;width:100%">① Google에서 선수 고유 영문 이름 찾기 ↗</button><input id="personEnglishName" type="text" maxlength="100" placeholder="Google에서 확인한 선수 영문 이름 입력" style="margin-top:8px"><button class="action" id="lookupTransfermarktEnglish" type="button" style="margin-top:8px;width:100%">② 영문 이름으로 Transfermarkt 검색 ↗</button><small class="hint" id="transfermarktLookupHelp">한국어 선수 이름으로 Google 검색 → 공식 영문 이름 확인 → Transfermarkt 검색 순서로 이용하세요. 임의 한글 발음 변환은 하지 않습니다.</small></div>
+  <div class="field"><label for="personMarketValue">시장 가치 (Transfermarkt · €M)</label><input id="personMarketValue" type="number" min="0" max="999999" step="0.01" placeholder="예: 45"><button class="action" id="lookupTransfermarktValue" type="button" style="margin-top:8px;width:100%">① Google에서 선수 고유 영문 이름 찾기 ↗</button><input id="personEnglishName" type="text" maxlength="100" placeholder="Google에서 확인한 선수 영문 이름 입력" style="margin-top:8px"><button class="action" id="lookupTransfermarktEnglish" type="button" style="margin-top:8px;width:100%">② 영문 이름으로 Transfermarkt 검색 ↗</button><small class="hint" id="transfermarktLookupHelp">한국어 선수 이름으로 Google 검색 → 공식 영문 이름 확인 → Transfermarkt 검색 순서로 이용하세요. 임의 한글 발음 변환은 하지 않습니다.</small></div>
   <div class="field"><label for="personAge">나이</label><input id="personAge" type="number" min="1" max="100" placeholder="선택 입력"></div>
   <div class="field"><label for="personNation">국적</label><input id="personNation" maxlength="60" placeholder="예: 대한민국"></div>
   <div class="field wide"><label for="personPhotoFile">선수 사진 파일 (선택)</label><input id="personPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="personPhotoPreview" class="photo-preview" alt="사진 미리보기"><div class="photo-help">JPG · PNG · WEBP / 최대 5MB</div></div>
@@ -853,19 +853,7 @@ a{color:var(--mint)}
  </div>
  <div class="panel"><div class="section-head"><h2>이적 완료 기록</h2><span class="hint">COMPLETED TRANSFERS</span></div><div id="transferHistory"><div class="empty">공식 이적 기록을 불러오는 중입니다.</div></div></div>
 </section>
-<section id="ea-ratings" class="hidden">
- <div class="page-title">EA SPORTS FC · OFFICIAL RATINGS</div>
- <div class="panel">
-  <div class="section-head"><h2>EA SPORTS 공식 선수 평점</h2><span class="hint">OFFICIAL EA RATINGS</span></div>
-  <p class="hint">NEW FANTASY LEAGUE 선수의 공식 FC 평점은 EA SPORTS가 공개한 원본 데이터만 기준으로 확인합니다. 별도의 GPT 재측정이나 임의 보정 평점은 제공하지 않습니다.</p>
-  <p style="line-height:1.8">아래 공식 EA SPORTS 페이지에서 선수 이름, 구단, 포지션 및 OVR을 검색할 수 있습니다. EA가 공개한 공식 평점과 게임 내 선수 아이템의 기준을 확인해 주세요.</p>
-  <a class="action" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px" href="https://www.ea.com/ko/games/ea-sports-fc/ratings" target="_blank" rel="noopener">EA SPORTS 공식 FC 선수 평점 열기 ↗</a>
-  <div class="transfer-offer" style="margin-top:20px">
-   <h3>평점 적용 원칙</h3>
-   <div class="transfer-meta">• EA SPORTS 공식 사이트에 공개된 OVR만 공식 평점으로 인정합니다.<br>• 공식 데이터에서 확인되지 않는 선수는 임의의 OVR을 부여하지 않습니다.<br>• EA 공식 평점과 NEW FANTASY LEAGUE 자체 선수 능력치는 서로 구분합니다.</div>
-  </div>
- </div>
-</section>
+
 
 <section id="transfermarkt" class="hidden">
  <div class="page-title">TRANSFERMARKT · MARKET VALUES</div>
@@ -1322,7 +1310,6 @@ function startRosterEdit(id){
  document.querySelector('#personName').value=p.name||'';
  document.querySelector('#personPosition').value=p.position||'';
  document.querySelector('#personNumber').value=p.shirt_number??'';
- document.querySelector('#personOverall').value=p.overall??'';
  document.querySelector('#personMarketValue').value=p.market_value_eur??'';
  document.querySelector('#personAge').value=p.age??'';
  document.querySelector('#personNation').value=p.nationality||'';
@@ -1359,7 +1346,7 @@ document.querySelector('#rosterForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=document.querySelector('#savePersonBtn');btn.disabled=true;btn.textContent=editingRosterId?'저장 중...':'등록 중...';
  const val=id=>document.querySelector(id).value.trim();
  const existing=editingRosterId?rosterItems.find(p=>p.id===editingRosterId):null;
- const person={type:val('#personType'),name:val('#personName'),position:val('#personPosition'),number:val('#personNumber'),overall:val('#personOverall'),market_value_eur:val('#personMarketValue'),age:val('#personAge'),nationality:val('#personNation'),photo:existing?.photo_url||'',notes:val('#personNotes')};
+ const person={type:val('#personType'),name:val('#personName'),position:val('#personPosition'),number:val('#personNumber'),market_value_eur:val('#personMarketValue'),age:val('#personAge'),nationality:val('#personNation'),photo:existing?.photo_url||'',notes:val('#personNotes')};
  try{
   const photoFile=document.querySelector('#personPhotoFile').files[0];
   if(photoFile){
