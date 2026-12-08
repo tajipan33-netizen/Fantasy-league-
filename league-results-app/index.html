@@ -443,20 +443,6 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 .club-shortcuts button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}
 @media(max-width:620px){.club-shortcuts{padding:10px 12px}.club-shortcuts button{flex:1;padding:11px 8px;font-size:12px}}
 
-/* Tactical planner */
-.tactic-intro{color:#aaa;line-height:1.8;font-size:13px;max-width:850px}
-.tactic-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:18px 0}
-.tactic-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tactic-category{border:1px solid #74603a!important;background:linear-gradient(145deg,#191814,#101112)!important;padding:16px!important;margin:16px 0!important}.tactic-category>h3{font-size:18px!important;color:#e3c98e!important;border-bottom:1px solid #51462e;padding-bottom:12px;margin-bottom:14px!important}.tactic-question{padding:12px;margin:10px 0;border:1px solid #303133;background:#0c0d0e}.tactic-question h4{font-size:14px;color:#eee2c5;margin:0 0 8px}.tactic-question .tactic-help{margin:0 0 8px}@media(max-width:520px){.tactic-category{padding:12px!important}.tactic-question{padding:10px;margin:8px 0}}.tactic-group{border:1px solid #303132;background:#0b0c0d;padding:14px;min-width:0}
-.tactic-group h3{font-size:15px;color:#e7d4a8;margin:0 0 5px}
-.tactic-group .tactic-help{font-size:11px;color:#929292;margin:0 0 12px;line-height:1.6}
-.tactic-options{display:grid;gap:7px}
-.tactic-option{display:flex;align-items:flex-start;gap:9px;padding:9px;border:1px solid #292a2b;background:#101112;cursor:pointer;font-size:12px;line-height:1.55}
-.tactic-option:has(input:checked){border-color:#9a804b;background:#211d14}
-.tactic-option input{accent-color:#d5b775;margin:2px 0 0;flex:0 0 auto}
-.tactic-option span{min-width:0}
-.tactic-copy-preview{white-space:pre-wrap;max-height:280px;overflow:auto;padding:14px;background:#080909;border:1px solid #333;color:#ddd;font-size:12px;line-height:1.7}
-@media(max-width:680px){.tactic-groups{grid-template-columns:1fr}.tactic-group{padding:12px}.tactic-toolbar>*{flex:1 1 auto}}
 .match-clickable{cursor:pointer;transition:border-color .18s,background .18s}.match-clickable:active,.match-clickable:focus{outline:2px solid var(--gold);outline-offset:2px;background:rgba(213,183,117,.06)}#publicMatchDetail .match-report-event{padding:10px 0;border-bottom:1px solid var(--line,#333)}#publicMatchDetail .match-report-event:last-child{border-bottom:0}</style>
 <style id="mobile-standings-fit">
 /* Keep every standings column visible on narrow screens; no horizontal swiping. */
@@ -1953,12 +1939,12 @@ document.querySelector('#squadPlayerSearch').addEventListener('input',renderSqua
 document.querySelector('#squadSaveBtn').addEventListener('click',()=>{
  const name=document.querySelector('#squadSaveName').value.trim();if(!name){document.querySelector('#squadStatus').textContent='저장 슬롯 이름을 입력하세요.';return;}
  let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
- rows.push({id:'save_'+Date.now()+'_'+Math.random().toString(16).slice(2,7),name,formation:squadFormation,assignments:JSON.parse(JSON.stringify(squadAssignments)),leadership:Object.fromEntries(squadLeadershipIds.map(id=>[id,document.getElementById(id)?.value||''])),tactics:JSON.parse(localStorage.getItem(tacticStorageKey())||'{}'),savedAt:new Date().toISOString()});
+ rows.push({id:'save_'+Date.now()+'_'+Math.random().toString(16).slice(2,7),name,formation:squadFormation,assignments:JSON.parse(JSON.stringify(squadAssignments)),leadership:Object.fromEntries(squadLeadershipIds.map(id=>[id,document.getElementById(id)?.value||''])),savedAt:new Date().toISOString()});
  localStorage.setItem(squadSavedKey(),JSON.stringify(rows));document.querySelector('#squadSaveName').value='';renderSquadSaveList();document.querySelector('#squadStatus').textContent='새 스쿼드 저장 슬롯을 추가했습니다.';
 });
 document.querySelector('#squadLoadBtn').addEventListener('click',()=>{
  const id=document.querySelector('#squadSavedSelect').value;if(!id)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
- const row=rows.find(x=>x.id===id);if(!row)return;squadAssignments=JSON.parse(JSON.stringify(row.assignments||{}));squadFormation=squadFormations[row.formation]?row.formation:'4-3-3';localStorage.setItem(squadStorageKey(),JSON.stringify(squadAssignments));localStorage.setItem(squadFormationKey(),squadFormation);localStorage.setItem(squadLeadershipKey(),JSON.stringify(row.leadership||{}));localStorage.setItem(tacticStorageKey(),JSON.stringify(row.tactics||{}));renderSquadBuilder();renderTacticalPlanner();document.querySelector('#squadStatus').textContent='스쿼드와 전술을 함께 불러왔습니다.';
+ const row=rows.find(x=>x.id===id);if(!row)return;squadAssignments=JSON.parse(JSON.stringify(row.assignments||{}));squadFormation=squadFormations[row.formation]?row.formation:'4-3-3';localStorage.setItem(squadStorageKey(),JSON.stringify(squadAssignments));localStorage.setItem(squadFormationKey(),squadFormation);localStorage.setItem(squadLeadershipKey(),JSON.stringify(row.leadership||{}));renderSquadBuilder();document.querySelector('#squadStatus').textContent='스쿼드를 불러왔습니다.';
 });
 document.querySelector('#squadDeleteSaveBtn').addEventListener('click',()=>{
  const id=document.querySelector('#squadSavedSelect').value;if(!id)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(squadSavedKey())||'[]')||[];}catch{}
@@ -1988,8 +1974,6 @@ function showTab(id){
  ['home','results','standings','community','player-news','transfers','players','external-players','player-stats','clubs','youth','fa','ea-ratings','transfermarkt','sponsors'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
  document.querySelector('#rosterPanel').classList.toggle('hidden',!(teamMode&&id==='team-roster'));
  document.querySelector('#squadBuilderPanel').classList.toggle('hidden',!(teamMode&&id==='squad-builder'));
- document.querySelector('#tacticalPlannerPanel').classList.toggle('hidden',!(teamMode&&id==='tactical-planner'));
- if(teamMode&&id==='tactical-planner')renderTacticalPlanner();
  if(teamMode&&id==='squad-builder')renderSquadBuilder();
  document.querySelector('#teamFinancePanel').classList.toggle('hidden',!(teamMode&&id==='team-finance'));
  document.querySelector('#teamProfilePanel').classList.toggle('hidden',!(teamMode&&id==='club-profile'));
@@ -2237,7 +2221,7 @@ document.querySelector('#clubProfileForm').addEventListener('submit',async e=>{
   const r=await teamRequest('updateClubProfile',{name:document.querySelector('#clubNewName').value});
   teamSession=r.token;localStorage.setItem('spfl_team_session',teamSession);sessionStorage.removeItem('spfl_team_session');
   currentTeam=r.club.name;document.querySelector('#rosterTeamName').textContent=currentTeam;document.querySelector('#profileClubLabel').textContent=currentTeam;
-  document.querySelector('#tacticClubLabel').textContent=currentTeam;document.querySelector('#clubNewName').value=currentTeam;
+   document.querySelector('#clubNewName').value=currentTeam;
   status.textContent='팀 이름이 변경되었습니다.';await loadLeague();
  }catch(err){status.textContent=err.message;}finally{btn.disabled=false;}
 });
