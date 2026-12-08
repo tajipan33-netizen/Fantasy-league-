@@ -1907,12 +1907,22 @@ function renderSquadPitch(){
   const rows=squadFormations[squadFormation]||squadFormations['4-3-3'];
   document.querySelector('#squadPitch').innerHTML=rows.map(row=>'<div class="squad-half" style="grid-template-columns:repeat('+row.length+',minmax(0,1fr))">'+row.map(key=>{
    const p=squadPlayerPool.find(x=>x.id===squadAssignments[key]),label=key.replace(/[0-9]/g,'');
-   const photo=p?.photo_url?'<img class="squad-card-photo" src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;squad-card-photo squad-card-no-photo&quot;>NFL</span>\'">':'<span class="squad-card-photo squad-card-no-photo">NFL</span>';
-   return '<button class="squad-slot '+(p?'has-player':'is-empty')+'" type="button" data-slot="'+key+'"><span class="squad-player-frame">'+photo+'<span class="squad-card-position">'+esc(p?.position||label)+'</span>'+(p?.shirt_number!=null?'<span class="squad-card-number">#'+esc(p.shirt_number)+'</span>':'')+'</span><strong>'+(p?esc(p.name):'선수 선택')+'</strong><small>'+(p?'NEW FANTASY LEAGUE':label+' · 등록 선수 선택')+'</small></button>';
+   const photo=p?.photo_url?'<img class="squad-card-photo" src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':'';
+   const fallback='<span class="squad-card-photo squad-card-no-photo" '+(p?.photo_url?'style="display:none"':'')+'>NFL</span>';
+   return '<button class="squad-slot '+(p?'has-player':'is-empty')+'" type="button" data-slot="'+key+'"><span class="squad-player-frame">'+photo+fallback+'<span class="squad-card-position">'+esc(p?.position||label)+'</span>'+(p?.shirt_number!=null?'<span class="squad-card-number">#'+esc(p.shirt_number)+'</span>':'')+'</span><strong>'+(p?esc(p.name):'선수 선택')+'</strong><small>'+(p?'NEW FANTASY LEAGUE':label+' · 등록 선수 선택')+'</small></button>';
   }).join('')+'</div>').join('');
- });
- document.querySelector('#squadCount').textContent=count+' / 11명';
- renderBenchSlots();renderSquadLeadership();renderSquadSaveList();
+}
+async function renderSquadBuilder(){
+  if(!currentClubId)return;
+  loadSquadAssignments();
+  document.querySelector('#squadClubLabel').textContent=currentTeam||'MY CLUB';
+  document.querySelector('#squadFormationSelect').value=squadFormation;
+  try{await ensureSquadPlayerPool();}catch(error){document.querySelector('#squadStatus').textContent=error.message||'전체 선수 목록을 불러오지 못했습니다.';}
+  renderSquadPitch();
+  const activeKeys=squadFormations[squadFormation].flat();
+  const count=activeKeys.filter(key=>squadAssignments[key]).length;
+  document.querySelector('#squadCount').textContent=count+' / 11명';
+  renderBenchSlots();renderSquadLeadership();renderSquadSaveList();
 }
 async function openSquadPicker(slot){
  squadActiveSlot=slot;const pos=slot.replace(/[0-9]/g,'');
