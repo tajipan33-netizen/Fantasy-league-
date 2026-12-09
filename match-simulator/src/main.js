@@ -102,57 +102,80 @@ function addChatMessage(role,text){
   item.append(label,body);host.append(item);host.scrollTop=host.scrollHeight;
 }
 function chatReply(text){addChatMessage('assistant',text);syncContext();}
-function handleChatMessage(raw){
+async function handleChatMessage(raw){
   addChatMessage('user',raw);
-  const t=raw.trim(),firstLine=t.split(/[.\n]/)[0];
-  const explicitHome=t.match(/홈(?:팀)?\s*[:：]\s*([^\n,]+)/i),explicitAway=t.match(/(?:원정|어웨이)(?:팀)?\s*[:：]\s*([^\n,]+)/i);
-  const match=firstLine.match(/([^,]+?)\s*(?:vs\.?|\s대\s|과|와)\s*([^,]+?)(?:\s*(?:경기|매치|만들어|시뮬레이션|진행).*)?$/i);
-  let changed=[];
-  if(explicitHome||explicitAway||match){
-    const h=(explicitHome?.[1]||match?.[1]||'').trim().replace(/(경기|매치|만들어줘|만들어)$/,'').trim();
-    const a=(explicitAway?.[1]||match?.[2]||'').trim().replace(/(경기|매치|만들어줘|만들어)$/,'').trim();
-    if(h&&a&&h.length<45&&a.length<45){state.home=h;state.away=a;$('#home').value=h;$('#away').value=a;changed.push(h+' vs '+a+' 경기 대진');}
-  }
-  const homeForm=t.match(/(?:홈|home)[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i)||t.match(new RegExp(state.home.replace(/[.*+?^${}()|[\]\\]/g,'\\const homeForm=t.match(/(?:홈|home|'+state.home+')\s*(?:팀)?[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i);')+'[^\\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)','i'));
-  const awayForm=t.match(/(?:원정|어웨이|away)[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i)||t.match(new RegExp(state.away.replace(/[.*+?^${}()|[\]\\]/g,'\\const awayForm=t.match(/(?:원정|어웨이|away|'+state.away+')\s*(?:팀)?[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i);')+'[^\\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)','i'));
-  if(homeForm){state.tactics.HOME.formation=homeForm[1];$('#homeFormation').value=homeForm[1];changed.push('홈 포메이션 '+homeForm[1]);}
-  if(awayForm){state.tactics.AWAY.formation=awayForm[1];$('#awayFormation').value=awayForm[1];changed.push('원정 포메이션 '+awayForm[1]);}
-  if(/점유율|포제션|빌드업 축구/i.test(t)){const side=/원정|어웨이/.test(t)&&!/홈/.test(t)?'AWAY':'HOME';state.tactics[side].style='possession';$('#'+side.toLowerCase()+'Style').value='possession';changed.push((side==='HOME'?'홈':'원정')+' 점유율 전술');}
-  if(/역습|카운터/i.test(t)){const side=/홈/.test(t)&&!/원정|어웨이/.test(t)?'HOME':'AWAY';state.tactics[side].style='counter';$('#'+side.toLowerCase()+'Style').value='counter';changed.push((side==='HOME'?'홈':'원정')+' 역습 전술');}
-  if(/압박.*(?:낮|줄|내려)|낮은 압박|로우 블록/i.test(t)){const side=/양 팀|둘 다|모두/.test(t)?'BOTH':/홈/.test(t)&&!/원정/.test(t)?'HOME':'AWAY';for(const x of side==='BOTH'?['HOME','AWAY']:[side]){state.tactics[x].press='low';$('#'+x.toLowerCase()+'Press').value='low';}changed.push(side==='BOTH'?'양 팀 압박 강도 낮춤':(side==='HOME'?'홈':'원정')+' 압박 강도 낮춤');}
-  if(/압박.*(?:높|강)|강한 압박|하이 프레스/i.test(t)){const side=/양 팀|둘 다|모두/.test(t)?'BOTH':/원정|어웨이/.test(t)&&!/홈/.test(t)?'AWAY':'HOME';for(const x of side==='BOTH'?['HOME','AWAY']:[side]){state.tactics[x].press='high';$('#'+x.toLowerCase()+'Press').value='high';}changed.push(side==='BOTH'?'양 팀 높은 압박 적용':(side==='HOME'?'홈':'원정')+' 높은 압박 적용');}
-  if(/새 경기|경기 만들어|경기 생성|매치 생성/i.test(t)){
-    if(state.status==='live'||state.status==='paused_injury'){chatReply('현재 진행 중인 경기가 있어요. 기존 경기를 유지하려면 먼저 종료한 뒤 새 경기를 만들어주세요.');return;}
-    $('#create').click();changed.push('새 경기 생성');
-  }
-  if(/선발|선수 명단|스쿼드/.test(t)&&/\|/.test(t)){
-    const homeBlock=t.match(/홈(?:팀)?\s*(?:선발|명단)?\s*[:：]\s*([\s\S]*?)(?=원정|어웨이|$)/i);
-    const awayBlock=t.match(/(?:원정|어웨이)(?:팀)?\s*(?:선발|명단)?\s*[:：]\s*([\s\S]*)$/i);
-    if(homeBlock)$('#homePlayers').value=homeBlock[1].trim();
-    if(awayBlock)$('#awayPlayers').value=awayBlock[1].trim();
-    if(homeBlock||awayBlock){try{saveLineups();changed.push('선수 명단 등록 시도');}catch(e){}}
-  }
-  if(/전술 적용|설정 적용/.test(t)){applyTactics();changed.push('전술 설정 저장');}
-  if(/다음 장면|다음 주요 장면|계속 진행|진행해/.test(t)&&state.status==='live'){nextMajorMoment();changed.push('다음 주요 장면 진행');}
-  if(/하프타임|전반 종료/.test(t)&&state.status==='live'){$('#half').click();changed.push('하프타임 진입');}
-  if(/후반 시작|후반전 시작/.test(t)&&state.status==='halftime'){$('#second').click();changed.push('후반전 시작');}
-  if(/경기 종료|풀타임|종료해/.test(t)&&['live','halftime','paused_injury'].includes(state.status)){finishMatch();changed.push('경기 종료 처리');}
-  const sub=t.match(/(?:교체|바꿔|투입)\s*[:：]?\s*([^,→>]+)\s*(?:->|→|에서|대신|OUT.*IN)\s*([^,]+)?/i);
-  if(sub&&state.status==='live'){
-    const outName=sub[1].trim(),inName=(sub[2]||'').trim();
-    const side=['HOME','AWAY'].find(x=>state.teams[x].players.some(p=>p.name.includes(outName)));
-    const incoming=side&&state.teams[side].bench.find(p=>p.name.includes(inName));
-    const outgoing=side&&state.teams[side].players.find(p=>p.name.includes(outName));
-    if(incoming&&outgoing){state.teams[side].players=state.teams[side].players.filter(p=>p!==outgoing);state.teams[side].bench=state.teams[side].bench.filter(p=>p!==incoming);incoming.started=false;state.teams[side].players.push(incoming);pushEvent('sub',outgoing.name+' OUT · '+incoming.name+' IN. 감독의 전술적 교체입니다.',side,outgoing.name,incoming.name);void persistMatch();changed.push(outgoing.name+' → '+incoming.name+' 교체');}
-  }
-  if(/상황 요약|경기 상황|현재 스코어|현재 경기/.test(t)){
-    const status=({setup:'경기 준비 단계',live:'경기 진행 중',halftime:'하프타임',paused_injury:'부상으로 중단',finished:'경기 종료'})[state.status];
-    chatReply(state.home+' '+state.hs+' - '+state.as+' '+state.away+' · '+state.minute+'분\n'+status+'\n슈팅 '+state.stats.shots.join(' - ')+' · 유효 슈팅 '+state.stats.sot.join(' - ')+'\n등록 선수 '+state.teams.HOME.players.length+'명 / '+state.teams.AWAY.players.length+'명');
-    return;
-  }
-  sync();
-  if(changed.length){chatReply('요청을 확인했어요. '+changed.join(', ')+' 반영했습니다.'+(state.status==='setup'?' 선수 명단은 아래 ‘경기 상세 설정’에서 등록하고, 양 팀 11명을 채운 뒤 킥오프할 수 있어요.':' 다음 장면을 진행하거나 추가 지시를 입력해주세요.'));}
-  else chatReply('말씀하신 내용을 확인했어요. 현재 기본 채팅 명령으로 처리할 수 있는 건 경기 생성, 팀·포메이션 설정, 전술 변경, 선수 교체, 경기 진행 및 종료예요. 선수 명단은 “경기 상세 설정”에서 붙여넣을 수 있어요.');
+  const send=$('#chatForm button[type="submit"]');
+  if(send)send.disabled=true;
+  try{
+    const context={
+      home:state.home,away:state.away,status:state.status,minute:state.minute,
+      score:[state.hs,state.as],formations:[state.tactics.HOME.formation,state.tactics.AWAY.formation],
+      lineups:{home:state.teams.HOME.players.map(p=>p.name),away:state.teams.AWAY.players.map(p=>p.name)}
+    };
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:raw,context})});
+    const result=await response.json();
+    if(!response.ok){
+      if(result.error==='OPENAI_API_KEY_NOT_CONFIGURED'){
+        chatReply('GPT 연결을 위한 API 키가 아직 Vercel에 등록되지 않았어요. 전술 문서는 정상적으로 입력됐지만, 실제 AI 분석은 키 설정 후 사용할 수 있습니다.');
+      }else chatReply('AI 요청에 실패했어요: '+(result.error||'알 수 없는 오류'));
+      return;
+    }
+    if(result.home&&result.away){
+      state.home=result.home;state.away=result.away;
+      $('#home').value=state.home;$('#away').value=state.away;
+    }else{
+      if(result.home){state.home=result.home;$('#home').value=result.home;}
+      if(result.away){state.away=result.away;$('#away').value=result.away;}
+    }
+    const apply=(side,formation,style,press,build,instructions)=>{
+      const team=side==='HOME'?'HOME':'AWAY',prefix=team.toLowerCase();
+      if(formation){state.tactics[team].formation=formation;$('#'+prefix+'Formation').value=formation;}
+      if(style){state.tactics[team].style=style;$('#'+prefix+'Style').value=style;}
+      if(press){state.tactics[team].press=press;$('#'+prefix+'Press').value=press;}
+      if(build){state.tactics[team].build=build;$('#'+prefix+'Build').value=build;}
+      if(instructions)state.tactics[team].instructions=instructions;
+    };
+    apply('HOME',result.formationHome,result.styleHome,result.pressHome,result.buildHome,result.tacticalInstructionsHome);
+    apply('AWAY',result.formationAway,result.styleAway,result.pressAway,result.buildAway,result.tacticalInstructionsAway);
+    if(result.lineupHome?.length){
+      $('#homePlayers').value=result.lineupHome.map(p=>p.name+' | '+p.position+' |  |  |  | 0').join('\n');
+    }
+    if(result.lineupAway?.length){
+      $('#awayPlayers').value=result.lineupAway.map(p=>p.name+' | '+p.position+' |  |  |  | 0').join('\n');
+    }
+    if(result.intent==='kickoff'){
+      chatReply(result.reply+'\n\n경기 시작은 기존 엔진에서 양 팀 선발 11명과 선수 데이터가 확인된 뒤 실행할 수 있습니다.');
+      sync();return;
+    }
+    if(result.intent==='advance'&&state.status==='live'){nextMajorMoment();}
+    if(result.intent==='halftime'&&state.status==='live')$('#half').click();
+    if(result.intent==='second_half'&&state.status==='halftime')$('#second').click();
+    if(result.intent==='finish'&&['live','halftime','paused_injury'].includes(state.status))await finishMatch();
+    if(result.intent==='substitute'&&result.substitutionOut&&result.substitutionIn){
+      const outName=result.substitutionOut,inName=result.substitutionIn;
+      const side=['HOME','AWAY'].find(x=>state.teams[x].players.some(p=>p.name.includes(outName)));
+      const outgoing=side&&state.teams[side].players.find(p=>p.name.includes(outName));
+      const incoming=side&&state.teams[side].bench.find(p=>p.name.includes(inName));
+      if(outgoing&&incoming){
+        state.teams[side].players=state.teams[side].players.filter(p=>p!==outgoing);
+        state.teams[side].bench=state.teams[side].bench.filter(p=>p!==incoming);
+        incoming.started=false;state.teams[side].players.push(incoming);
+        pushEvent('sub',outgoing.name+' OUT · '+incoming.name+' IN.',side,outgoing.name,incoming.name);
+        void persistMatch();
+      }
+    }
+    if(result.intent==='setup'&&state.status==='setup'&&state.home&&state.away){
+      $('#advancedSettings')?.scrollIntoView?.({behavior:'smooth'});
+    }
+    if(result.intent==='lineup'&&(result.lineupHome?.length||result.lineupAway?.length)){
+      const count=(result.lineupHome?.length||0)+'명 / '+(result.lineupAway?.length||0)+'명';
+      chatReply(result.reply+'\n\n선수 명단 '+count+'을 추출해 상세 설정에 넣었습니다. 현재 경기 엔진은 선수 능력치·나이·컨디션 자료가 필요하므로, 빈 수치를 임의로 채우지 않았습니다. 실제 선수 데이터를 확인한 뒤 저장해야 합니다.');
+    }else chatReply(result.reply);
+    void persistMatch();sync();
+  }catch(error){
+    console.error('NFTA assistant error',error);
+    chatReply('AI 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+  }finally{if(send)send.disabled=false;}
 }
 function syncContext(){
   const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
