@@ -170,7 +170,29 @@ function saveLineups(){
   pushEvent('system','양 팀 선발 11명과 후보 선수가 등록됐습니다.');
   void persistMatch();void persistPlayerStats();sync();
 }
-function bind(){
+
+async function loadSavedMatches(){
+  const select=$('#savedMatches');if(!select)return;
+  if(!db){select.innerHTML='<option value="">Supabase 연결이 설정되지 않았습니다.</option>';return;}
+  const {data,error}=await db.from('live_matches').select('id,home_team,away_team,competition,round_label,status,minute,home_score,away_score,created_at').order('created_at',{ascending:false}).limit(30);
+  if(error){select.innerHTML='<option value="">경기 목록을 불러오지 못했습니다.</option>';console.error(error);return;}
+  select.innerHTML=data.length?'<option value="">경기를 선택하세요</option>'+data.map(m=>'<option value="'+m.id+'">'+esc(m.home_team)+' '+m.home_score+'-'+m.away_score+' '+esc(m.away_team)+' · '+esc(m.round_label||'')+' · '+new Date(m.created_at).toLocaleString('ko-KR')+'</option>').join(''):'<option value="">저장된 경기가 없습니다.</option>';
+}
+async function loadSelectedMatch(){
+  const id=$('#savedMatches')?.value;if(!id){alert('불러올 경기를 선택하세요.');return;}
+  const {data:m,error}=await db.from('live_matches').select('*').eq('id',id).single();
+  if(error||!m){alert('경기 데이터를 불러오지 못했습니다.');return;}
+  state.matchId=m.id;state.home=m.home_team;state.away=m.away_team;state.minute=m.minute;state.hs=m.home_score;state.as=m.away_score;state.status=m.status;state.stats=m.match_stats||state.stats;state.tactics={HOME:m.home_tactics||{...DEFAULT_TACTIC},AWAY:m.away_tactics||{...DEFAULT_TACTIC}};
+  state.teams.HOME={players:m.home_lineup?.players||[],bench:m.home_lineup?.bench||[]};state.teams.AWAY={players:m.away_lineup?.players||[],bench:m.away_lineup?.bench||[]};
+  const {data:events}=await db.from('live_match_events').select('*').eq('match_id',id).order('created_at',{ascending:false}).limit(150);
+  state.events=(events||[]).map(e=>({kind:e.event_type,minute:e.minute,text:e.description,team:e.team===state.home?'HOME':e.team===state.away?'AWAY':null,player:e.player,secondary:e.secondary_player,data:e.data||{}}));
+  const {data:players}=await db.from('live_match_player_stats').select('*').eq('match_id',id);
+  state.playerStats={};(players||[]).forEach(s=>{const team=s.team===state.home?'HOME':'AWAY';state.playerStats[playerKey(team,s.player_name)]={player:s.player_name,team,position:s.position,started:s.started,minutes_played:s.minutes_played,goals:s.goals,assists:s.assists,shots:s.shots,shots_on_target:s.shots_on_target,saves:s.saves,tackles:s.tackles,interceptions:s.interceptions,yellow_cards:s.yellow_cards,red_cards:s.red_cards,rating:Number(s.rating)||6,injury_note:s.injury_note};});
+  $('#home').value=state.home;$('#away').value=state.away;$('#competition').value=m.competition;$('#round').value=m.round_label||'1R';$('#venue').value=m.venue||'NFTA ARENA';
+  for(const t of ['HOME','AWAY']){const p=t.toLowerCase();$('#'+p+'Players').value=state.teams[t].players.map(x=>[x.name,x.position,x.ovr,x.age,x.condition,x.injuryProne||0].join(' | ')).join('\n');$('#'+p+'Bench').value=state.teams[t].bench.map(x=>[x.name,x.position,x.ovr,x.age,x.condition,x.injuryProne||0].join(' | ')).join('\n');}
+  state.injury=null;state.unavailable={HOME:[],AWAY:[]};sync();alert('저장된 경기를 불러왔습니다.');
+}
+\nfunction bind(){
   $('#home').onchange=e=>{state.home=e.target.value;sync()};
   $('#away').onchange=e=>{state.away=e.target.value;sync()};
   $('#create').onclick=async()=>{
@@ -181,7 +203,7 @@ function bind(){
     await persistMatch();pushEvent('system',state.home+' vs '+state.away+' 새 경기를 생성했습니다.');sync();
   };
   $('#saveSetup').onclick=async()=>{state.home=$('#home').value.trim();state.away=$('#away').value.trim();await persistMatch();pushEvent('system','경기 설정을 저장했습니다.');sync()};
-  $('#saveLineups').onclick=saveLineups;
+  $('#saveLineups').onclick=saveLineups;\n  $('#refreshMatches').onclick=loadSavedMatches;\n  $('#loadMatch').onclick=loadSelectedMatch;
   $('#saveTactics').onclick=applyTactics;
   $('#kickoff').onclick=async()=>{
     if(state.status!=='setup')return;
