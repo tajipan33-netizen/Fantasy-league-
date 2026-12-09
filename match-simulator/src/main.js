@@ -104,17 +104,17 @@ function addChatMessage(role,text){
 function chatReply(text){addChatMessage('assistant',text);syncContext();}
 function handleChatMessage(raw){
   addChatMessage('user',raw);
-  const t=raw.trim(),low=t.toLowerCase();
+  const t=raw.trim(),firstLine=t.split(/[.\n]/)[0];
   const explicitHome=t.match(/홈(?:팀)?\s*[:：]\s*([^\n,]+)/i),explicitAway=t.match(/(?:원정|어웨이)(?:팀)?\s*[:：]\s*([^\n,]+)/i);
-  const match=t.match(/([^\n,]+?)\s*(?:vs\.?|\s대\s|와)\s*([^\n,]+?)(?:\s*(?:경기|매치|만들어|시뮬레이션|진행).*)?$/i);
+  const match=firstLine.match(/([^,]+?)\s*(?:vs\.?|\s대\s|과|와)\s*([^,]+?)(?:\s*(?:경기|매치|만들어|시뮬레이션|진행).*)?$/i);
   let changed=[];
   if(explicitHome||explicitAway||match){
     const h=(explicitHome?.[1]||match?.[1]||'').trim().replace(/(경기|매치|만들어줘|만들어)$/,'').trim();
     const a=(explicitAway?.[1]||match?.[2]||'').trim().replace(/(경기|매치|만들어줘|만들어)$/,'').trim();
     if(h&&a&&h.length<45&&a.length<45){state.home=h;state.away=a;$('#home').value=h;$('#away').value=a;changed.push(h+' vs '+a+' 경기 대진');}
   }
-  const homeForm=t.match(/(?:홈|home|'+state.home+')\s*(?:팀)?[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i);
-  const awayForm=t.match(/(?:원정|어웨이|away|'+state.away+')\s*(?:팀)?[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i);
+  const homeForm=t.match(/(?:홈|home)[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i)||t.match(new RegExp(state.home.replace(/[.*+?^${}()|[\]\\]/g,'\\const homeForm=t.match(/(?:홈|home|'+state.home+')\s*(?:팀)?[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i);')+'[^\\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)','i'));
+  const awayForm=t.match(/(?:원정|어웨이|away)[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i)||t.match(new RegExp(state.away.replace(/[.*+?^${}()|[\]\\]/g,'\\const awayForm=t.match(/(?:원정|어웨이|away|'+state.away+')\s*(?:팀)?[^\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)/i);')+'[^\\n]{0,24}?(4-2-3-1|4-3-3|4-4-2|3-4-2-1|3-5-2|5-3-2)','i'));
   if(homeForm){state.tactics.HOME.formation=homeForm[1];$('#homeFormation').value=homeForm[1];changed.push('홈 포메이션 '+homeForm[1]);}
   if(awayForm){state.tactics.AWAY.formation=awayForm[1];$('#awayFormation').value=awayForm[1];changed.push('원정 포메이션 '+awayForm[1]);}
   if(/점유율|포제션|빌드업 축구/i.test(t)){const side=/원정|어웨이/.test(t)&&!/홈/.test(t)?'AWAY':'HOME';state.tactics[side].style='possession';$('#'+side.toLowerCase()+'Style').value='possession';changed.push((side==='HOME'?'홈':'원정')+' 점유율 전술');}
