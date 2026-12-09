@@ -37,7 +37,7 @@ function ensureStats(player){
 }
 function active(team){return state.teams[team].players.filter(p=>!state.unavailable[team].includes(p.name));}
 function teamName(team){return team==='HOME'?state.home:state.away;}
-function average(players,group){const list=players.filter(p=>!group||posGroup(p.position)===group);return list.length?list.reduce((s,p)=>s+p.ovr,0)/list.length:70;}
+function average(players,group){const list=players.filter(p=>!group||posGroup(p.position)===group);return list.length?list.reduce((s,p)=>s+p.ovr*(.86+p.condition*.0015),0)/list.length:70;}
 function tacticEdge(team){
   const t=state.tactics[team];let edge=0;
   if(t.style==='possession')edge+=1.8;if(t.style==='counter')edge+=1.3;if(t.style==='direct')edge+=.5;
@@ -209,21 +209,21 @@ function attackChance(team){
 }
 function nextMajorMoment(){
   if(state.status!=='live')return;
-  const jump=Math.floor(rand(3,8));state.minute=Math.min(state.half===1?45:90,state.minute+jump);
+  const previousMinute=state.minute;const jump=Math.floor(rand(3,8));state.minute=Math.min(state.half===1?45:90,state.minute+jump);const elapsed=state.minute-previousMinute;for(const side of ['HOME','AWAY'])active(side).forEach(p=>{const s=ensureStats(p);s.minutes_played+=elapsed;p.condition=clamp(p.condition-elapsed*.055,55,100);});
   const homePoss=clamp(50+(average(active('HOME'),'MID')-average(active('AWAY'),'MID'))*.75+(tacticEdge('HOME')-tacticEdge('AWAY'))*1.5,30,70);
   state.stats.possession=[homePoss,100-homePoss];
   const team=Math.random()<homePoss/100?'HOME':'AWAY',other=team==='HOME'?'AWAY':'HOME';
   const r=Math.random();
-  if(r<.055){const p=pickPlayer(team);const injuryRisk=playerRisk(p)/1000;if(Math.random()<injuryRisk){injurePlayer(team,p);return;}}
+  if(r<.055){const p=pickPlayer(team);const injuryRisk=(playerRisk(p)/100)*.012;if(Math.random()<injuryRisk){injurePlayer(team,p);return;}}
   const goalProb=attackChance(team);
-  if(r<goalProb*.48){createChance(team,true);return;}
-  if(r<goalProb){createChance(team,false);return;}
-  if(r<.15){const p=pickPlayer(other,['DEF','MID']);ensureStats(p).tackles++;pushEvent('play',p.name+'이(가) 타이밍 좋은 태클로 공격을 끊어냅니다.',other,p.name);sync();return;}
-  if(r<.20){state.stats.offsides[team==='HOME'?0:1]++;const p=pickPlayer(team,['ATT']);pushEvent('offside',p.name+'의 침투가 한 발 빨랐습니다. 오프사이드가 선언됩니다.',team,p.name);sync();return;}
-  if(r<.235){const p=pickPlayer(other,['DEF','MID']);ensureStats(p).yellow_cards++;state.stats.yellow[other==='HOME'?0:1]++;pushEvent('yellow',p.name+'에게 경고가 주어집니다. 거친 파울이었습니다.',other,p.name);sync();return;}
-  if(r<.25){pushEvent('var','주심이 VAR 모니터를 확인합니다. 판독 결과 원심이 유지됩니다.');sync();return;}
-  if(r<.27){state.stats.corners[team==='HOME'?0:1]++;pushEvent('play',teamName(team)+' 코너킥. 수비가 먼저 걷어냅니다.',team);sync();return;}
-  if(r<.29){const p=pickPlayer(team);ensureStats(p).interceptions++;pushEvent('play',p.name+'이(가) 전방 압박으로 패스 길목을 차단합니다.',team,p.name);sync();return;}
+  if(r<goalProb*.48){createChance(team,true);if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
+  if(r<goalProb){createChance(team,false);if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
+  if(r<.15){const p=pickPlayer(other,['DEF','MID']);ensureStats(p).tackles++;pushEvent('play',p.name+'이(가) 타이밍 좋은 태클로 공격을 끊어냅니다.',other,p.name);if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
+  if(r<.20){state.stats.offsides[team==='HOME'?0:1]++;const p=pickPlayer(team,['ATT']);pushEvent('offside',p.name+'의 침투가 한 발 빨랐습니다. 오프사이드가 선언됩니다.',team,p.name);if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
+  if(r<.235){const p=pickPlayer(other,['DEF','MID']);ensureStats(p).yellow_cards++;state.stats.yellow[other==='HOME'?0:1]++;pushEvent('yellow',p.name+'에게 경고가 주어집니다. 거친 파울이었습니다.',other,p.name);if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
+  if(r<.25){pushEvent('var','주심이 VAR 모니터를 확인합니다. 판독 결과 원심이 유지됩니다.');if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
+  if(r<.27){state.stats.corners[team==='HOME'?0:1]++;pushEvent('play',teamName(team)+' 코너킥. 수비가 먼저 걷어냅니다.',team);if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
+  if(r<.29){const p=pickPlayer(team);ensureStats(p).interceptions++;pushEvent('play',p.name+'이(가) 전방 압박으로 패스 길목을 차단합니다.',team,p.name);if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else void finishMatch();}void persistMatch();void persistPlayerStats();sync();return;}
   const phrases=['중원에서 짧은 패스로 압박을 풀어냅니다.','측면으로 전환하며 수비 블록을 흔듭니다.','상대의 높은 압박을 피해 후방에서 침착하게 전개합니다.','세컨드볼 경합 끝에 공격권을 가져옵니다.','수비 라인을 끌어낸 뒤 뒷공간을 노립니다.'];
   pushEvent('play',teamName(team)+' '+pick(phrases),team);sync();
   if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.minute=45;state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else{state.minute=90;void finishMatch();}}
