@@ -1,40 +1,322 @@
 import './style.css';
 import { db } from './db.js';
-const $=(s,root=document)=>root.querySelector(s);
-const state={minute:0,home:'HOME FC',away:'AWAY FC',hs:0,as:0,status:'setup',events:[],injury:null,matchId:null};
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-let stats={shots:[0,0],sot:[0,0],corners:[0,0],offsides:[0,0],yellow:[0,0],red:[0,0],possession:[50,50]};
+
+const $ = (selector) => document.querySelector(selector);
+const DEFAULT_TACTIC = {formation:'4-2-3-1', style:'balanced', press:'medium', build:'short', width:'balanced', line:'standard'};
+const state = {
+  minute:0, home:'HOME FC', away:'AWAY FC', hs:0, as:0, status:'setup',
+  events:[], injury:null, matchId:null, half:1, lastMatchPlayed:[],
+  teams:{HOME:{players:[],bench:[]},AWAY:{players:[],bench:[]}},
+  tactics:{HOME:{...DEFAULT_TACTIC},AWAY:{...DEFAULT_TACTIC}},
+  stats:{shots:[0,0],sot:[0,0],corners:[0,0],offsides:[0,0],yellow:[0,0],red:[0,0],possession:[50,50]},
+  playerStats:{}, unavailable:{HOME:[],AWAY:[]}, startedAt:null
+};
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const pick=(arr)=>arr[Math.floor(Math.random()*arr.length)];
+const rand=(min,max)=>Math.random()*(max-min)+min;
+const esc=(value)=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const posGroup=(p)=>({GK:'GK',CB:'DEF',LB:'DEF',RB:'DEF',LWB:'DEF',RWB:'DEF',DM:'MID',CDM:'MID',CM:'MID',AM:'MID',CAM:'MID',LM:'MID',RM:'MID',LW:'ATT',RW:'ATT',ST:'ATT',CF:'ATT'}[(p||'').toUpperCase()]||'MID');
+
+function parsePlayers(text, team, started) {
+  return text.split('\n').map(line=>line.trim()).filter(Boolean).map((line,index)=>{
+    const parts=line.split('|').map(x=>x.trim());
+    const name=parts[0]||'Unknown Player';
+    const pos=(parts[1]||(['GK','CB','CB','LB','RB','DM','CM','AM','LW','RW','ST'][index]||'CM')).toUpperCase();
+    const ovr=clamp(Number(parts[2])||72,40,99);
+    const age=clamp(Number(parts[3])||26,16,45);
+    const condition=clamp(Number(parts[4])||90,30,100);
+    const player={name,position:pos,ovr,age,condition,team,started,injuryProne:Number(parts[5])||0};
+    return player;
+  });
+}
+function playerKey(team,name){return team+':'+name;}
+function ensureStats(player){
+  const key=playerKey(player.team,player.name);
+  if(!state.playerStats[key])state.playerStats[key]={player:player.name,team:player.team,position:player.position,started:player.started,minutes_played:0,goals:0,assists:0,shots:0,shots_on_target:0,saves:0,tackles:0,interceptions:0,yellow_cards:0,red_cards:0,rating:6.0,injury_note:null};
+  return state.playerStats[key];
+}
+function active(team){return state.teams[team].players.filter(p=>!state.unavailable[team].includes(p.name));}
+function teamName(team){return team==='HOME'?state.home:state.away;}
+function average(players,group){const list=players.filter(p=>!group||posGroup(p.position)===group);return list.length?list.reduce((s,p)=>s+p.ovr,0)/list.length:70;}
+function tacticEdge(team){
+  const t=state.tactics[team];let edge=0;
+  if(t.style==='possession')edge+=1.8;if(t.style==='counter')edge+=1.3;if(t.style==='direct')edge+=.5;
+  if(t.press==='high')edge+=.8;if(t.press==='low')edge-=.4;
+  if(t.build==='short')edge+=.7;if(t.build==='direct')edge+=.2;
+  return edge;
+}
+function playerRisk(p){
+  let risk=p.age<=21?10:p.age<=29?25:p.age<=35?35:40;
+  if(!p.started)risk-=10;
+  if(state.lastMatchPlayed.includes(p.name))risk+=3;
+  return clamp(risk+p.injuryProne,1,65);
+}
+function pushEvent(kind,text,team=null,player=null,secondary=null,data={}){
+  const item={kind,text,team,player,secondary,minute:state.minute,data};
+  state.events.unshift(item);
+  void persistEvent(item);
+  return item;
+}
 async function persistMatch(){
- if(!db)return;
- const payload={home_team:state.home,away_team:state.away,competition:$('#competition')?.value||'Super League',round_label:$('#round')?.value||'1R',venue:$('#venue')?.value||'NFTA ARENA',status:state.status,minute:state.minute,home_score:state.hs,away_score:state.as,match_stats:stats};
- if(state.matchId){const {error}=await db.from('live_matches').update(payload).eq('id',state.matchId);if(error)console.error(error);}
- else {const {data,error}=await db.from('live_matches').insert(payload).select('id').single();if(error)console.error(error);else state.matchId=data.id;}
+  if(!db)return;
+  const payload={
+    home_team:state.home,away_team:state.away,
+    competition:$('#competition')?.value||'Super League',
+    round_label:$('#round')?.value||'1R',venue:$('#venue')?.value||'NFTA ARENA',
+    status:state.status,minute:state.minute,home_score:state.hs,away_score:state.as,
+    home_lineup:{players:state.teams.HOME.players,bench:state.teams.HOME.bench},
+    away_lineup:{players:state.teams.AWAY.players,bench:state.teams.AWAY.bench},
+    home_tactics:state.tactics.HOME,away_tactics:state.tactics.AWAY,
+    mom:state.mom||null,match_stats:state.stats
+  };
+  let result;
+  if(state.matchId)result=await db.from('live_matches').update(payload).eq('id',state.matchId);
+  else {const {data,error}=await db.from('live_matches').insert(payload).select('id').single();result={error};if(!error)state.matchId=data.id;}
+  if(result?.error)console.error('Match save failed',result.error);
 }
-async function persistEvent(item){if(!db||!state.matchId)return;const {error}=await db.from('live_match_events').insert({match_id:state.matchId,minute:item.minute,team:item.team||null,event_type:item.kind,player:item.player||null,description:item.text,data:item.data||{}});if(error)console.error(error);}
-function add(kind,minute,text,team=null){const item={kind,minute,text,team};state.events.unshift(item);void persistEvent(item);}
+async function persistEvent(item){
+  if(!db||!state.matchId)return;
+  const {error}=await db.from('live_match_events').insert({
+    match_id:state.matchId,minute:item.minute,team:item.team?teamName(item.team):null,
+    event_type:item.kind,player:item.player,secondary_player:item.secondary,
+    description:item.text,data:item.data
+  });
+  if(error)console.error('Event save failed',error);
+}
+async function persistPlayerStats(){
+  if(!db||!state.matchId)return;
+  const rows=Object.values(state.playerStats).map(s=>({
+    match_id:state.matchId,team:teamName(s.team),player_name:s.player,position:s.position,
+    started:s.started,minutes_played:s.minutes_played,goals:s.goals,assists:s.assists,
+    shots:s.shots,shots_on_target:s.shots_on_target,saves:s.saves,tackles:s.tackles,
+    interceptions:s.interceptions,yellow_cards:s.yellow_cards,red_cards:s.red_cards,
+    rating:Number(s.rating.toFixed(1)),injury_note:s.injury_note
+  }));
+  if(rows.length){const {error}=await db.from('live_match_player_stats').upsert(rows,{onConflict:'match_id,team,player_name'});if(error)console.error('Player stats save failed',error);}
+}
 function render(){
-$('#root').innerHTML=`<header><div class="brand">NFTA <b>LIVE MATCH</b></div><span class="liveTag">${state.status==='live'?'● LIVE':state.status==='paused_injury'?'INJURY PAUSE':state.status==='finished'?'FULL TIME':'MATCH CENTER'}</span></header>
-<main><section class="panel setup"><div class="sectionTitle">경기 설정 <small>NEW MATCH</small></div><div class="fields"><label>홈 팀<input id="home" value="${esc(state.home)}"></label><label>원정 팀<input id="away" value="${esc(state.away)}"></label><label>대회<input id="competition" value="Super League"></label><label>라운드<input id="round" value="1R"></label><label class="wide">경기장<input id="venue" value="NFTA ARENA"></label></div><div class="actions"><button id="create" class="primary">라인업 생성 / 경기 준비</button><button id="saveSetup">설정 저장</button></div></section>
-<section class="score panel"><div class="team"><div class="crest">H</div><strong id="homeName"></strong><small>HOME</small></div><div class="scoreboard"><div class="scoreline"><span id="hs">0</span><i>:</i><span id="as">0</span></div><div class="clock" id="clock">0'</div><div class="status" id="statusText">경기 준비</div></div><div class="team"><div class="crest away">A</div><strong id="awayName"></strong><small>AWAY</small></div></section>
-<section class="panel"><div class="sectionTitle">경기 컨트롤 <small>EVENT-BASED MATCH ENGINE</small></div><div class="actions controls"><button id="kickoff" class="primary">킥오프</button><button id="next">다음 주요 장면</button><button id="half">하프타임</button><button id="second">후반 시작</button><button id="finish" class="danger">경기 종료</button></div><p class="hint">경기는 주요 장면 단위로 진행됩니다. 부상이 발생하면 자동으로 중단되고 교체를 기다립니다.</p></section>
-<section class="grid2"><div class="panel"><div class="sectionTitle">경기 중계 <small>LIVE COMMENTARY</small></div><div id="feed" class="feed"></div></div><div class="panel"><div class="sectionTitle">주요 기록 <small>MATCH DATA</small></div><div class="stats" id="stats"></div></div></section>
-<section class="panel"><div class="sectionTitle">라인업 및 교체 <small>선수 이름 입력</small></div><div class="lineups"><div><h3 id="homeLineTitle"></h3><textarea id="homePlayers" placeholder="선발 11명, 한 줄에 한 명"></textarea><textarea id="homeBench" placeholder="교체 선수, 한 줄에 한 명"></textarea></div><div><h3 id="awayLineTitle"></h3><textarea id="awayPlayers" placeholder="선발 11명, 한 줄에 한 명"></textarea><textarea id="awayBench" placeholder="교체 선수, 한 줄에 한 명"></textarea></div></div><div class="actions"><button id="saveLineups">라인업 및 벤치 저장</button></div></section>
-<section class="panel"><div class="sectionTitle">경기 이벤트 직접 추가 <small>GOAL · CARD · VAR · INJURY</small></div><div class="fields"><label>팀<select id="eventTeam"><option value="HOME">홈</option><option value="AWAY">원정</option></select></label><label>이벤트<select id="eventType"><option value="goal">득점</option><option value="yellow">경고</option><option value="red">퇴장</option><option value="var">VAR 판독</option><option value="offside">오프사이드</option><option value="appeal">심판 항의</option><option value="injury">부상</option><option value="chance">득점 기회</option><option value="sub">교체</option></select></label><label class="wide">상황 설명<input id="eventText" placeholder="선수 이름과 상황 입력"></label></div><div class="actions"><button id="addEvent" class="primary">이벤트 기록</button></div></section>
-<section id="injuryPanel" class="panel injury hidden"><h3>⚠ 부상으로 경기 중단</h3><p id="injuryText"></p><div class="fields"><label>교체 투입 선수<input id="replacement" placeholder="교체 선수 이름"></label></div><button id="replace" class="primary">교체 완료 후 경기 재개</button></section></main><footer>NFTA OFFICIAL · LIVE MATCH SIMULATOR</footer>`;
-bind();sync();}
-function bind(){
-$('#home').onchange=e=>{state.home=e.target.value;sync()};$('#away').onchange=e=>{state.away=e.target.value;sync()};
-$('#create').onclick=async()=>{state.home=$('#home').value.trim()||'HOME FC';state.away=$('#away').value.trim()||'AWAY FC';$('#homePlayers').value=Array.from({length:11},(_,i)=>'Home Player '+(i+1)).join('\n');$('#awayPlayers').value=Array.from({length:11},(_,i)=>'Away Player '+(i+1)).join('\n');$('#homeBench').value='Substitute 1\nSubstitute 2\nSubstitute 3';$('#awayBench').value='Substitute 1\nSubstitute 2\nSubstitute 3';state.status='setup';await persistMatch();add('system',0,'양 팀 라인업이 준비됐습니다. 선수 명단과 전술을 확인하세요.');sync()};
-$('#saveSetup').onclick=async()=>{state.home=$('#home').value;state.away=$('#away').value;await persistMatch();add('system',state.minute,'경기 설정을 저장했습니다.');sync()};
-$('#saveLineups').onclick=async()=>{if(!state.matchId)await persistMatch();if(!db||!state.matchId){add('system',state.minute,'라인업을 화면에 반영했습니다. Supabase 연결 여부를 확인하세요.');return;}const lineup={home:$('#homePlayers').value.split('\n').filter(Boolean),away:$('#awayPlayers').value.split('\n').filter(Boolean),homeBench:$('#homeBench').value.split('\n').filter(Boolean),awayBench:$('#awayBench').value.split('\n').filter(Boolean)};const {error}=await db.from('live_matches').update({home_lineup:{players:lineup.home,bench:lineup.homeBench},away_lineup:{players:lineup.away,bench:lineup.awayBench}}).eq('id',state.matchId);add('system',state.minute,error?'라인업 DB 저장 실패: '+error.message:'선발 명단과 벤치를 저장했습니다.');};
-$('#kickoff').onclick=async()=>{if(state.status==='setup'){state.status='live';add('system',0,'주심의 휘슬! 경기가 시작됩니다.');await persistMatch()}sync()};
-$('#next').onclick=nextEvent;$('#half').onclick=async()=>{if(state.status==='live'){state.minute=45;state.status='halftime';add('system',45,'전반 종료. 하프타임입니다.');await persistMatch()}sync()};
-$('#second').onclick=async()=>{if(state.status==='halftime'){state.minute=46;state.status='live';add('system',46,'후반전 킥오프!');await persistMatch()}sync()};
-$('#finish').onclick=async()=>{if(state.status!=='setup'){state.status='finished';state.minute=Math.max(90,state.minute);add('system',state.minute,'경기 종료! 최종 스코어가 확정됐습니다.');await persistMatch()}sync()};
-$('#addEvent').onclick=async()=>{const t=$('#eventTeam').value,typ=$('#eventType').value,desc=$('#eventText').value.trim()||'상황 기록';event(t,typ,desc);$('#eventText').value='';await persistMatch();sync()};
-$('#replace').onclick=async()=>{if(!state.injury)return;const p=$('#replacement').value.trim();if(!p){alert('교체 투입 선수 이름을 입력하세요.');return}add('sub',state.minute,'교체 완료: '+p+' 투입.',state.injury.team);state.injury=null;state.status='live';await persistMatch();sync()};
+  $('#root').innerHTML=`
+  <header><div class="brand">NFTA <b>LIVE MATCH</b></div><span class="liveTag" id="liveTag">MATCH CENTER</span></header>
+  <main>
+    <section class="panel setup">
+      <div class="sectionTitle">경기 설정 <small>NEW MATCH</small></div>
+      <div class="fields">
+        <label>홈 팀<input id="home" value="${esc(state.home)}"></label>
+        <label>원정 팀<input id="away" value="${esc(state.away)}"></label>
+        <label>대회<input id="competition" value="Super League"></label>
+        <label>라운드<input id="round" value="1R"></label>
+        <label class="wide">경기장<input id="venue" value="NFTA ARENA"></label>
+      </div>
+      <div class="actions"><button id="create" class="primary">새 경기 만들기</button><button id="saveSetup">설정 저장</button></div>
+    </section>
+    <section class="score panel">
+      <div class="team"><div class="crest">H</div><strong id="homeName"></strong><small>HOME</small></div>
+      <div class="scoreboard"><div class="scoreline"><span id="hs">0</span><i>:</i><span id="as">0</span></div><div class="clock" id="clock">0'</div><div class="status" id="statusText">경기 준비</div></div>
+      <div class="team"><div class="crest away">A</div><strong id="awayName"></strong><small>AWAY</small></div>
+    </section>
+    <section class="panel"><div class="sectionTitle">경기 컨트롤 <small>MAJOR MOMENTS</small></div>
+      <div class="actions controls"><button id="kickoff" class="primary">킥오프</button><button id="next">다음 주요 장면</button><button id="half">하프타임</button><button id="second">후반 시작</button><button id="finish" class="danger">경기 종료</button></div>
+      <p class="hint">매 분 단위 중계가 아닌 주요 장면 중심으로 진행됩니다. 부상 발생 시 자동 중단되며 교체 후 재개합니다.</p>
+    </section>
+    <section class="panel"><div class="sectionTitle">전술 설정 <small>TACTICAL MATCHUP</small></div>
+      <div class="tacticsGrid">
+        ${['HOME','AWAY'].map(team=>`<div class="tacticSide"><h3>${team==='HOME'?'홈 전술':'원정 전술'} · <span id="${team.toLowerCase()}TacticName">${teamName(team)}</span></h3>
+          <label>포메이션<select id="${team.toLowerCase()}Formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>3-5-2</option><option>5-3-2</option></select></label>
+          <label>경기 스타일<select id="${team.toLowerCase()}Style"><option value="balanced">균형</option><option value="possession">점유율 축구</option><option value="counter">역습</option><option value="direct">직선적인 공격</option></select></label>
+          <label>압박 강도<select id="${team.toLowerCase()}Press"><option value="medium">중간</option><option value="high">높은 압박</option><option value="low">낮은 블록</option></select></label>
+          <label>빌드업<select id="${team.toLowerCase()}Build"><option value="short">짧은 패스</option><option value="direct">빠른 전진 패스</option></select></label>
+          <label>공격 폭<select id="${team.toLowerCase()}Width"><option value="balanced">균형</option><option value="wide">넓게</option><option value="narrow">중앙 집중</option></select></label>
+        </div>`).join('')}
+      </div><div class="actions"><button id="saveTactics">전술 적용</button></div>
+    </section>
+    <section class="panel"><div class="sectionTitle">선수단 등록 <small>이름 | 포지션 | OVR | 나이 | 컨디션 | 부상 위험 가산</small></div>
+      <p class="hint">예: Manuel Neuer | GK | 88 | 39 | 92 · OVR은 선수 능력치이며 이름값만으로 추가 보정하지 않습니다.</p>
+      <div class="lineups">
+        <div><h3 id="homeLineTitle">홈 팀</h3><textarea id="homePlayers" placeholder="선발 선수 11명 입력&#10;선수명 | 포지션 | OVR | 나이 | 컨디션"></textarea><textarea id="homeBench" placeholder="후보 선수 입력"></textarea></div>
+        <div><h3 id="awayLineTitle">원정 팀</h3><textarea id="awayPlayers" placeholder="선발 선수 11명 입력&#10;선수명 | 포지션 | OVR | 나이 | 컨디션"></textarea><textarea id="awayBench" placeholder="후보 선수 입력"></textarea></div>
+      </div><div class="actions"><button id="saveLineups" class="primary">선수단 저장</button></div>
+    </section>
+    <section class="grid2">
+      <div class="panel"><div class="sectionTitle">실시간 중계 <small>LIVE COMMENTARY</small></div><div id="feed" class="feed"></div></div>
+      <div class="panel"><div class="sectionTitle">경기 주요 기록 <small>MATCH DATA</small></div><div class="stats" id="stats"></div></div>
+    </section>
+    <section class="panel"><div class="sectionTitle">선수별 기록 <small>PLAYER PERFORMANCE</small></div><div class="tableScroll"><table class="playerTable"><thead><tr><th>선수</th><th>팀</th><th>평점</th><th>득점</th><th>도움</th><th>슈팅</th><th>선방</th><th>분</th></tr></thead><tbody id="playerRows"><tr><td colspan="8">선수단을 등록하면 기록이 표시됩니다.</td></tr></tbody></table></div></section>
+    <section class="panel"><div class="sectionTitle">경기 이벤트 직접 추가 <small>GOAL · CARD · VAR · INJURY</small></div>
+      <div class="fields"><label>팀<select id="eventTeam"><option value="HOME">홈</option><option value="AWAY">원정</option></select></label><label>이벤트<select id="eventType"><option value="goal">득점</option><option value="yellow">경고</option><option value="red">퇴장</option><option value="var">VAR 판독</option><option value="offside">오프사이드</option><option value="appeal">심판 항의</option><option value="injury">부상</option><option value="chance">득점 기회</option></select></label><label class="wide">상황 설명<input id="eventText" placeholder="선수 이름과 상황 입력"></label></div>
+      <div class="actions"><button id="addEvent">이벤트 기록</button></div>
+    </section>
+    <section id="injuryPanel" class="panel injury hidden"><h3>⚠ 부상으로 경기 중단</h3><p id="injuryText"></p><div class="fields"><label>교체 투입 선수<select id="replacement"></select></label></div><button id="replace" class="primary">교체 완료 후 경기 재개</button></section>
+    <section id="fullTimePanel" class="panel hidden"><div class="sectionTitle">경기 종료 보고서 <small>FULL TIME REPORT</small></div><h2 id="finalScore"></h2><p id="momText"></p></section>
+  </main><footer>NFTA OFFICIAL · MATCH ENGINE</footer>`;
+  bind();sync();
 }
-function event(team,type,desc){const idx=team==='HOME'?0:1;if(type==='goal'){if(idx===0)state.hs++;else state.as++;stats.shots[idx]++;stats.sot[idx]++;}if(type==='yellow')stats.yellow[idx]++;if(type==='red')stats.red[idx]++;if(type==='offside')stats.offsides[idx]++;if(type==='chance')stats.shots[idx]++;if(type==='injury'){state.status='paused_injury';state.injury={team,desc};}const labels={goal:'⚽ 득점',yellow:'🟨 경고',red:'🟥 퇴장',var:'📺 VAR',offside:'🚩 오프사이드',appeal:'🗣 항의',injury:'🚑 부상',chance:'⚡ 결정적 기회',sub:'🔄 선수 교체'};add(type,state.minute,'['+(team==='HOME'?state.home:state.away)+'] '+labels[type]+' · '+desc,team);sync();}
-function nextEvent(){if(state.status!=='live')return;const jumps=[3,4,5,6,7,8,9,11,12];state.minute=Math.min(90,state.minute+jumps[Math.floor(Math.random()*jumps.length)]);const team=Math.random()<.5?'HOME':'AWAY',r=Math.random();if(r<.12)event(team,'chance','공격 전개 후 슈팅! 골키퍼가 선방합니다.');else if(r<.19)event(team,'offside','침투 패스가 길었습니다. 부심의 깃발이 올라갑니다.');else if(r<.24)event(team,'yellow','전술적 파울로 경고가 주어집니다.');else if(r<.27)event(team,'appeal','페널티킥을 요구하지만 주심은 경기를 계속 진행합니다.');else if(r<.30)event(team,'var','온필드 리뷰 결과 원심 유지.');else if(r<.34)event(team,'goal','박스 안 마무리! 골망을 흔듭니다.');else add('play',state.minute,team==='HOME'?'홈 팀이 중원에서 점유율을 높이며 공격 기회를 엿봅니다.':'원정 팀이 측면 전환으로 수비 간격을 흔듭니다.',team);if(state.minute>=90){state.minute=90;state.status='finished';add('system',90,'추가 시간 종료, 경기 종료!');}void persistMatch();sync();}
-function sync(){const set=(s,v)=>{if($(s))$(s).textContent=v};set('#homeName',state.home);set('#awayName',state.away);set('#homeLineTitle',state.home);set('#awayLineTitle',state.away);set('#hs',state.hs);set('#as',state.as);set('#clock',state.minute+"'");set('#statusText',({setup:'경기 준비',live:'경기 진행 중',halftime:'하프타임',paused_injury:'부상으로 중단',finished:'경기 종료'})[state.status]);set('#feed','');$('#feed').innerHTML=state.events.length?state.events.map(e=>'<article class="event '+e.kind+'"><time>'+e.minute+'\'</time><p>'+esc(e.text)+'</p></article>').join(''):'<div class="empty">아직 기록된 이벤트가 없습니다.</div>';$('#stats').innerHTML=[['슈팅',stats.shots],['유효 슈팅',stats.sot],['코너킥',stats.corners],['오프사이드',stats.offsides],['경고',stats.yellow],['퇴장',stats.red]].map(([n,v])=>'<div><span>'+n+'</span><b>'+v[0]+' - '+v[1]+'</b></div>').join('');$('#injuryPanel').classList.toggle('hidden',!state.injury);if(state.injury)set('#injuryText',(state.injury.team==='HOME'?state.home:state.away)+': '+state.injury.desc+'. 교체 선수를 선택할 때까지 경기를 진행하지 않습니다.');$('#kickoff').disabled=state.status!=='setup';$('#next').disabled=state.status!=='live';$('#half').disabled=state.status!=='live';$('#second').disabled=state.status!=='halftime';$('#finish').disabled=state.status==='setup'||state.status==='finished';}
+function applyTactics(){
+  for(const team of ['HOME','AWAY']){
+    const p=team.toLowerCase();
+    state.tactics[team]={formation:$('#'+p+'Formation').value,style:$('#'+p+'Style').value,press:$('#'+p+'Press').value,build:$('#'+p+'Build').value,width:$('#'+p+'Width').value,line:'standard'};
+  }
+  pushEvent('system','양 팀 전술 설정이 적용됐습니다.');
+  void persistMatch();sync();
+}
+function saveLineups(){
+  for(const team of ['HOME','AWAY']){
+    const p=team.toLowerCase();
+    const players=parsePlayers($('#'+p+'Players').value,team,true);
+    const bench=parsePlayers($('#'+p+'Bench').value,team,false);
+    if(players.length<11){alert((team==='HOME'?'홈':'원정')+' 선발 명단은 최소 11명이 필요합니다.');return;}
+    state.teams[team]={players,bench};
+    [...players,...bench].forEach(ensureStats);
+  }
+  pushEvent('system','양 팀 선발 11명과 후보 선수가 등록됐습니다.');
+  void persistMatch();void persistPlayerStats();sync();
+}
+function bind(){
+  $('#home').onchange=e=>{state.home=e.target.value;sync()};
+  $('#away').onchange=e=>{state.away=e.target.value;sync()};
+  $('#create').onclick=async()=>{
+    if(state.status==='live'||state.status==='paused_injury'){if(!confirm('진행 중인 경기가 있습니다. 새 경기를 만들까요?'))return;}
+    state.minute=0;state.hs=0;state.as=0;state.status='setup';state.events=[];state.injury=null;state.matchId=null;state.half=1;state.mom=null;state.playerStats={};state.unavailable={HOME:[],AWAY:[]};state.stats={shots:[0,0],sot:[0,0],corners:[0,0],offsides:[0,0],yellow:[0,0],red:[0,0],possession:[50,50]};
+    state.home=$('#home').value.trim()||'HOME FC';state.away=$('#away').value.trim()||'AWAY FC';
+    for(const t of ['HOME','AWAY']){state.teams[t]={players:[],bench:[]};const p=t.toLowerCase();$('#'+p+'Players').value='';$('#'+p+'Bench').value='';}
+    await persistMatch();pushEvent('system',state.home+' vs '+state.away+' 새 경기를 생성했습니다.');sync();
+  };
+  $('#saveSetup').onclick=async()=>{state.home=$('#home').value.trim();state.away=$('#away').value.trim();await persistMatch();pushEvent('system','경기 설정을 저장했습니다.');sync()};
+  $('#saveLineups').onclick=saveLineups;
+  $('#saveTactics').onclick=applyTactics;
+  $('#kickoff').onclick=async()=>{
+    if(state.status!=='setup')return;
+    if(state.teams.HOME.players.length<11||state.teams.AWAY.players.length<11){alert('양 팀 선발 11명을 먼저 등록하세요.');return;}
+    state.status='live';state.startedAt=new Date().toISOString();pushEvent('system','주심의 휘슬! '+state.home+'와 '+state.away+'의 경기가 시작됩니다.');await persistMatch();sync();
+  };
+  $('#next').onclick=nextMajorMoment;
+  $('#half').onclick=async()=>{if(state.status!=='live')return;state.minute=45;state.status='halftime';for(const team of ['HOME','AWAY'])active(team).forEach(p=>{const s=ensureStats(p);s.minutes_played=Math.max(s.minutes_played,45);});pushEvent('system','전반 종료. 선수들이 하프타임에 들어갑니다.');await persistMatch();await persistPlayerStats();sync()};
+  $('#second').onclick=async()=>{if(state.status!=='halftime')return;state.minute=46;state.half=2;state.status='live';pushEvent('system','후반전 시작! 양 팀이 다시 경기에 나섭니다.');await persistMatch();sync()};
+  $('#finish').onclick=finishMatch;
+  $('#saveTactics').onclick=applyTactics;
+  $('#addEvent').onclick=()=>{if(!state.matchId){alert('먼저 새 경기를 생성하세요.');return;}const team=$('#eventTeam').value,type=$('#eventType').value,desc=$('#eventText').value.trim()||'상황 기록';manualEvent(team,type,desc);$('#eventText').value='';};
+  $('#replace').onclick=completeSubstitution;
+}
+function pickPlayer(team,filter){
+  const list=active(team).filter(p=>!filter||filter.includes(posGroup(p.position)));
+  return list.length?pick(list):pick(active(team));
+}
+function attackChance(team){
+  const opponent=team==='HOME'?'AWAY':'HOME';
+  const attack=average(active(team),'ATT')*.42+average(active(team),'MID')*.38+average(active(team),'DEF')*.20;
+  const defence=average(active(opponent),'DEF')*.58+average(active(opponent),'MID')*.22+average(active(opponent),'GK')*.20;
+  const quality=attack-defence+tacticEdge(team)-tacticEdge(opponent)+rand(-7,7);
+  return clamp(.17+quality*.012,.08,.34);
+}
+function nextMajorMoment(){
+  if(state.status!=='live')return;
+  const jump=Math.floor(rand(3,8));state.minute=Math.min(state.half===1?45:90,state.minute+jump);
+  const homePoss=clamp(50+(average(active('HOME'),'MID')-average(active('AWAY'),'MID'))*.75+(tacticEdge('HOME')-tacticEdge('AWAY'))*1.5,30,70);
+  state.stats.possession=[homePoss,100-homePoss];
+  const team=Math.random()<homePoss/100?'HOME':'AWAY',other=team==='HOME'?'AWAY':'HOME';
+  const r=Math.random();
+  if(r<.055){const p=pickPlayer(team);const injuryRisk=playerRisk(p)/1000;if(Math.random()<injuryRisk){injurePlayer(team,p);return;}}
+  const goalProb=attackChance(team);
+  if(r<goalProb*.48){createChance(team,true);return;}
+  if(r<goalProb){createChance(team,false);return;}
+  if(r<.15){const p=pickPlayer(other,['DEF','MID']);ensureStats(p).tackles++;pushEvent('play',p.name+'이(가) 타이밍 좋은 태클로 공격을 끊어냅니다.',other,p.name);sync();return;}
+  if(r<.20){state.stats.offsides[team==='HOME'?0:1]++;const p=pickPlayer(team,['ATT']);pushEvent('offside',p.name+'의 침투가 한 발 빨랐습니다. 오프사이드가 선언됩니다.',team,p.name);sync();return;}
+  if(r<.235){const p=pickPlayer(other,['DEF','MID']);ensureStats(p).yellow_cards++;state.stats.yellow[other==='HOME'?0:1]++;pushEvent('yellow',p.name+'에게 경고가 주어집니다. 거친 파울이었습니다.',other,p.name);sync();return;}
+  if(r<.25){pushEvent('var','주심이 VAR 모니터를 확인합니다. 판독 결과 원심이 유지됩니다.');sync();return;}
+  if(r<.27){state.stats.corners[team==='HOME'?0:1]++;pushEvent('play',teamName(team)+' 코너킥. 수비가 먼저 걷어냅니다.',team);sync();return;}
+  if(r<.29){const p=pickPlayer(team);ensureStats(p).interceptions++;pushEvent('play',p.name+'이(가) 전방 압박으로 패스 길목을 차단합니다.',team,p.name);sync();return;}
+  const phrases=['중원에서 짧은 패스로 압박을 풀어냅니다.','측면으로 전환하며 수비 블록을 흔듭니다.','상대의 높은 압박을 피해 후방에서 침착하게 전개합니다.','세컨드볼 경합 끝에 공격권을 가져옵니다.','수비 라인을 끌어낸 뒤 뒷공간을 노립니다.'];
+  pushEvent('play',teamName(team)+' '+pick(phrases),team);sync();
+  if(state.minute>=(state.half===1?45:90)){if(state.half===1){state.minute=45;state.status='halftime';pushEvent('system','전반 종료 휘슬!');}else{state.minute=90;void finishMatch();}}
+  void persistMatch();
+}
+function createChance(team,onTarget){
+  const idx=team==='HOME'?0:1,shooter=pickPlayer(team,['ATT','MID']),keeper=pickPlayer(team==='HOME'?'AWAY':'HOME',['GK']);
+  const s=ensureStats(shooter),gk=ensureStats(keeper);
+  state.stats.shots[idx]++;s.shots++;
+  const shotQuality=clamp((shooter.ovr-average(active(team==='HOME'?'AWAY':'HOME'),'DEF'))*.008+rand(.18,.68),.08,.82);
+  const savedChance=clamp(.32+(keeper.ovr-78)*.012-shotQuality*.25,.12,.58);
+  if(onTarget&&Math.random()>savedChance){
+    state.stats.sot[idx]++;s.shots_on_target++;
+    if(Math.random()<.30){gk.saves++;pushEvent('save',keeper.name+'의 결정적인 선방! '+shooter.name+'의 슈팅을 막아냅니다.',team==='HOME'?'AWAY':'HOME',keeper.name,shooter.name);sync();return;}
+    scoreGoal(team,shooter);
+  }else{
+    pushEvent('chance',shooter.name+'의 슈팅! 골문을 살짝 벗어납니다.',team,shooter.name);
+  }
+  sync();
+}
+function scoreGoal(team,shooter){
+  const idx=team==='HOME'?0:1,other=team==='HOME'?'AWAY':'HOME';
+  const scorer=shooter||pickPlayer(team,['ATT']);let assister=null;
+  const candidates=active(team).filter(p=>p.name!==scorer.name&&['MID','ATT'].includes(posGroup(p.position)));
+  if(candidates.length&&Math.random()<.72)assister=pick(candidates);
+  if(idx===0)state.hs++;else state.as++;
+  ensureStats(scorer).goals++;if(assister)ensureStats(assister).assists++;
+  pushEvent('goal','GOAL! '+scorer.name+'이(가) 마무리합니다!'+(assister?' '+assister.name+'의 도움입니다.':''),team,scorer.name,assister?.name||null);
+  void persistMatch();sync();
+}
+function injurePlayer(team,p){
+  state.status='paused_injury';state.injury={team,player:p};
+  const severity=Math.random()<.12?'장기 부상 가능성':Math.random()<.35?'근육 부상 의심':'타박상 및 통증 호소';
+  ensureStats(p).injury_note=severity;state.unavailable[team].push(p.name);
+  pushEvent('injury','경기 중단! '+p.name+'이(가) 쓰러졌습니다. 의료진이 투입됩니다. ('+severity+')',team,p.name);
+  const select=$('#replacement');select.innerHTML='<option value="">교체 선수 선택</option>'+state.teams[team].bench.map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+' · '+esc(b.position)+'</option>').join('');
+  $('#injuryPanel').classList.remove('hidden');$('#injuryText').textContent=p.name+' · '+p.position+' / 부상 발생 '+state.minute+'분. 교체 선수를 선택할 때까지 경기를 진행하지 않습니다.';
+  void persistMatch();sync();
+}
+function completeSubstitution(){
+  if(!state.injury)return;
+  const team=state.injury.team,old=state.injury.player,name=$('#replacement').value;
+  const replacement=state.teams[team].bench.find(p=>p.name===name);
+  if(!replacement){alert('교체 선수를 선택하세요.');return;}
+  state.teams[team].bench=state.teams[team].bench.filter(p=>p.name!==name);
+  replacement.started=false;replacement.condition=clamp(replacement.condition,65,100);
+  state.teams[team].players.push(replacement);
+  state.unavailable[team]=state.unavailable[team].filter(n=>n!==old.name);
+  state.unavailable[team].push(old.name);
+  ensureStats(replacement);
+  pushEvent('sub',old.name+' OUT · '+replacement.name+' IN. 부상 교체가 완료됐습니다.',team,old.name,replacement.name);
+  state.injury=null;state.status='live';$('#injuryPanel').classList.add('hidden');
+  void persistMatch();void persistPlayerStats();sync();
+}
+function manualEvent(team,type,desc){
+  const idx=team==='HOME'?0:1;
+  if(type==='goal'){const p=pickPlayer(team,['ATT']);scoreGoal(team,p);}
+  else if(type==='yellow'){const p=pickPlayer(team,['DEF','MID']);ensureStats(p).yellow_cards++;state.stats.yellow[idx]++;pushEvent(type,desc,team,p.name);}
+  else if(type==='red'){const p=pickPlayer(team,['DEF','MID']);ensureStats(p).red_cards++;state.stats.red[idx]++;state.unavailable[team].push(p.name);pushEvent(type,desc+' 퇴장: '+p.name,team,p.name);}
+  else if(type==='injury'){injurePlayer(team,pickPlayer(team));}
+  else if(type==='chance'){createChance(team,true);}
+  else {if(type==='offside')state.stats.offsides[idx]++;pushEvent(type,desc,team);}
+  void persistMatch();sync();
+}
+function ratingFor(s){
+  let rating=6.0+s.goals*1.15+s.assists*.75+s.saves*.12+s.tackles*.06+s.interceptions*.05-s.yellow_cards*.25-s.red_cards*1.5;
+  if(s.shots>0)rating+=(s.shots_on_target/s.shots)*.25;
+  return clamp(rating,3.5,10);
+}
+async function finishMatch(){
+  if(state.status==='finished'||state.status==='setup')return;
+  state.status='finished';state.minute=90;
+  const entries=Object.values(state.playerStats);
+  entries.forEach(s=>s.rating=ratingFor(s));
+  const mom=[...entries].sort((a,b)=>b.rating-a.rating)[0];
+  state.mom=mom?.player||'선정 불가';
+  pushEvent('system','경기 종료! '+state.home+' '+state.hs+' - '+state.as+' '+state.away+'.');
+  await persistMatch();await persistPlayerStats();sync();
+}
+function sync(){
+  const set=(s,v)=>{if($(s))$(s).textContent=v;};
+  set('#homeName',state.home);set('#awayName',state.away);set('#homeLineTitle',state.home);set('#awayLineTitle',state.away);
+  set('#hs',state.hs);set('#as',state.as);set('#clock',state.minute+"'");set('#homeTacticName',state.home);set('#awayTacticName',state.away);
+  set('#statusText',({setup:'경기 준비',live:'경기 진행 중',halftime:'하프타임',paused_injury:'부상으로 중단',finished:'경기 종료'})[state.status]);
+  set('#liveTag',state.status==='live'?'● LIVE':state.status==='paused_injury'?'INJURY PAUSE':state.status==='finished'?'FULL TIME':'MATCH CENTER');
+  $('#feed').innerHTML=state.events.length?state.events.map(e=>'<article class="event '+esc(e.kind)+'"><time>'+e.minute+"'</time><p>"+esc(e.text)+'</p></article>').join(''):'<div class="empty">아직 기록된 이벤트가 없습니다.</div>';
+  const names=[['슈팅',state.stats.shots],['유효 슈팅',state.stats.sot],['점유율',state.stats.possession.map(x=>Math.round(x)+'%')],['코너킥',state.stats.corners],['오프사이드',state.stats.offsides],['경고',state.stats.yellow],['퇴장',state.stats.red]];
+  $('#stats').innerHTML=names.map(([n,v])=>'<div><span>'+n+'</span><b>'+v[0]+' - '+v[1]+'</b></div>').join('');
+  const rows=Object.values(state.playerStats).sort((a,b)=>b.rating-a.rating);
+  $('#playerRows').innerHTML=rows.length?rows.map(s=>'<tr><td>'+esc(s.player)+'</td><td>'+esc(teamName(s.team))+'</td><td><b>'+ratingFor(s).toFixed(1)+'</b></td><td>'+s.goals+'</td><td>'+s.assists+'</td><td>'+s.shots+'</td><td>'+s.saves+'</td><td>'+s.minutes_played+'</td></tr>').join(''):'<tr><td colspan="8">선수단을 등록하면 기록이 표시됩니다.</td></tr>';
+  $('#kickoff').disabled=state.status!=='setup';$('#next').disabled=state.status!=='live';$('#half').disabled=state.status!=='live';$('#second').disabled=state.status!=='halftime';$('#finish').disabled=state.status==='setup'||state.status==='finished';
+  $('#injuryPanel').classList.toggle('hidden',!state.injury);
+  $('#fullTimePanel').classList.toggle('hidden',state.status!=='finished');
+  if(state.status==='finished'){set('#finalScore',state.home+' '+state.hs+' - '+state.as+' '+state.away);set('#momText','MOM · '+state.mom);}
+}
 render();
