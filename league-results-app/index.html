@@ -2758,3 +2758,45 @@ html,body,body *:not(img):not(video):not(canvas):not(svg):not(path){
 }
 html,body{background:#fff!important}
 </style>
+
+<style id="force-white-surfaces-v5">
+/* RESULTS PAGE: remove every dark fill and every visible border. */
+#results,
+#results .page-title,
+#results .panel,
+#results .panel.home-news,
+#results .section-head,
+#results .table-wrap,
+#results .empty,
+#results .notice,
+#results .official-news-panel,
+#results .official-news-item{
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+  border-color:#fff!important;
+  box-shadow:none!important;
+  outline-color:#fff!important;
+}
+#results .panel,
+#results .panel.home-news,
+#results .section-head{
+  border:1px solid #fff!important;
+}
+#results .panel *,
+#results .section-head *,
+#results .table-wrap *,
+#results .empty *{
+  background-color:#fff!important;
+  background-image:none!important;
+  border-color:#fff!important;
+  box-shadow:none!important;
+}
+#results .panel::before,#results .panel::after,
+#results .section-head::before,#results .section-head::after,
+#results .table-wrap::before,#results .table-wrap::after{
+  background:#fff!important;
+  border-color:#fff!important;
+  box-shadow:none!important;
+}
+</style>
