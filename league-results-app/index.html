@@ -718,6 +718,54 @@ input,select,textarea,button{background:#000!important;color:#fff!important;bord
 input::placeholder,textarea::placeholder{color:#fff!important;opacity:.72}
 iframe{background:#000!important;border-color:#000!important}
 </style>
+<style id="flat-black-layout">
+/* Flat layout: remove boxed cards/panels while retaining content and controls. */
+:root{color-scheme:dark}
+html,body{background:#000!important;color:#fff!important}
+body{background:#000!important}
+.panel,.card,.home-hero,.home-news,.official-news-panel,
+.person-card,.public-person-card,.transfer-offer,.market-club-group,
+.club-tile,.market-player-card,.admin-panel,.roster-form,
+.login-dialog,.squad-picker-card,.section-head,.table-wrap,
+.news-card,.club-shortcuts,.notice{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.panel,.card,.home-news,.official-news-panel{
+  padding-left:0!important;padding-right:0!important;
+}
+.home-hero{min-height:0!important}
+.hero-image-space{background:transparent!important}
+.hero-copy{background:transparent!important}
+.tabs,.tabs.single-row-nav{
+  background:#000!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;
+}
+.tabs .tab,.tabs a.tab{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:#fff!important;
+}
+.tabs .tab.active,.tabs a.tab.active{
+  background:transparent!important;color:#fff!important;
+  border-bottom:2px solid #fff!important;
+}
+body,body *:not(img):not(video):not(canvas):not(svg):not(path){
+  color:#fff!important;
+}
+th,td,tr,table{background:transparent!important;color:#fff!important;border-color:#333!important}
+input,select,textarea{
+ background:#000!important;color:#fff!important;border:1px solid #555!important;
+}
+button,.action,.primary,.header-login,.header-admin{
+ background:#000!important;color:#fff!important;border:1px solid #555!important;
+ box-shadow:none!important;
+}
+</style>
 </head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
 <svg class="nfl-crest" viewBox="0 0 420 390" role="img" aria-label="왕관과 민트 골드 흰색 N 심볼">
 <path d="M210 8 231 49 269 67 250 103 210 91 170 103 151 67 189 49Z" fill="#f2cf69"/>
