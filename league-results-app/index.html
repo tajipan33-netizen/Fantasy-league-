@@ -703,7 +703,18 @@ button.primary,.primary,.action-button{background:#550d19!important;border-color
 h1,h2,h3,h4,p,label,td,th,.page-title{color:#fff}
 a{color:var(--mint)}
 @media(max-width:650px){.brand-lockup{gap:12px}.nfl-crest{width:58px;height:68px}.brand-lockup span{font-size:9px;letter-spacing:.16em}.header-actions{gap:6px}.header-login,.header-admin{padding:10px 12px}}
-</style></head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
+</style><style id="force-black-app-final">
+/* Full black theme across the entire app. Keep foreground text colors unchanged. */
+html,body,body *:not(img):not(video):not(canvas):not(svg):not(path){
+  background-color:#000!important;
+  background-image:none!important;
+  border-color:#000!important;
+  outline-color:#000!important;
+  box-shadow:none!important;
+}
+html,body{background:#000!important}
+</style>
+</head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
 <svg class="nfl-crest" viewBox="0 0 420 390" role="img" aria-label="왕관과 민트 골드 흰색 N 심볼">
 <path d="M210 8 231 49 269 67 250 103 210 91 170 103 151 67 189 49Z" fill="#f2cf69"/>
 <path d="M72 120 72 267 120 302 120 181 270 302 320 302 320 111 270 145 270 226Z" fill="#fff"/>
