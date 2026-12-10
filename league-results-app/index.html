@@ -766,6 +766,37 @@ button,.action,.primary,.header-login,.header-admin{
  box-shadow:none!important;
 }
 </style>
+<style id="gray-highlight-surfaces">
+/* Keep the page black; turn the many formerly-black label/table blocks into charcoal gray. */
+html,body{background:#000!important;color:#fff!important}
+body *:not(img):not(video):not(canvas):not(svg):not(path){
+  background-color:transparent!important;
+  background-image:none!important;
+}
+/* Gray content blocks and label strips */
+h1,h2,h3,h4,h5,h6,
+span,strong,small,b,em,
+th,td,
+.section-head,.table-wrap,table,thead,tbody,
+.notice,.empty-state,.empty,.hero-kicker,.hero-link,
+.official-news-kicker,.section-label,.eyebrow,
+button,.action,.primary,.secondary,
+input,select,textarea,
+.tabs .tab.active,.tabs a.tab.active{
+  background-color:#303030!important;
+  color:#fff!important;
+}
+/* Preserve a truly black page and transparent layout wrappers. */
+html,body,body>header,body>main,body>footer,
+.site-header,.brand-row,.brand-lockup,.tabs,.tabs.single-row-nav,
+.panel,.card,.home-hero,.hero-copy,.home-news,.official-news-panel,
+.person-card,.public-person-card,.transfer-offer,.market-club-group,
+.admin-panel,.section-content,.page-section{
+  background-color:transparent!important;
+}
+th,td{border-color:#303030!important}
+input,select,textarea,button{border-color:#303030!important}
+</style>
 </head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
 <svg class="nfl-crest" viewBox="0 0 420 390" role="img" aria-label="왕관과 민트 골드 흰색 N 심볼">
 <path d="M210 8 231 49 269 67 250 103 210 91 170 103 151 67 189 49Z" fill="#f2cf69"/>
