@@ -1,0 +1,36 @@
+/* SUPER LEAGUE unified monochrome theme */
+:root { color-scheme: dark !important; }
+html, body {
+  background: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+body, body * {
+  color: #fff !important;
+}
+body header, body nav, body main, body section, body article, body aside,
+body footer, body .card, body .panel, body .box, body .modal, body .drawer,
+body [class*="card"], body [class*="panel"], body [class*="tile"],
+body [class*="table"], body table, body thead, body tbody, body tr,
+body td, body th {
+  background-color: #000 !important;
+  background-image: none !important;
+  border-color: #000 !important;
+  box-shadow: none !important;
+}
+body input, body select, body textarea, body button {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+}
+body a, body small, body label, body .muted, body .secondary,
+body .sub, body .subtitle, body .description, body .caption,
+body .hint, body .helper, body .meta, body [class*="muted"],
+body [class*="secondary"], body [class*="subtext"] {
+  color: #fff !important;
+}
+body .icon, body i, body [class*="icon"], body [class*="Icon"],
+body [class*="arrow"], body [class*="chevron"], body [class*="symbol"] {
+  color: #fff !important;
+}
+body svg { color: #fff !important; }
