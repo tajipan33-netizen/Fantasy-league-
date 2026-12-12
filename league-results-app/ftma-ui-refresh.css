@@ -1,0 +1,90 @@
+/* SUPER LEAGUE — FTMA inspired UI refresh v2 */
+:root{color-scheme:dark;--sl-bg:#090a0b;--sl-surface:#101112;--sl-nav:#171819;--sl-line:#2c2d2e;--sl-gold:#d5b775;--sl-text:#f5f3ed;--sl-muted:#a4a4a1}
+html,body{margin:0!important;background:var(--sl-bg)!important;color:var(--sl-text)!important}
+body{font-family:Inter,"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:15px!important;line-height:1.65!important;letter-spacing:-.012em!important}
+body *{scrollbar-color:#51452f #090a0b}
+.site-header{width:100%!important;max-width:none!important;margin:0!important;padding:18px max(18px,calc((100% - 1120px)/2)) 14px!important;background:#090a0b!important;border:0!important;border-bottom:1px solid #242526!important}
+.brand-row{max-width:1120px!important;min-height:82px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+.brand-lockup{display:flex!important;align-items:center!important;gap:14px!important;min-width:0}
+.nfl-crest{width:76px!important;height:76px!important;padding:8px!important;border:1px solid var(--sl-gold)!important;border-radius:50%!important;flex:none!important}
+.brand-wordmark strong{display:block!important;color:#fff!important;font-size:clamp(21px,3.5vw,30px)!important;font-weight:900!important;letter-spacing:-.04em!important}
+.brand-wordmark span{display:block!important;color:var(--sl-gold)!important;font-size:9px!important;letter-spacing:.2em!important;font-weight:800!important;margin-top:4px!important}
+.header-actions{display:flex!important;gap:9px!important;align-items:center!important}
+.header-login,.header-admin{min-height:42px!important;padding:10px 16px!important;border-radius:0!important;font-size:13px!important;font-weight:800!important}
+.header-login{background:var(--sl-gold)!important;color:#17130b!important;border:1px solid var(--sl-gold)!important}
+.header-admin{background:transparent!important;color:#eee!important;border:1px solid #555!important}
+.wrap{max-width:1120px!important;margin:0 auto!important;padding:0 18px 48px!important}
+.tabs.single-row-nav{position:sticky!important;top:0!important;z-index:40!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:0!important;width:100vw!important;margin-left:calc(50% - 50vw)!important;padding:0 max(0px,calc((100vw - 1120px)/2))!important;overflow-x:auto!important;overflow-y:hidden!important;background:#171819!important;border:0!important;border-bottom:1px solid #303132!important;scrollbar-width:none!important}
+.tabs.single-row-nav::-webkit-scrollbar{display:none!important}
+.tabs.single-row-nav>.tab,.tabs.single-row-nav>a.tab{flex:0 0 auto!important;min-height:58px!important;padding:17px 19px!important;margin:0!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:transparent!important;color:#c8c7c3!important;font-size:14px!important;font-weight:750!important;white-space:nowrap!important;text-decoration:none!important}
+.tabs.single-row-nav>.tab.active,.tabs.single-row-nav>a.tab.active{background:#202122!important;color:#ead7ad!important;border-bottom:2px solid var(--sl-gold)!important}
+.tabs.single-row-nav>.tab:hover,.tabs.single-row-nav>a.tab:hover{color:#fff!important;background:#1e1f20!important}
+#clubShortcuts{max-width:1120px;margin:10px auto!important}
+#clubShortcuts button{border-radius:0!important}
+.page-title{margin:0!important;padding:32px 12px!important;text-align:center!important;color:#f0dfb8!important;font-size:clamp(24px,4vw,31px)!important;font-weight:900!important;letter-spacing:-.035em!important;border-bottom:1px solid #3a3325!important}
+.panel,.card,.transfer-offer,.market-club-group,.person-card,.public-person-card,.official-news-panel,.login-dialog,.squad-picker-card{background:#101112!important;color:var(--sl-text)!important;border:1px solid var(--sl-line)!important;border-radius:2px!important;box-shadow:none!important}
+.panel{max-width:100%!important;margin:16px 0!important;padding:20px!important}
+.section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 15px!important}
+.section-head h2{margin:0!important;color:#fff!important;font-size:18px!important;font-weight:850!important;letter-spacing:-.02em!important}
+.eyebrow,.hero-kicker,.official-news-kicker,.person-type,.sponsor-label,.rank,.top{color:var(--sl-gold)!important}
+p,.sub,.hint,.meta,.muted,.person-meta,.transfer-meta,.form-note,.photo-help,.login-status,.transfer-note{color:var(--sl-muted)!important;line-height:1.75!important}
+h1,h2,h3,h4,.person-name,.team,.club-tile,.hero-copy h2{color:#f7f6f1!important}
+.home-hero{position:relative!important;max-width:100%!important;min-height:440px!important;margin:28px 0 18px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;overflow:hidden!important;border:1px solid #4b422f!important;border-radius:0!important;background:#080909!important}
+.hero-image-space{position:absolute!important;inset:0 0 38% 0!important;background:radial-gradient(ellipse at 80% 20%,#1b1912 0,transparent 45%),linear-gradient(180deg,#080909,#0b0c0d)!important}
+.hero-empty{color:#55534d!important;font-size:11px!important;letter-spacing:.26em!important}
+.hero-copy{position:relative!important;padding:28px 34px 30px!important;background:linear-gradient(180deg,transparent,#080909 7%)!important}
+.hero-kicker{font-size:11px!important;letter-spacing:.24em!important;font-weight:900!important}
+.hero-copy h2{max-width:760px!important;margin:16px 0 10px!important;font-size:clamp(27px,5vw,42px)!important;line-height:1.3!important;font-weight:900!important}
+.hero-copy p{max-width:700px!important;color:#b4b4b0!important;font-size:14px!important}
+.hero-link{margin-top:14px!important;padding:0!important;background:transparent!important;border:0!important;color:#ead7ad!important;font-weight:850!important}
+.official-news-panel{margin-top:18px!important}
+.home-standings-panel,.fotmob-fixtures{margin-top:18px!important}
+.club-directory{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+.club-tile,.market-player-card,.squad-picker-player{background:#0c0d0e!important;border:1px solid #303132!important;border-radius:0!important;color:#f5f3ed!important}
+.club-tile{padding:15px!important;min-height:112px!important}
+.club-monogram{border:1px solid var(--sl-gold)!important;color:var(--sl-gold)!important}
+.action,.primary,button.primary{background:var(--sl-gold)!important;color:#17130b!important;border:1px solid var(--sl-gold)!important;border-radius:0!important;font-weight:850!important}
+button.secondary,.secondary{background:transparent!important;color:#eee!important;border:1px solid #555!important;border-radius:0!important}
+button:not(.tab):not(.delete-btn){box-shadow:none!important}
+input,select,textarea,.field input,.field select{min-width:0!important;min-height:44px!important;padding:11px 13px!important;background:#0b0c0d!important;color:#fff!important;border:1px solid #414243!important;border-radius:0!important}
+input::placeholder,textarea::placeholder{color:#858585!important;opacity:1!important}
+table{width:100%;border-collapse:collapse!important;color:#f2f1ec!important}
+th{background:#18191a!important;color:#d9c18d!important;font-weight:800!important}
+td{color:#ededeb!important;border-color:#2b2c2d!important}
+th,td{border-bottom:1px solid #2b2c2d!important}
+tr:hover td{background:#ffffff08!important}
+.match{border-color:#292a2b!important}
+.score{color:#f0dfb8!important}
+.person-photo,.person-photo-placeholder{border-radius:0!important}
+.transfer-status{border-radius:0!important;color:#e6d2a4!important}
+.delete-btn{border-radius:0!important}
+.login-overlay{z-index:1000!important}
+.login-dialog{padding:22px!important}
+footer{color:#777!important}
+@media(max-width:700px){
+ body{font-size:14px!important}
+ .site-header{padding:12px 14px!important}
+ .brand-row{min-height:68px!important;gap:10px!important}
+ .brand-lockup{gap:9px!important}
+ .nfl-crest{width:62px!important;height:62px!important;padding:6px!important}
+ .brand-wordmark strong{font-size:19px!important}
+ .brand-wordmark span{font-size:7px!important;letter-spacing:.13em!important}
+ .header-actions{gap:6px!important}
+ .header-login,.header-admin{min-height:38px!important;padding:8px 10px!important;font-size:11px!important}
+ .tabs.single-row-nav{padding:0!important}
+ .tabs.single-row-nav>.tab,.tabs.single-row-nav>a.tab{min-height:52px!important;padding:14px 13px!important;font-size:12px!important}
+ .wrap{padding:0 10px 34px!important}
+ .panel{padding:14px!important;margin:11px 0!important}
+ .page-title{padding:23px 10px!important;font-size:23px!important}
+ .home-hero{min-height:340px!important;margin:17px 0 13px!important}
+ .hero-image-space{inset:0 0 37% 0!important}
+ .hero-copy{padding:19px 17px 20px!important}
+ .hero-copy h2{font-size:27px!important}
+ .section-head h2{font-size:15px!important}
+ .club-directory{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .match{gap:7px!important;padding:10px 2px!important}
+ .team{font-size:12px!important}
+ .score{font-size:17px!important}
+ .table-wrap{max-width:100%!important;overflow-x:auto!important}
+ .table-wrap table{min-width:520px!important}
+}
