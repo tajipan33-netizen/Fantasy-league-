@@ -721,17 +721,18 @@ a{color:var(--mint)}
 
 <link rel="stylesheet" href="/ftma-ui-refresh.css?v=2">
 <style id="grouped-navigation-style">
-.grouped-nav{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px;padding:12px 16px;overflow:visible!important;position:relative!important;z-index:100!important}
-.nav-group{position:relative;flex:0 0 auto;overflow:visible}
-.nav-group-toggle{display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #393939;border-radius:10px;background:#171819;color:#f5f5f5;font:inherit;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}
-.nav-group-toggle[aria-expanded="true"]{border-color:#d5b775;color:#d5b775}
-.nav-group-toggle span{color:#d5b775!important;background:transparent!important}
-.nav-group-menu{position:relative!important;z-index:101!important;top:auto!important;left:auto!important;min-width:100%!important;margin-top:6px;padding:7px;flex-direction:column;gap:5px;background:#111214;border:1px solid #393939;border-radius:10px;box-shadow:0 12px 30px #0009;pointer-events:auto}
+.grouped-nav{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px;padding:12px 16px;overflow:visible!important;position:sticky!important;top:0;z-index:1000!important;isolation:isolate}
+.nav-group{position:relative!important;display:flex!important;flex:0 0 auto;flex-direction:column;overflow:visible!important;z-index:1001}
+.nav-group-toggle{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 15px;border:1px solid #393939!important;border-radius:10px!important;background:#171819!important;color:#f5f5f5!important;font:inherit;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:1002}
+.nav-group-toggle[aria-expanded="true"]{border-color:#d5b775!important;color:#d5b775!important}
+.nav-group-toggle span{color:#d5b775!important;background:transparent!important;pointer-events:none}
+.nav-group-menu{position:absolute!important;display:none;top:calc(100% + 6px)!important;left:0!important;right:auto!important;z-index:1100!important;min-width:190px!important;max-width:min(86vw,300px);margin:0!important;padding:8px!important;flex-direction:column!important;gap:5px!important;background:#111214!important;border:1px solid #494949!important;border-radius:10px!important;box-shadow:0 12px 30px #000b!important;pointer-events:auto!important}
 .nav-group-menu:not([hidden]){display:flex!important}
 .nav-group-menu[hidden]{display:none!important}
-.nav-group-menu .tab{width:100%;text-align:left;justify-content:flex-start;white-space:nowrap;border-radius:8px;padding:12px 14px;background:#1b1c1e;color:#f5f5f5;border:0;pointer-events:auto}
+.nav-group-menu .tab{display:block!important;width:100%!important;min-height:44px;text-align:left!important;justify-content:flex-start!important;white-space:normal!important;border-radius:8px!important;padding:12px 14px!important;background:#1b1c1e!important;color:#f5f5f5!important;border:0!important;pointer-events:auto!important}
 .nav-group-menu .tab.active{background:#d5b775!important;color:#111!important}
-@media(max-width:620px){.grouped-nav{gap:7px;padding:10px 12px}.nav-group-toggle{padding:11px 12px;font-size:13px}.nav-group{flex:0 0 auto}.nav-group-menu{min-width:160px!important}.grouped-nav>.tab{padding:11px 12px;font-size:13px}}
+.grouped-nav>.tab{min-height:44px}
+@media(max-width:620px){.grouped-nav{gap:7px;padding:10px 12px}.nav-group-toggle{padding:11px 12px;font-size:13px}.nav-group-menu{min-width:170px!important}.grouped-nav>.tab{padding:11px 12px;font-size:13px}}
 </style></head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
 <svg class="nfl-crest" viewBox="0 0 420 390" role="img" aria-label="왕관과 민트 골드 흰색 N 심볼">
 <path d="M210 8 231 49 269 67 250 103 210 91 170 103 151 67 189 49Z" fill="#f2cf69"/>
@@ -2144,7 +2145,7 @@ function applyTeamMode(loggedIn){
 }
 document.querySelector('#clubBackHome').textContent='홈으로 돌아가기';document.querySelector('#clubBackHome').addEventListener('click',()=>{if(teamSession||adminSession){applyTeamMode(false);showTab('home');}else showTab('home');});
 document.querySelector('#clubGoDirectory').addEventListener('click',()=>{if(teamSession){applyTeamMode(true);showTab('team-roster');}else showTab('home');});
-document.querySelector('.tabs').addEventListener('click',e=>{const toggle=e.target.closest('[data-nav-group]');if(toggle){e.preventDefault();const key=toggle.dataset.navGroup,menu=document.querySelector('[data-nav-menu="'+key+'"]'),willOpen=menu?.hidden;document.querySelectorAll('.nav-group-menu[data-nav-menu]').forEach(m=>m.hidden=true);document.querySelectorAll('.nav-group-toggle').forEach(b=>b.setAttribute('aria-expanded','false'));if(menu){menu.hidden=!willOpen;toggle.setAttribute('aria-expanded',String(!!willOpen));}return;}const b=e.target.closest('.tab[data-tab]');if(b){e.preventDefault();showTab(b.dataset.tab);document.querySelectorAll('.nav-group-menu[data-nav-menu]').forEach(m=>m.hidden=true);document.querySelectorAll('.nav-group-toggle').forEach(t=>t.setAttribute('aria-expanded','false'));}});
+document.addEventListener('click',e=>{const toggle=e.target.closest?.('[data-nav-group]');if(toggle&&toggle.closest('.grouped-nav')){e.preventDefault();e.stopPropagation();const key=toggle.dataset.navGroup,menu=toggle.parentElement.querySelector('[data-nav-menu="'+key+'"]'),willOpen=!!menu?.hidden;document.querySelectorAll('.grouped-nav .nav-group-menu[data-nav-menu]').forEach(m=>m.hidden=true);document.querySelectorAll('.grouped-nav .nav-group-toggle').forEach(b=>b.setAttribute('aria-expanded','false'));if(menu){menu.hidden=!willOpen;toggle.setAttribute('aria-expanded',String(willOpen));}return;}const b=e.target.closest?.('.grouped-nav .tab[data-tab]');if(b){e.preventDefault();e.stopPropagation();showTab(b.dataset.tab);document.querySelectorAll('.grouped-nav .nav-group-menu[data-nav-menu]').forEach(m=>m.hidden=true);document.querySelectorAll('.grouped-nav .nav-group-toggle').forEach(t=>t.setAttribute('aria-expanded','false'));}} ,true);
 async function openPublicMatchDetail(matchId){
  const panel=document.querySelector('#publicMatchDetail'),body=document.querySelector('#publicMatchDetailBody'),match=data.matches.find(x=>x.id===matchId);
  if(!match)return;
