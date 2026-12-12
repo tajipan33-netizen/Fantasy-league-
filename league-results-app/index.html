@@ -2638,6 +2638,46 @@ tr:hover td{background:rgba(255,255,255,.025)}
   .person-card,.public-person-card,.transfer-offer{padding:10px!important}
   th,td{padding:9px 6px}
 }
+
+<style id="squad-touch-drag-v2">
+#squadBuilderPanel [data-slot]{touch-action:none;-webkit-user-select:none;user-select:none}
+#squadBuilderPanel [data-slot].squad-touch-source{opacity:.45;outline:2px dashed #e1c477;outline-offset:4px}
+#squadBuilderPanel [data-slot].squad-touch-target{outline:3px solid #e1c477;outline-offset:3px;background:rgba(225,196,119,.18)!important}
+</style>
+<script id="squad-touch-drag-v2-script">
+(()=>{
+ const board=document.getElementById('squadBuilderPanel');if(!board)return;
+ let source='',startX=0,startY=0,dragging=false,target=null;
+ const clear=()=>{board.querySelectorAll('.squad-touch-source,.squad-touch-target').forEach(x=>x.classList.remove('squad-touch-source','squad-touch-target'));source='';target=null;dragging=false;};
+ board.addEventListener('touchstart',e=>{
+  const slot=e.target.closest('[data-slot]');if(!slot||!squadAssignments[slot.dataset.slot])return;
+  const t=e.changedTouches[0];source=slot.dataset.slot;startX=t.clientX;startY=t.clientY;dragging=false;
+  slot.classList.add('squad-touch-source');
+ },{passive:true});
+ board.addEventListener('touchmove',e=>{
+  if(!source)return;const t=e.changedTouches[0];
+  if(Math.hypot(t.clientX-startX,t.clientY-startY)>10)dragging=true;
+  if(!dragging)return;e.preventDefault();
+  const hit=document.elementFromPoint(t.clientX,t.clientY)?.closest?.('#squadBuilderPanel [data-slot]')||null;
+  if(target&&target!==hit)target.classList.remove('squad-touch-target');
+  target=hit;if(target)target.classList.add('squad-touch-target');
+ },{passive:false});
+ board.addEventListener('touchend',e=>{
+  if(!source)return;const from=source,t=e.changedTouches[0];
+  const hit=document.elementFromPoint(t.clientX,t.clientY)?.closest?.('#squadBuilderPanel [data-slot]')||target;
+  const didDrag=dragging;clear();
+  if(didDrag){
+   e.preventDefault();e.stopPropagation();
+   if(hit&&typeof moveSquadSlot==='function')moveSquadSlot(from,hit.dataset.slot);
+   squadSuppressClick=true;setTimeout(()=>{squadSuppressClick=false;},600);
+  }
+ },{passive:false});
+ board.addEventListener('touchcancel',clear,{passive:true});
+ if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches){
+  board.querySelectorAll('[data-slot]').forEach(x=>x.setAttribute('draggable','false'));
+ }
+})();
+</script>
 </style>
 
 <style id="ftma-clean-theme-loader">@import url('/clean-theme.css');</style>
