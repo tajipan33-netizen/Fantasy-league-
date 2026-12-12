@@ -202,3 +202,38 @@ html,body{
 #home .hero-image-space{
   background:#101213!important;
 }
+
+/* FINAL SITE-WIDE SURFACE NORMALIZATION
+   Every black/near-black content block uses the same charcoal as the page canvas.
+   Interactive controls keep their existing gold/outline styles. */
+:root{--sl-bg:#101213!important;--sl-surface:#101213!important}
+html,body{background:#101213!important;background-color:#101213!important}
+body :where(
+  header,main,section,article,aside,footer,nav,
+  div,table,caption,thead,tbody,tfoot,tr,th,td,
+  form,fieldset,figure,blockquote,ul,ol,li,
+  details,summary
+){
+  background-color:#101213!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.site-header,.brand-row,.brand-lockup,.wrap,.tabs.single-row-nav,
+.page-title,.panel,.card,.section-head,.home-news,
+#matches,#matches .empty,#matches .results-division-group,
+#matches .fotmob-match,#publicMatchDetail,
+#scorerRows,#scorerRows tr,#scorerRows td,
+#results .table-wrap,#results table,#results thead,#results tbody,
+#results tr,#results th,#results td,
+#standings .table-wrap,#standings table,
+#player-stats .table-wrap,#player-stats table,
+#home .panel,#home .home-hero,#home .hero-copy,
+#home .hero-image-space,#officialNewsList,#fixtureList,
+#publicFriendlies{
+  background:#101213!important;
+  background-color:#101213!important;
+  background-image:none!important;
+}
+body :where(button,.action,.primary,.secondary,.header-login,.header-admin){
+  background-image:none;
+}
