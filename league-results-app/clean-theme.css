@@ -91,3 +91,39 @@ footer{color:#777!important}
   .score{font-size:18px!important}
   .login-dialog{padding:16px!important}
 }
+
+
+/* SITE-WIDE SURFACE COLOR NORMALIZATION
+   Use the requested charcoal canvas for content surfaces; retain gold controls
+   and the simulator's own pitch/scoreboard colors. */
+:root{--bg:#101213!important;--panel:#101213!important;--sl-bg:#101213!important;--sl-surface:#101213!important}
+html,body{background:#101213!important;background-color:#101213!important}
+body .site-header,body .wrap,body .page-title,body .panel,body .card,
+body .home-hero,body .hero-image-space,body .hero-copy,body .official-news-panel,
+body .official-news-item,body .home-news,body .home-standings-panel,body .fotmob-fixtures,
+body .empty,body .empty-state,body .notice,body .table-wrap,body table,body thead,
+body tbody,body tr,body th,body td,body .person-card,body .public-person-card,
+body .transfer-offer,body .market-club-group,body .market-player-card,body .club-tile,
+body .admin-panel,body .login-dialog,body .squad-picker-card,body .community-nickname-box,
+body .community-post,body .community-post-card,body .community-feed,
+body .player-search-results,body .player-directory-results,body .roster-group,
+body .roster-group h3,body .section-head,body .section-head h2,body .section-head span,
+body #officialNewsList,body #fixtureList,body #matches,body #scorerRows,
+body #standings .table-wrap,body #results .table-wrap,body #player-stats .table-wrap,
+body #transfers .market-actions,body #transferHistory{
+  background:#101213!important;background-color:#101213!important;
+  background-image:none!important;box-shadow:none!important;
+}
+/* Preserve the live match simulator's own navy scoreboard and green pitch. */
+#match-simulator,#match-simulator .scoreboard,#match-simulator .pitch{
+  background-color:initial!important;
+}
+body button.action,body .action,body .primary,body button.primary,
+body .header-login,body .market-actions button:first-child{
+  background:#d5b775!important;background-color:#d5b775!important;
+  color:#17130b!important;border-color:#d5b775!important;
+}
+body .header-admin,body button.secondary,body .secondary{
+  background:transparent!important;background-color:transparent!important;
+  color:#fff!important;border-color:#555!important;
+}
