@@ -155,3 +155,50 @@ th,td{border-color:#2b2c2d!important}
   border-color:#d5b775!important;
 }
 #home .panel :where(.match,.roster-group h3){border-color:#292a2b!important}
+
+/* USER PROVIDED EXACT SURFACE COLOR: #101213 */
+:root{
+  --sl-bg:#101213!important;
+  --sl-surface:#101213!important;
+}
+html,body{
+  background:#101213!important;
+  background-color:#101213!important;
+}
+.site-header,
+.wrap,
+#home,
+#home .panel,
+#home .card,
+#home .home-hero,
+#home .hero-image-space,
+#home .hero-copy,
+#home .official-news-panel,
+#home .home-standings-panel,
+#home .fotmob-fixtures,
+#home .fotmob-fixtures>.section-head,
+#home .fotmob-fixtures .fixture-division-tabs,
+#home .fotmob-fixtures .fixture-round-chips,
+#home .fotmob-fixtures #fixtureList,
+#home .official-news-list,
+#home .official-news-item,
+#home .table-wrap,
+#home .empty,
+#home .empty-state,
+#home .notice,
+#home table,
+#home thead,
+#home tbody,
+#home tr,
+#home th,
+#home td{
+  background:#101213!important;
+  background-color:#101213!important;
+  background-image:none!important;
+}
+#home .hero-copy{
+  background:#101213!important;
+}
+#home .hero-image-space{
+  background:#101213!important;
+}
