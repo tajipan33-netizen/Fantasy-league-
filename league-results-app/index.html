@@ -2000,7 +2000,25 @@ const squadBoard=document.querySelector('#squadBuilderPanel');
 squadBoard.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const slot=e.target.closest('[data-slot]');if(!slot||!squadAssignments[slot.dataset.slot])return;squadPointerStart={slot:slot.dataset.slot,x:e.clientX,y:e.clientY};});
 squadBoard.addEventListener('pointerup',e=>{if(!squadPointerStart)return;const start=squadPointerStart;squadPointerStart=null;const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y)>12;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-slot]');if(moved&&target&&moveSquadSlot(start.slot,target.dataset.slot)){squadSuppressClick=true;setTimeout(()=>{squadSuppressClick=false;},450);}});
 squadBoard.addEventListener('pointercancel',()=>{squadPointerStart=null;});
-squadBoard.addEventListener('click',e=>{const slot=e.target.closest('[data-slot]');if(!slot)return;if(squadSuppressClick){e.preventDefault();e.stopPropagation();return;}openSquadPicker(slot.dataset.slot);});
+let squadTapMoveSource='';
+squadBoard.addEventListener('click',e=>{
+ const slot=e.target.closest('[data-slot]');if(!slot)return;
+ if(squadSuppressClick){e.preventDefault();e.stopPropagation();return;}
+ const key=slot.dataset.slot;
+ if(squadTapMoveSource){
+  if(key===squadTapMoveSource){squadTapMoveSource='';slot.classList.remove('squad-tap-selected');document.querySelector('#squadStatus').textContent='이동 선택을 취소했습니다.';return;}
+  const fromEl=squadBoard.querySelector('[data-slot="'+squadTapMoveSource+'"]');
+  const from=squadTapMoveSource;squadTapMoveSource='';
+  if(fromEl)fromEl.classList.remove('squad-tap-selected');
+  if(moveSquadSlot(from,key))return;
+ }
+ if(squadAssignments[key]){
+  squadTapMoveSource=key;slot.classList.add('squad-tap-selected');
+  document.querySelector('#squadStatus').textContent='이동할 선수를 선택했어요. 이제 옮길 위치를 한 번 눌러주세요.';
+  return;
+ }
+ openSquadPicker(key);
+});
 document.querySelector('#squadPickerList').addEventListener('click',e=>{const b=e.target.closest('[data-squad-player]');if(!b)return;Object.keys(squadAssignments).forEach(k=>{if(squadAssignments[k]===b.dataset.squadPlayer)delete squadAssignments[k];});squadAssignments[squadActiveSlot]=b.dataset.squadPlayer;saveSquadAssignments();document.querySelector('#squadPlayerPicker').classList.add('hidden');renderSquadBuilder();document.querySelector('#squadStatus').textContent='선발 선수를 저장했습니다.';});
 document.querySelector('#squadPlayerSearch').addEventListener('input',renderSquadPicker);
 document.querySelector('#squadMineOnly').addEventListener('change',renderSquadPicker);document.querySelector('#squadPositionFilter').addEventListener('change',renderSquadPicker);
@@ -2683,3 +2701,5 @@ tr:hover td{background:rgba(255,255,255,.025)}
 <style id="ftma-clean-theme-loader">@import url('/clean-theme.css');</style>
 
 <style id="squad-touch-drag-fix">#squadBuilderPanel [data-slot]{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}#squadBuilderPanel [data-slot]:active{cursor:grabbing}</style>
+
+<style id="squad-tap-move-fallback">#squadBuilderPanel [data-slot].squad-tap-selected{outline:3px solid #f0c75e!important;outline-offset:3px!important;border-radius:12px!important;background:rgba(240,199,94,.2)!important;transform:scale(1.04);z-index:5;position:relative}</style>
