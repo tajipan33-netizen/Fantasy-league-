@@ -115,3 +115,41 @@ th,td{border-color:#2b2c2d!important}
 .header-admin,button.secondary,.secondary{
  background:transparent!important;color:#fff!important;border:1px solid #555!important;
 }
+
+
+/* FINAL FIX — remove every gray surface from the homepage fixture area */
+.fotmob-fixtures,
+.fotmob-fixtures>.section-head,
+.fotmob-fixtures .section-head,
+.fotmob-fixtures .fixture-division-tabs,
+.fotmob-fixtures .fixture-round-chips,
+.fotmob-fixtures #fixtureList,
+.fotmob-fixtures #fixtureList .match,
+.fotmob-fixtures #fixtureList .roster-group,
+.fotmob-fixtures #fixtureList .roster-group h3,
+.fotmob-fixtures .fixture-division-tabs button:not(.active),
+.fotmob-fixtures .fixture-round-chips button:not(.active){
+  background:#000!important;
+  background-color:#000!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.fotmob-fixtures .fixture-division-tabs button:not(.active),
+.fotmob-fixtures .fixture-round-chips button:not(.active){
+  color:#fff!important;
+  border:1px solid #333!important;
+}
+.fotmob-fixtures .fixture-division-tabs button.active,
+.fotmob-fixtures .fixture-round-chips button.active{
+  background:#d5b775!important;
+  background-color:#d5b775!important;
+  background-image:none!important;
+  color:#17130b!important;
+  border-color:#d5b775!important;
+}
+.fotmob-fixtures .section-head h2,
+.fotmob-fixtures .section-head .hint,
+.fotmob-fixtures .matchday-live{background:transparent!important}
+.fotmob-fixtures .empty,
+.fotmob-fixtures #fixtureList .team,
+.fotmob-fixtures #fixtureList .meta{background:transparent!important}
