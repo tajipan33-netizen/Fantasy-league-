@@ -1997,7 +1997,7 @@ function moveSquadSlot(from,to){
  saveSquadAssignments();renderSquadBuilder();squadRecord();document.querySelector('#squadStatus').textContent='선수 배치를 이동했습니다.';return true;
 }
 const squadBoard=document.querySelector('#squadBuilderPanel');
-squadBoard.addEventListener('pointerdown',e=>{const slot=e.target.closest('[data-slot]');if(!slot||!squadAssignments[slot.dataset.slot])return;squadPointerStart={slot:slot.dataset.slot,x:e.clientX,y:e.clientY};});
+squadBoard.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const slot=e.target.closest('[data-slot]');if(!slot||!squadAssignments[slot.dataset.slot])return;squadPointerStart={slot:slot.dataset.slot,x:e.clientX,y:e.clientY};});
 squadBoard.addEventListener('pointerup',e=>{if(!squadPointerStart)return;const start=squadPointerStart;squadPointerStart=null;const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y)>12;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-slot]');if(moved&&target&&moveSquadSlot(start.slot,target.dataset.slot)){squadSuppressClick=true;setTimeout(()=>{squadSuppressClick=false;},450);}});
 squadBoard.addEventListener('pointercancel',()=>{squadPointerStart=null;});
 squadBoard.addEventListener('click',e=>{const slot=e.target.closest('[data-slot]');if(!slot)return;if(squadSuppressClick){e.preventDefault();e.stopPropagation();return;}openSquadPicker(slot.dataset.slot);});
