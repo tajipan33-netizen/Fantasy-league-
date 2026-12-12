@@ -373,15 +373,16 @@ html body .section-head h2,html body .page-title,html body .hero-kicker,html bod
 
 
 /* Squad maker usability refinements */
-#squadBuilderPanel #squadTacticsPane{display:block!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:16px 0;padding:16px;background:#101113;border:1px solid #353638;border-radius:10px;overflow:hidden}
+#squadBuilderPanel #squadTacticsPane{display:block!important;grid-column:1/-1;flex:1 1 100%;align-self:stretch;width:100%;max-width:none;min-width:0;box-sizing:border-box;margin:16px 0;padding:16px;background:#101113;border:1px solid #353638;border-radius:10px;overflow:hidden;clear:both}
 #squadBuilderPanel #squadTacticsPane label{display:block;margin-bottom:10px;font-weight:800;color:#fff}
 #squadBuilderPanel #squadTactics{display:block;width:100%;max-width:100%;min-width:0;min-height:190px;box-sizing:border-box;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;background:#08090a;color:#fff;border:1px solid #45474a;border-radius:8px;padding:13px;font:inherit;line-height:1.65}
 #squadBuilderPanel .squad-bench-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 #squadBuilderPanel .squad-bench-controls button{min-width:36px;min-height:34px;font-size:18px;font-weight:900}
 #squadBuilderPanel .squad-bench-controls strong{min-width:42px;text-align:center;color:#fff}
 #squadBuilderPanel .squad-picker-player .squad-player-copy b small{display:inline-block!important;padding:3px 7px;border-radius:5px;background:#174c35;color:#7dffb0!important;border:1px solid #2d9865;font-weight:900;letter-spacing:.02em}
-#squadBuilderPanel .squad-picker-player:has(.squad-player-copy b small[style*="inline-block"]){border:1px solid #2d9865;background:#10251c}
-#squadBuilderPanel [data-slot]{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#squadBuilderPanel .squad-picker-player:has(.squad-player-copy b small[style*="inline-block"]){border:2px solid #35d58a;background:linear-gradient(110deg,#103d2b,#14291f);box-shadow:0 0 0 2px rgba(53,213,138,.13),0 5px 18px rgba(0,0,0,.22)}
+#squadBuilderPanel .squad-picker-player .squad-player-copy b small[style*="inline-block"]{background:#27c879!important;color:#061b11!important;border:1px solid #72f0b1!important;font-size:10px!important;font-weight:950!important;padding:4px 8px!important;border-radius:6px!important;box-shadow:0 0 12px rgba(39,200,121,.22)}
+#squadBuilderPanel [data-slot]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:520px){#squadBuilderPanel #squadTacticsPane{padding:12px}#squadBuilderPanel #squadTactics{min-height:160px}}
 </style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
@@ -1997,8 +1998,24 @@ function moveSquadSlot(from,to){
  saveSquadAssignments();renderSquadBuilder();squadRecord();document.querySelector('#squadStatus').textContent='선수 배치를 이동했습니다.';return true;
 }
 const squadBoard=document.querySelector('#squadBuilderPanel');
-squadBoard.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;const slot=e.target.closest('[data-slot]');if(!slot||!squadAssignments[slot.dataset.slot])return;squadPointerStart={slot:slot.dataset.slot,x:e.clientX,y:e.clientY};});
-squadBoard.addEventListener('pointerup',e=>{if(!squadPointerStart)return;const start=squadPointerStart;squadPointerStart=null;const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y)>12;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-slot]');if(moved&&target&&moveSquadSlot(start.slot,target.dataset.slot)){squadSuppressClick=true;setTimeout(()=>{squadSuppressClick=false;},450);}});
+squadBoard.addEventListener('pointerdown',e=>{
+ const slot=e.target.closest('[data-slot]');
+ if(!slot||!squadAssignments[slot.dataset.slot])return;
+ squadPointerStart={slot:slot.dataset.slot,x:e.clientX,y:e.clientY,pointerId:e.pointerId,moved:false};
+});
+squadBoard.addEventListener('pointermove',e=>{
+ if(!squadPointerStart||e.pointerId!==squadPointerStart.pointerId)return;
+ if(Math.hypot(e.clientX-squadPointerStart.x,e.clientY-squadPointerStart.y)>9)squadPointerStart.moved=true;
+ if(squadPointerStart.moved&&e.pointerType==='touch')e.preventDefault();
+});
+squadBoard.addEventListener('pointerup',e=>{
+ if(!squadPointerStart||e.pointerId!==squadPointerStart.pointerId)return;
+ const start=squadPointerStart;squadPointerStart=null;
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#squadBuilderPanel [data-slot]');
+ if(start.moved&&target&&moveSquadSlot(start.slot,target.dataset.slot)){
+  squadSuppressClick=true;setTimeout(()=>{squadSuppressClick=false;},700);
+ }
+});
 squadBoard.addEventListener('pointercancel',()=>{squadPointerStart=null;});
 let squadTapMoveSource='';
 squadBoard.addEventListener('click',e=>{
@@ -2662,40 +2679,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
 #squadBuilderPanel [data-slot].squad-touch-source{opacity:.45;outline:2px dashed #e1c477;outline-offset:4px}
 #squadBuilderPanel [data-slot].squad-touch-target{outline:3px solid #e1c477;outline-offset:3px;background:rgba(225,196,119,.18)!important}
 </style>
-<script id="squad-touch-drag-v2-script">
-(()=>{
- const board=document.getElementById('squadBuilderPanel');if(!board)return;
- let source='',startX=0,startY=0,dragging=false,target=null;
- const clear=()=>{board.querySelectorAll('.squad-touch-source,.squad-touch-target').forEach(x=>x.classList.remove('squad-touch-source','squad-touch-target'));source='';target=null;dragging=false;};
- board.addEventListener('touchstart',e=>{
-  const slot=e.target.closest('[data-slot]');if(!slot||!squadAssignments[slot.dataset.slot])return;
-  const t=e.changedTouches[0];source=slot.dataset.slot;startX=t.clientX;startY=t.clientY;dragging=false;
-  slot.classList.add('squad-touch-source');
- },{passive:true});
- board.addEventListener('touchmove',e=>{
-  if(!source)return;const t=e.changedTouches[0];
-  if(Math.hypot(t.clientX-startX,t.clientY-startY)>10)dragging=true;
-  if(!dragging)return;e.preventDefault();
-  const hit=document.elementFromPoint(t.clientX,t.clientY)?.closest?.('#squadBuilderPanel [data-slot]')||null;
-  if(target&&target!==hit)target.classList.remove('squad-touch-target');
-  target=hit;if(target)target.classList.add('squad-touch-target');
- },{passive:false});
- board.addEventListener('touchend',e=>{
-  if(!source)return;const from=source,t=e.changedTouches[0];
-  const hit=document.elementFromPoint(t.clientX,t.clientY)?.closest?.('#squadBuilderPanel [data-slot]')||target;
-  const didDrag=dragging;clear();
-  if(didDrag){
-   e.preventDefault();e.stopPropagation();
-   if(hit&&typeof moveSquadSlot==='function')moveSquadSlot(from,hit.dataset.slot);
-   squadSuppressClick=true;setTimeout(()=>{squadSuppressClick=false;},600);
-  }
- },{passive:false});
- board.addEventListener('touchcancel',clear,{passive:true});
- if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches){
-  board.querySelectorAll('[data-slot]').forEach(x=>x.setAttribute('draggable','false'));
- }
-})();
-</script>
+
 </style>
 
 <style id="ftma-clean-theme-loader">@import url('/clean-theme.css');</style>
@@ -2703,3 +2687,12 @@ tr:hover td{background:rgba(255,255,255,.025)}
 <style id="squad-touch-drag-fix">#squadBuilderPanel [data-slot]{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}#squadBuilderPanel [data-slot]:active{cursor:grabbing}</style>
 
 <style id="squad-tap-move-fallback">#squadBuilderPanel [data-slot].squad-tap-selected{outline:3px solid #f0c75e!important;outline-offset:3px!important;border-radius:12px!important;background:rgba(240,199,94,.2)!important;transform:scale(1.04);z-index:5;position:relative}</style>
+
+<style id="squad-maker-final-polish">
+#squadBuilderPanel #squadTacticsPane{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important}
+#squadBuilderPanel #squadTactics{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;display:block!important}
+#squadBuilderPanel .squad-bench-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#squadBuilderPanel #squadBenchMinus,#squadBuilderPanel #squadBenchPlus{width:40px;height:40px;min-width:40px;border-radius:10px;border:1px solid #d5b775;background:#171611;color:#f4e6b8;font-size:22px;font-weight:900}
+#squadBuilderPanel #squadBenchMinus:disabled,#squadBuilderPanel #squadBenchPlus:disabled{opacity:.35}
+#squadBuilderPanel [data-slot]{touch-action:none!important}
+</style>
