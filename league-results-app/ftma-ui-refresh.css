@@ -237,3 +237,34 @@ body :where(
 body :where(button,.action,.primary,.secondary,.header-login,.header-admin){
   background-image:none;
 }
+
+/* HIGH-SPECIFICITY OVERRIDE FOR LEGACY PAGE BACKGROUNDS */
+#results :not(button):not(input):not(img):not(svg):not(iframe),
+#standings :not(button):not(input):not(img):not(svg):not(iframe),
+#player-stats :not(button):not(input):not(img):not(svg):not(iframe),
+#home :not(button):not(input):not(img):not(svg):not(iframe),
+.site-header :not(button):not(input):not(img):not(svg):not(iframe),
+.tabs.single-row-nav :not(button):not(input):not(img):not(svg):not(iframe){
+  background-color:#101213!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+#results .panel.home-news,
+#results .panel,
+#results #matches,
+#results #matches .empty,
+#results #scorerRows,
+#results #scorerRows tr,
+#results #scorerRows td,
+#results .table-wrap,
+#results .table-wrap table,
+#results .table-wrap thead,
+#results .table-wrap tbody,
+#results .table-wrap tr,
+#results .table-wrap th,
+#results .table-wrap td,
+#results .page-title{
+  background:#101213!important;
+  background-color:#101213!important;
+  background-image:none!important;
+}
