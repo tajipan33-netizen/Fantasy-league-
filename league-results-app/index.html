@@ -1894,8 +1894,8 @@ const squadFormations={
 let squadAssignments={};let squadActiveSlot='';let squadPlayerPool=[];let squadPoolClubId='';let squadFormation='4-3-3';
 squadFormations['4-3-3 CM']=[['LW','ST','RW'],['CM1','CM2','CM3'],['LB','CB1','CB2','RB'],['GK']];
 squadFormations['4-3-3 DM']=[['LW','ST','RW'],['CM1','CDM','CM2'],['LB','CB1','CB2','RB'],['GK']];
-let squadBenchLimit=Number(localStorage.getItem('spfl_squad_bench_limit_'+(currentClubId||'unknown'))||16);if(!Number.isFinite(squadBenchLimit))squadBenchLimit=16;squadBenchLimit=Math.max(0,Math.min(16,squadBenchLimit));let squadBenchKeys=Array.from({length:squadBenchLimit},(_,i)=>'BENCH'+(i+1));
-function setSquadBenchLimit(n){squadBenchLimit=Math.max(0,Math.min(16,n));squadBenchKeys=Array.from({length:squadBenchLimit},(_,i)=>'BENCH'+(i+1));localStorage.setItem('spfl_squad_bench_limit_'+(currentClubId||'unknown'),String(squadBenchLimit));for(let i=squadBenchLimit+1;i<=16;i++)delete squadAssignments['BENCH'+i];renderBenchSlots();renderSquadLeadership();saveSquadAssignments();}
+let squadBenchClubId=currentClubId||'unknown';let squadBenchLimit=Number(localStorage.getItem('spfl_squad_bench_limit_'+squadBenchClubId)||16);if(!Number.isFinite(squadBenchLimit))squadBenchLimit=16;squadBenchLimit=Math.max(0,Math.min(16,squadBenchLimit));let squadBenchKeys=Array.from({length:squadBenchLimit},(_,i)=>'BENCH'+(i+1));
+function setSquadBenchLimit(n){squadBenchLimit=Math.max(0,Math.min(16,n));squadBenchKeys=Array.from({length:squadBenchLimit},(_,i)=>'BENCH'+(i+1));squadBenchClubId=currentClubId||'unknown';localStorage.setItem('spfl_squad_bench_limit_'+squadBenchClubId,String(squadBenchLimit));for(let i=squadBenchLimit+1;i<=16;i++)delete squadAssignments['BENCH'+i];renderBenchSlots();renderSquadLeadership();saveSquadAssignments();}
 const squadLeadershipIds=['squadCaptain','squadViceCaptain','squadThirdCaptain','squadFourthCaptain','squadCornerLeft','squadCornerRight','squadFreeKick','squadPenalty'];
 function squadSavedKey(){return 'spfl_squad_saves_'+(currentClubId||'unknown');}
 function squadLeadershipKey(){return 'spfl_squad_leadership_'+(currentClubId||'unknown');}
@@ -1951,6 +1951,7 @@ function renderSquadPitch(){
 let squadPlanLoadedClub='';
 async function renderSquadBuilder(){
   if(!currentClubId)return;
+  if(squadBenchClubId!==currentClubId){squadBenchClubId=currentClubId;const stored=localStorage.getItem('spfl_squad_bench_limit_'+currentClubId);squadBenchLimit=stored===null?16:Math.max(0,Math.min(16,Number(stored)||0));squadBenchKeys=Array.from({length:squadBenchLimit},(_,i)=>'BENCH'+(i+1));}
   loadSquadAssignments();
   document.querySelector('#squadClubLabel').textContent=currentTeam||'MY CLUB';
   document.querySelector('#squadFormationSelect').value=squadFormation;
