@@ -88,3 +88,30 @@ footer{color:#777!important}
  .table-wrap{max-width:100%!important;overflow-x:auto!important}
  .table-wrap table{min-width:520px!important}
 }
+
+/* FIX: remove misplaced charcoal highlight blocks from the legacy theme */
+.eyebrow,.hero-kicker,.hero-link,.official-news-kicker,.section-label,
+.section-head,.section-head h2,.section-head span,
+.empty,.empty-state,.notice,.hint,.sub,.meta,.muted,
+#officialNewsList .empty,#fixtureList .empty,#matches .empty,
+h1,h2,h3,h4,h5,h6,p,span,strong,small,b,em,label,
+th,td,table,thead,tbody,.table-wrap{
+ background-color:transparent!important;
+ background-image:none!important;
+ box-shadow:none!important;
+}
+.hero-kicker,.eyebrow,.official-news-kicker,.section-label{color:var(--sl-gold)!important}
+.hero-link{color:#ead7ad!important}
+p,.sub,.hint,.meta,.muted,.empty,.empty-state,.notice,
+.person-meta,.transfer-meta,.form-note,.photo-help,.login-status,.transfer-note,
+label,small{color:#fff!important}
+th,td{border-color:#2b2c2d!important}
+.tabs.single-row-nav>.tab.active,.tabs.single-row-nav>a.tab.active{
+ background:#202122!important;color:#ead7ad!important;border-bottom:2px solid var(--sl-gold)!important;
+}
+.action,.primary,button.primary,.header-login{
+ background:var(--sl-gold)!important;color:#17130b!important;border:1px solid var(--sl-gold)!important;
+}
+.header-admin,button.secondary,.secondary{
+ background:transparent!important;color:#fff!important;border:1px solid #555!important;
+}
