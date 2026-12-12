@@ -2083,7 +2083,7 @@ loadPublicFriendlies();
 const publicNavMarkup='<button class="tab active" data-tab="home">홈</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">부상·징계·수상</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="players">선수</button><button class="tab" data-tab="player-stats">선수 누적 기록</button><button class="tab" data-tab="clubs">구단</button><button class="tab" data-tab="youth">유스 및 코치</button><button class="tab" data-tab="fa">FA</button><a class="tab transfermarkt-nav-link" href="https://www.transfermarkt.com/" target="_blank" rel="noopener noreferrer">Transfermarkt ↗</a>';
 let teamWorkspaceMode=false;
 function showTab(id){
- const teamMode=teamWorkspaceMode&&!!teamSession;
+ const teamMode=teamWorkspaceMode&&(!!teamSession||!!adminSession);
  const valid=teamMode?['team-roster','squad-builder','community','player-news','club-profile','external-players','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','player-news','transfers','players','external-players','player-stats','clubs','youth','fa','transfermarkt','sponsors','admin'];
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
  if(['results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
@@ -2103,7 +2103,7 @@ function showTab(id){
  
  if(teamMode&&id==='club-profile')refreshClubProfile();
  if(teamMode&&id==='team-finance')loadTeamFinance();
- document.querySelector('#clubShortcuts').classList.toggle('visible',!!teamSession);
+ document.querySelector('#clubShortcuts').classList.toggle('visible',!!teamSession||!!adminSession);
  document.querySelector('#clubBackHome').classList.toggle('hidden',!(teamMode||!!adminSession));
  document.querySelector('#clubGoDirectory').classList.toggle('hidden',teamMode);
  document.querySelector('#clubGoDirectory').textContent='팀 관리하러 가기';
