@@ -371,68 +371,6 @@ html body .section-head h2,html body .page-title,html body .hero-kicker,html bod
 #squadBuilderPanel .squad-slot.is-empty .squad-player-frame{border-style:dashed;background:#151316}
 @media(max-width:520px){#squadBuilderPanel .squad-pitch{padding:14px 4px}#squadBuilderPanel .squad-half{gap:3px}#squadBuilderPanel .squad-pitch .squad-half .squad-slot{min-height:116px;padding:5px 1px!important}#squadBuilderPanel .squad-player-frame{width:58px;height:66px;padding:2px}#squadBuilderPanel .squad-slot>strong{font-size:9px}#squadBuilderPanel .squad-slot>small{font-size:7px;padding:2px 3px}}
 
-/* SUPER LEAGUE RESULTS — unified pure black & white theme */
-:root {
-  color-scheme: dark !important;
-  --bg: #000 !important;
-  --panel: #000 !important;
-  --line: #000 !important;
-  --muted: #fff !important;
-  --gold: #fff !important;
-  --purple: #fff !important;
-}
-html, body {
-  background: #000 !important;
-  background-image: none !important;
-  color: #fff !important;
-}
-body, body * {
-  color: #fff !important;
-  border-color: #000 !important;
-  box-shadow: none !important;
-}
-body header, body nav, body main, body section, body article, body aside,
-body footer, body .panel, body .tabs, body .tab, body .home-hero,
-body .hero-copy, body .hero-image-space, body .club-tile, body .club-monogram,
-body .person-card, body .public-person-card, body .transfer-offer,
-body .admin-panel, body .login-overlay, body .login-backdrop,
-body .login-panel, body .roster-form, body .transfer-form,
-body .table-wrap, body table, body thead, body tbody, body tr,
-body th, body td, body .action, body button, body input, body select,
-body textarea, body .field, body .page-title, body .brand-mark {
-  background: #000 !important;
-  background-image: none !important;
-}
-body input, body select, body textarea, body button {
-  color: #fff !important;
-  border: 1px solid #000 !important;
-  outline-color: #fff !important;
-}
-body a, body small, body label, body strong, body em, body span,
-body p, body h1, body h2, body h3, body h4, body th, body td,
-body .muted, body .secondary, body .sub, body .subtitle,
-body .description, body .caption, body .hint, body .helper,
-body .meta, body .empty, body .login-status, body .form-note,
-body .transfer-meta, body .transfer-note, body .person-meta,
-body .person-type, body .rank, body .top, body .eyebrow {
-  color: #fff !important;
-}
-body svg, body svg * {
-  color: #fff !important;
-  stroke: #fff !important;
-}
-body i, body [class*="icon"], body [class*="Icon"],
-body [class*="arrow"], body [class*="chevron"],
-body [class*="symbol"], body [aria-hidden="true"] {
-  color: #fff !important;
-}
-
-
-/* Final pass: remove every remaining gray UI surface */
-body * {
-  background-color: #000 !important;
-}
-
 </style><style id="ftma-editorial-theme">
 :root{--bg:#090a0b;--panel:#101112;--line:#292a2b;--muted:#929292;--gold:#d5b775;--cream:#f4f0e7}
 html{scroll-behavior:smooth}
@@ -766,69 +704,8 @@ button.primary,.primary,.action-button{background:#550d19!important;border-color
 h1,h2,h3,h4,p,label,td,th,.page-title{color:#fff}
 a{color:var(--mint)}
 @media(max-width:650px){.brand-lockup{gap:12px}.nfl-crest{width:58px;height:68px}.brand-lockup span{font-size:9px;letter-spacing:.16em}.header-actions{gap:6px}.header-login,.header-admin{padding:10px 12px}}
-</style><style id="black-white-theme">
-:root{color-scheme:dark}
-html,body{background:#000!important;color:#fff!important}
-body,body *:not(img):not(video):not(canvas):not(svg):not(path){
- background-color:#000!important;
- background-image:none!important;
- color:#fff!important;
- border-color:#000!important;
- box-shadow:none!important;
- outline-color:#000!important;
-}
-input,select,textarea,button{background:#000!important;color:#fff!important;border-color:#000!important}
-input::placeholder,textarea::placeholder{color:#fff!important;opacity:.72}
-iframe{background:#000!important;border-color:#000!important}
 </style>
-<style id="flat-black-layout">
-/* Flat layout: remove boxed cards/panels while retaining content and controls. */
-:root{color-scheme:dark}
-html,body{background:#000!important;color:#fff!important}
-body{background:#000!important}
-.panel,.card,.home-hero,.home-news,.official-news-panel,
-.person-card,.public-person-card,.transfer-offer,.market-club-group,
-.club-tile,.market-player-card,.admin-panel,.roster-form,
-.login-dialog,.squad-picker-card,.section-head,.table-wrap,
-.news-card,.club-shortcuts,.notice{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  outline:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-.panel,.card,.home-news,.official-news-panel{
-  padding-left:0!important;padding-right:0!important;
-}
-.home-hero{min-height:0!important}
-.hero-image-space{background:transparent!important}
-.hero-copy{background:transparent!important}
-.tabs,.tabs.single-row-nav{
-  background:#000!important;border:0!important;box-shadow:none!important;
-  border-radius:0!important;
-}
-.tabs .tab,.tabs a.tab{
-  background:transparent!important;border:0!important;box-shadow:none!important;
-  color:#fff!important;
-}
-.tabs .tab.active,.tabs a.tab.active{
-  background:transparent!important;color:#fff!important;
-  border-bottom:2px solid #fff!important;
-}
-body,body *:not(img):not(video):not(canvas):not(svg):not(path){
-  color:#fff!important;
-}
-th,td,tr,table{background:transparent!important;color:#fff!important;border-color:#333!important}
-input,select,textarea{
- background:#000!important;color:#fff!important;border:1px solid #555!important;
-}
-button,.action,.primary,.header-login,.header-admin{
- background:#000!important;color:#fff!important;border:1px solid #555!important;
- box-shadow:none!important;
-}
-</style>
+
 <link rel="stylesheet" href="/ftma-ui-refresh.css?v=2">
 </head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
 <svg class="nfl-crest" viewBox="0 0 420 390" role="img" aria-label="왕관과 민트 골드 흰색 N 심볼">
