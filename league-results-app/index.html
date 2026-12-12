@@ -1894,7 +1894,7 @@ function renderSquadLeadership(){
 }
 function renderBenchSlots(){
  const host=document.getElementById('squadBenchSlots');if(!host)return;
- host.innerHTML=squadBenchKeys.map((key,i)=>{const p=squadPlayerPool.find(x=>x.id===squadAssignments[key]);return '<button class="squad-bench-slot" type="button" data-slot="'+key+'"><span class="bench-no">'+String(i+1).padStart(2,'0')+'</span><span style="min-width:0"><small>SUBSTITUTE</small><b>'+esc(p?p.name:'선수 선택')+'</b></span></button>';}).join('');
+ host.innerHTML=squadBenchKeys.map((key,i)=>{const p=squadPlayerPool.find(x=>x.id===squadAssignments[key]);return '<button class="squad-bench-slot" type="button" draggable="true" data-slot="'+key+'"><span class="bench-no">'+String(i+1).padStart(2,'0')+'</span><span style="min-width:0"><small>SUBSTITUTE</small><b>'+esc(p?p.name:'선수 선택')+'</b></span></button>';}).join('');
  const count=squadBenchKeys.filter(k=>squadAssignments[k]).length;document.getElementById('squadBenchCount').textContent=count+' / 16명';
 }
 function renderSquadSaveList(){
@@ -1914,7 +1914,7 @@ function renderSquadPitch(){
    const p=squadPlayerPool.find(x=>x.id===squadAssignments[key]),label=key.replace(/[0-9]/g,'');
    const photo=p?.photo_url?'<img class="squad-card-photo" src="'+esc(p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':'';
    const fallback='<span class="squad-card-photo squad-card-no-photo" '+(p?.photo_url?'style="display:none"':'')+'>NFL</span>';
-   return '<button class="squad-slot '+(p?'has-player':'is-empty')+'" type="button" data-slot="'+key+'"><span class="squad-player-frame">'+photo+fallback+'<span class="squad-card-position">'+esc(p?.position||label)+'</span>'+(p?.shirt_number!=null?'<span class="squad-card-number">#'+esc(p.shirt_number)+'</span>':'')+'</span><strong>'+(p?esc(p.name):'선수 선택')+'</strong><small>'+(p?'NEW FANTASY LEAGUE':label+' · 등록 선수 선택')+'</small></button>';
+   return '<button class="squad-slot '+(p?'has-player':'is-empty')+'" type="button" draggable="true" data-slot="'+key+'"><span class="squad-player-frame">'+photo+fallback+'<span class="squad-card-position">'+esc(p?.position||label)+'</span>'+(p?.shirt_number!=null?'<span class="squad-card-number">#'+esc(p.shirt_number)+'</span>':'')+'</span><strong>'+(p?esc(p.name):'선수 선택')+'</strong><small>'+(p?'NEW FANTASY LEAGUE':label+' · 등록 선수 선택')+'</small></button>';
   }).join('')+'</div>').join('');
 }
 let squadPlanLoadedClub='';
