@@ -465,9 +465,9 @@ footer{border-top:1px solid #292a2b;max-width:none;padding:40px 20px;color:#777;
 /* Logged-in club navigation shortcuts */
 .club-shortcuts{display:none;max-width:1180px;margin:0 auto;padding:12px 16px;background:#0d0e0f;border-bottom:1px solid #292a2b;gap:10px;align-items:center}
 .club-shortcuts.visible{display:flex}
-.club-shortcuts button{border:1px solid #6b5a37;background:transparent;color:#e8d4a7;padding:10px 16px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.club-shortcuts button{flex:0 1 auto;width:auto;min-width:140px;border:1px solid #6b5a37;background:transparent;color:#e8d4a7;padding:10px 16px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
 .club-shortcuts button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}
-@media(max-width:620px){.club-shortcuts{padding:10px 12px}.club-shortcuts button{flex:1;padding:11px 8px;font-size:12px}}
+@media(max-width:620px){.club-shortcuts{padding:10px 12px}.club-shortcuts button{flex:0 1 auto;width:auto;min-width:140px;padding:11px 16px;font-size:12px}}
 
 .match-clickable{cursor:pointer;transition:border-color .18s,background .18s}.match-clickable:active,.match-clickable:focus{outline:2px solid var(--gold);outline-offset:2px;background:rgba(213,183,117,.06)}#publicMatchDetail .match-report-event{padding:10px 0;border-bottom:1px solid var(--line,#333)}#publicMatchDetail .match-report-event:last-child{border-bottom:0}</style>
 <style id="mobile-standings-fit">
@@ -2105,7 +2105,7 @@ function showTab(id){
  if(teamMode&&id==='team-finance')loadTeamFinance();
  document.querySelector('#clubShortcuts').classList.toggle('visible',!!teamSession||!!adminSession);
  document.querySelector('#clubBackHome').classList.toggle('hidden',!(teamMode||!!adminSession));
- document.querySelector('#clubGoDirectory').classList.toggle('hidden',teamMode);
+ document.querySelector('#clubGoDirectory').classList.toggle('hidden',teamMode||!!adminSession);
  document.querySelector('#clubGoDirectory').textContent='팀 관리하러 가기';
  if(id==='fa')loadFAMarket();
  if(id==='external-players')loadExternalPlayers();
@@ -2130,7 +2130,7 @@ function applyTeamMode(loggedIn){
  }
 
 }
-document.querySelector('#clubBackHome').textContent='ホームに戻る';document.querySelector('#clubBackHome').addEventListener('click',()=>{if(teamSession||adminSession){applyTeamMode(false);showTab('home');}else showTab('home');});
+document.querySelector('#clubBackHome').textContent='홈으로 돌아가기';document.querySelector('#clubBackHome').addEventListener('click',()=>{if(teamSession||adminSession){applyTeamMode(false);showTab('home');}else showTab('home');});
 document.querySelector('#clubGoDirectory').addEventListener('click',()=>{if(teamSession){applyTeamMode(true);showTab('team-roster');}else showTab('home');});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab[data-tab]');if(b){e.preventDefault();showTab(b.dataset.tab);}});
 async function openPublicMatchDetail(matchId){
