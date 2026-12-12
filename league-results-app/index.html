@@ -721,17 +721,17 @@ a{color:var(--mint)}
 
 <link rel="stylesheet" href="/ftma-ui-refresh.css?v=2">
 <style id="grouped-navigation-style">
-.grouped-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;overflow:visible}
-.nav-group{position:relative;flex:0 0 auto}
-.nav-group-toggle{display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid var(--line,#393939);border-radius:10px;background:#111214;color:var(--ink,#f5f5f5);font:inherit;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}
-.nav-group-toggle[aria-expanded="true"]{border-color:var(--gold,#d6b45f);color:var(--gold,#d6b45f)}
-.nav-group-toggle span{color:var(--gold,#d6b45f)}
-.nav-group-menu{position:absolute;z-index:999;top:calc(100% + 7px);left:0;min-width:190px;padding:7px;flex-direction:column;gap:5px;background:#111214;border:1px solid var(--line,#393939);border-radius:12px;box-shadow:0 12px 30px #0009;pointer-events:auto}
+.grouped-nav{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px;padding:12px 16px;overflow:visible!important;position:relative!important;z-index:100!important}
+.nav-group{position:relative;flex:0 0 auto;overflow:visible}
+.nav-group-toggle{display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #393939;border-radius:10px;background:#171819;color:#f5f5f5;font:inherit;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}
+.nav-group-toggle[aria-expanded="true"]{border-color:#d5b775;color:#d5b775}
+.nav-group-toggle span{color:#d5b775!important;background:transparent!important}
+.nav-group-menu{position:relative!important;z-index:101!important;top:auto!important;left:auto!important;min-width:100%!important;margin-top:6px;padding:7px;flex-direction:column;gap:5px;background:#111214;border:1px solid #393939;border-radius:10px;box-shadow:0 12px 30px #0009;pointer-events:auto}
 .nav-group-menu:not([hidden]){display:flex!important}
 .nav-group-menu[hidden]{display:none!important}
-.nav-group-menu .tab{width:100%;text-align:left;justify-content:flex-start;white-space:nowrap;border-radius:8px;pointer-events:auto}
-.nav-group-menu .tab.active{background:var(--gold,#d6b45f)!important;color:#111!important}
-@media(max-width:620px){.grouped-nav{gap:7px;padding:10px 12px}.nav-group-toggle{padding:10px 11px;font-size:12px}.nav-group-menu{min-width:175px}.grouped-nav>.tab{padding:10px 11px;font-size:12px}}
+.nav-group-menu .tab{width:100%;text-align:left;justify-content:flex-start;white-space:nowrap;border-radius:8px;padding:12px 14px;background:#1b1c1e;color:#f5f5f5;border:0;pointer-events:auto}
+.nav-group-menu .tab.active{background:#d5b775!important;color:#111!important}
+@media(max-width:620px){.grouped-nav{gap:7px;padding:10px 12px}.nav-group-toggle{padding:11px 12px;font-size:13px}.nav-group{flex:0 0 auto}.nav-group-menu{min-width:160px!important}.grouped-nav>.tab{padding:11px 12px;font-size:13px}}
 </style></head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
 <svg class="nfl-crest" viewBox="0 0 420 390" role="img" aria-label="왕관과 민트 골드 흰색 N 심볼">
 <path d="M210 8 231 49 269 67 250 103 210 91 170 103 151 67 189 49Z" fill="#f2cf69"/>
