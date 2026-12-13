@@ -733,7 +733,60 @@ a{color:var(--mint)}
 .nav-group-menu .tab.active{background:#d5b775!important;color:#111!important}
 .grouped-nav>.tab{min-height:44px}
 @media(max-width:620px){.grouped-nav{gap:7px;padding:10px 12px}.nav-group-toggle{padding:11px 12px;font-size:13px}.nav-group-menu{min-width:170px!important}.grouped-nav>.tab{padding:11px 12px;font-size:13px}}
-</style></head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
+</style>
+<style id="mobile-dropdown-visibility-fix">
+/* Keep dropdown panels inside the document flow: the old horizontal scroller clipped them. */
+.tabs.single-row-nav.grouped-nav{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ overflow:visible!important;
+ overflow-x:visible!important;
+ overflow-y:visible!important;
+ white-space:normal!important;
+ align-items:flex-start!important;
+}
+.tabs.single-row-nav.grouped-nav>.nav-group{
+ flex:0 0 auto!important;
+ min-width:0!important;
+ overflow:visible!important;
+}
+.tabs.single-row-nav.grouped-nav>.nav-group[open]{
+ flex:1 0 100%!important;
+ width:100%!important;
+}
+.tabs.single-row-nav.grouped-nav .nav-group-menu,
+.tabs.single-row-nav.grouped-nav .nav-group[open]>.nav-group-menu{
+ position:static!important;
+ inset:auto!important;
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:8px 0 4px!important;
+ padding:10px!important;
+ gap:8px!important;
+ background:#111214!important;
+ border:1px solid #494949!important;
+ border-radius:10px!important;
+ box-shadow:none!important;
+}
+.tabs.single-row-nav.grouped-nav>.nav-group:not([open])>.nav-group-menu{display:none!important}
+.tabs.single-row-nav.grouped-nav .nav-group-menu .tab{
+ flex:1 1 140px!important;
+ width:auto!important;
+ min-width:0!important;
+ text-align:center!important;
+}
+@media(max-width:620px){
+ .tabs.single-row-nav.grouped-nav{gap:7px!important;padding:10px 12px!important}
+ .tabs.single-row-nav.grouped-nav>.nav-group{flex:1 1 calc(50% - 7px)!important}
+ .tabs.single-row-nav.grouped-nav>.nav-group[open]{flex:1 0 100%!important}
+ .tabs.single-row-nav.grouped-nav .nav-group-menu .tab{flex:1 1 100%!important}
+}
+</style>
+</head><body><header class="site-header"><div class="brand-row"><div class="brand-lockup" aria-label="뉴판타지리그 로고">
 <svg class="nfl-crest" viewBox="0 0 420 390" role="img" aria-label="왕관과 민트 골드 흰색 N 심볼">
 <path d="M210 8 231 49 269 67 250 103 210 91 170 103 151 67 189 49Z" fill="#f2cf69"/>
 <path d="M72 120 72 267 120 302 120 181 270 302 320 302 320 111 270 145 270 226Z" fill="#fff"/>
