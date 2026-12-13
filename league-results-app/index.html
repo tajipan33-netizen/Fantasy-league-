@@ -821,7 +821,22 @@ a{color:var(--mint)}
  </form>
  <div class="divider"></div><div class="section-head" style="margin-top:18px"><h2>등록된 선수단</h2><span class="hint" id="rosterCount">0명</span></div>
  <div class="field" style="max-width:240px"><label for="teamRosterSort">정렬 기준</label><select id="teamRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="rosterList" class="roster-list"><div class="empty">로그인 후 선수단을 확인할 수 있습니다.</div></div>
+</div>
+<div class="team-inline-management" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)"><div class="page-title">구단 관리</div>
+<section id="teamProfilePanel"><div class="page-title">구단 프로필 관리</div><div class="panel">
+ <div class="section-head"><h2>CLUB IDENTITY</h2><span class="hint" id="profileClubLabel"></span></div>
+ <form id="clubProfileForm" class="roster-form">
+  <div class="field"><label for="clubNewName">팀 이름 변경</label><input id="clubNewName" maxlength="80" minlength="2" required></div>
+  <button class="action" type="submit" id="clubNameSave">팀 이름 저장</button><div class="login-status" id="clubProfileStatus"></div>
+  <div class="divider"></div>
+  <div class="field"><label for="clubLogoFile">구단 로고 업로드 (JPG / PNG / WEBP, 2MB 이하)</label><input id="clubLogoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
+  <div id="clubLogoPreview" style="margin:12px 0;text-align:center"><div class="club-monogram">?</div></div>
+  <button class="action" type="button" id="clubLogoUpload">로고 업로드 및 저장</button><div class="login-status" id="clubLogoStatus"></div>
+ </form>
 </div></section>
+<section id="teamFinancePanel"><div class="page-title">구단 자금 관리</div><div class="panel"><div class="section-head"><h2 id="teamFinanceClubName">CLUB FINANCE</h2><span class="hint">MY CLUB · FINANCIAL OVERVIEW</span></div><div class="transfer-offer"><div class="transfer-meta">현재 구단 보유 자본</div><h2 id="teamFinanceBalance" style="font-size:clamp(32px,7vw,48px);color:#d5b775;margin:10px 0">불러오는 중...</h2><div class="transfer-meta">단위: M</div></div><div class="section-head" style="margin-top:24px"><h2>수입 및 지출 내역</h2><span class="hint">INCOME · EXPENSE HISTORY</span></div><div id="teamFinanceHistory" class="roster-list"><div class="empty">자금 내역을 불러오는 중입니다.</div></div></div></section>
+</div>
+</section>
 <section id="home">
  <div class="home-hero"><div class="hero-image-space"><span class="hero-empty">NEW FANTASY LEAGUE · OFFICIAL</span></div><div class="hero-copy"><div class="hero-kicker">NEW FANTASY LEAGUE NEWS</div><h2>뉴판타지리그의 모든 소식을<br>한곳에서 확인하세요.</h2><p>공식 경기 결과와 일정, 구단 소식 및 선수단 정보를 확인할 수 있습니다.</p><button class="hero-link" id="heroFixtures">공식 일정 보기 →</button></div></div>
  <div class="panel official-news-panel"><div class="section-head"><h2>OFFICIAL · 주요 소식</h2><span class="hint">LEAGUE ANNOUNCEMENTS</span></div><div id="officialNewsList"><div class="empty">공식 소식을 불러오는 중입니다.</div></div></div>
@@ -999,18 +1014,7 @@ a{color:var(--mint)}
  </form>
  <div class="section-head" style="margin-top:22px"><h2>내 구단 등록 기록</h2></div><div id="myPlayerRecords" class="roster-list"></div>
 </div></section>
-<section id="teamProfilePanel" class="hidden"><div class="page-title">구단 프로필 관리</div><div class="panel">
- <div class="section-head"><h2>CLUB IDENTITY</h2><span class="hint" id="profileClubLabel"></span></div>
- <form id="clubProfileForm" class="roster-form">
-  <div class="field"><label for="clubNewName">팀 이름 변경</label><input id="clubNewName" maxlength="80" minlength="2" required></div>
-  <button class="action" type="submit" id="clubNameSave">팀 이름 저장</button><div class="login-status" id="clubProfileStatus"></div>
-  <div class="divider"></div>
-  <div class="field"><label for="clubLogoFile">구단 로고 업로드 (JPG / PNG / WEBP, 2MB 이하)</label><input id="clubLogoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
-  <div id="clubLogoPreview" style="margin:12px 0;text-align:center"><div class="club-monogram">?</div></div>
-  <button class="action" type="button" id="clubLogoUpload">로고 업로드 및 저장</button><div class="login-status" id="clubLogoStatus"></div>
- </form>
-</div></section>
-<section id="teamFinancePanel" class="hidden"><div class="page-title">구단 자금 관리</div><div class="panel"><div class="section-head"><h2 id="teamFinanceClubName">CLUB FINANCE</h2><span class="hint">MY CLUB · FINANCIAL OVERVIEW</span></div><div class="transfer-offer"><div class="transfer-meta">현재 구단 보유 자본</div><h2 id="teamFinanceBalance" style="font-size:clamp(32px,7vw,48px);color:#d5b775;margin:10px 0">불러오는 중...</h2><div class="transfer-meta">단위: M</div></div><div class="section-head" style="margin-top:24px"><h2>수입 및 지출 내역</h2><span class="hint">INCOME · EXPENSE HISTORY</span></div><div id="teamFinanceHistory" class="roster-list"><div class="empty">자금 내역을 불러오는 중입니다.</div></div></div></section>
+
 
 </main><footer>NEW FANTASY LEAGUE · SPFL</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
@@ -2155,15 +2159,14 @@ function showTab(id){
  document.querySelector('#rosterPanel').classList.toggle('hidden',!(teamMode&&id==='team-roster'));
  document.querySelector('#squadBuilderPanel').classList.toggle('hidden',!(teamMode&&id==='squad-builder'));
  if(teamMode&&id==='squad-builder')renderSquadBuilder();
- document.querySelector('#teamFinancePanel').classList.toggle('hidden',!(teamMode&&id==='team-finance'));
- document.querySelector('#teamProfilePanel').classList.toggle('hidden',!(teamMode&&id==='club-profile'));
+ document.querySelector('#teamFinancePanel').classList.toggle('hidden',!teamMode||id!=='team-roster');
+ document.querySelector('#teamProfilePanel').classList.toggle('hidden',!teamMode||id!=='team-roster');
  document.querySelector('#teamPlayerRecordsPanel').classList.add('hidden');
  if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();}
  if(id==='player-stats')loadPublicSeasonStats();
  if(id==='player-news')loadPlayerRecords();
  
- if(teamMode&&id==='club-profile')refreshClubProfile();
- if(teamMode&&id==='team-finance')loadTeamFinance();
+ if(teamMode&&id==='team-roster'){refreshClubProfile();loadTeamFinance();}
  document.querySelector('#clubShortcuts').classList.toggle('visible',!!teamSession||!!adminSession);
  document.querySelector('#clubBackHome').classList.toggle('hidden',!(teamMode||!!adminSession));
  document.querySelector('#clubGoDirectory').classList.toggle('hidden',teamMode||!!adminSession);
@@ -2181,7 +2184,7 @@ function applyTeamMode(loggedIn){
  teamWorkspaceMode=!!loggedIn;
  if(loggedIn){
   if(adminSession){nav.innerHTML='<button class="tab active" data-tab="team-roster">관리자 기능</button><button class="tab" data-tab="transfers">이적시장</button>';document.querySelector('#clubShortcuts').classList.add('visible');showTab('team-roster');return;}
-  nav.innerHTML='<details class="team-roster-nav-group" style="position:relative;flex:0 0 auto"><summary class="tab active" style="list-style:none;cursor:pointer">선수단 ▾</summary><div class="team-roster-nav-menu" style="position:absolute;top:100%;left:0;z-index:100;min-width:150px;display:flex;flex-direction:column;padding:6px;background:#111016;border:1px solid var(--line);box-shadow:0 12px 28px #0009"><button class="tab active" data-tab="team-roster" style="text-align:left">선수단</button><button class="tab" data-tab="club-profile" style="text-align:left">프로필</button><button class="tab" data-tab="team-finance" style="text-align:left">자금 관리</button></div></details><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">선수 소식</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="external-players">외부 선수</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="standings">리그 순위표</button>';
+  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">선수 소식</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="external-players">외부 선수</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="standings">리그 순위표</button>';
   document.querySelector('#clubShortcuts').classList.add('visible');
   showTab('team-roster');
  }else{
@@ -2194,7 +2197,7 @@ function applyTeamMode(loggedIn){
 document.querySelector('#clubBackHome').textContent='홈으로 돌아가기';document.querySelector('#clubBackHome').addEventListener('click',()=>{if(teamSession||adminSession){applyTeamMode(false);showTab('home');}else showTab('home');});
 document.querySelector('#clubGoDirectory').addEventListener('click',()=>{if(teamSession){applyTeamMode(true);showTab('team-roster');}else showTab('home');});
 document.querySelectorAll('.grouped-nav .nav-group').forEach(group=>group.addEventListener('toggle',()=>{if(group.open)document.querySelectorAll('.grouped-nav .nav-group').forEach(other=>{if(other!==group)other.open=false;});}));
-document.addEventListener('click',e=>{const b=e.target.closest?.('.tabs .tab[data-tab]');if(b){e.preventDefault();e.stopPropagation();showTab(b.dataset.tab);document.querySelectorAll('.team-roster-nav-group').forEach(g=>g.open=false);document.querySelectorAll('.grouped-nav .nav-group-menu[data-nav-menu]').forEach(m=>m.hidden=true);document.querySelectorAll('.grouped-nav .nav-group-toggle').forEach(t=>t.setAttribute('aria-expanded','false'));}},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('.tabs .tab[data-tab]');if(b){e.preventDefault();e.stopPropagation();showTab(b.dataset.tab);document.querySelectorAll('.grouped-nav .nav-group-menu[data-nav-menu]').forEach(m=>m.hidden=true);document.querySelectorAll('.grouped-nav .nav-group-toggle').forEach(t=>t.setAttribute('aria-expanded','false'));}},true);
 async function openPublicMatchDetail(matchId){
  const panel=document.querySelector('#publicMatchDetail'),body=document.querySelector('#publicMatchDetailBody'),match=data.matches.find(x=>x.id===matchId);
  if(!match)return;
