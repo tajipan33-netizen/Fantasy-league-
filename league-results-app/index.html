@@ -995,25 +995,26 @@ a{color:var(--mint)}
   <div class="community-compose-card"><div class="community-compose-title"><b>새 게시글 작성</b><span>TEAM COMMUNITY</span></div><div class="community-anon-note">게시글마다 표시 이름을 바꿀 수 있어요. 구단 정보는 공개되지 않습니다.</div><form id="communityPostForm" class="roster-form hidden"><div class="field"><input id="communityPostAlias" maxlength="20" placeholder="표시 이름 (비워두면 익명)" value="익명"></div><div class="field"><input id="communityTitle" maxlength="100" required placeholder="제목을 입력하세요"></div><div class="field"><textarea id="communityContent" rows="3" maxlength="2000" required placeholder="리그 소식, 경기 이야기, 이적 의견을 자유롭게 나눠보세요."></textarea></div><div class="community-compose-footer"><span id="communityStatus" class="login-status">구단 로그인 후 글을 작성할 수 있습니다.</span><button class="action" type="submit" id="communitySubmit">게시글 올리기</button></div></form><div id="communityLoginHint" class="community-login-hint">게시글과 댓글 작성은 구단 로그인 후 이용할 수 있습니다.</div></div>
   <div class="community-feed-head"><b>최신 게시글</b><span id="communityPostCount">실시간 커뮤니티</span></div>
   <div id="communityPosts" class="community-post-list"><div class="empty">커뮤니티를 불러오는 중입니다.</div></div>
+
+ <section id="player-news"><div class="page-title">선수 부상 · 징계 · 수상</div><div class="panel">
+  <div class="section-head"><h2>PLAYER STATUS & AWARDS</h2><span class="hint">LEAGUE RECORDS</span></div>
+  <div id="playerRecordsList" class="roster-list"><div class="empty">선수 소식을 불러오는 중입니다.</div></div>
+ </div></section>
+ <section id="teamPlayerRecordsPanel" class="hidden"><div class="page-title">우리 팀 선수 소식 등록</div><div class="panel">
+  <div class="section-head"><h2>PLAYER RECORD MANAGEMENT</h2><span class="hint" id="recordClubLabel"></span></div>
+  <form id="playerRecordForm" class="roster-form">
+   <div class="field"><label for="recordPlayerName">선수 이름</label><input id="recordPlayerName" maxlength="100" required placeholder="선수 이름"></div>
+   <div class="field"><label for="recordType">기록 종류</label><select id="recordType"><option value="injury">부상</option><option value="suspension">징계</option><option value="award">수상</option></select></div>
+   <div class="field"><label for="recordTitle">제목 / 부상명 / 징계 내용 / 수상명</label><input id="recordTitle" maxlength="120" required placeholder="예: 햄스트링 부상 / 2경기 출장 정지 / 이달의 선수"></div>
+   <div class="field"><label for="recordDetails">상세 내용</label><textarea id="recordDetails" rows="3" maxlength="1200" placeholder="상세 내용 (선택)"></textarea></div>
+   <div class="form-grid"><div class="field"><label for="recordStartDate">시작일 / 수상일</label><input id="recordStartDate" type="date"></div><div class="field"><label for="recordEndDate">복귀 예정일</label><input id="recordEndDate" type="date"></div></div>
+   <div class="field"><label for="recordMatchesOut">예상 결장 경기 수 (징계·부상)</label><input id="recordMatchesOut" type="number" min="0" max="100" placeholder="해당 없으면 비워두기"></div>
+   <button class="action" type="submit" id="recordSubmit">선수 기록 등록</button><div class="login-status" id="recordStatus"></div>
+  </form>
+  <div class="section-head" style="margin-top:22px"><h2>내 구단 등록 기록</h2></div><div id="myPlayerRecords" class="roster-list"></div>
+ </div></section>
  </div>
 </section>
-<section id="player-news" class="hidden"><div class="page-title">선수 부상 · 징계 · 수상</div><div class="panel">
- <div class="section-head"><h2>PLAYER STATUS & AWARDS</h2><span class="hint">LEAGUE RECORDS</span></div>
- <div id="playerRecordsList" class="roster-list"><div class="empty">선수 소식을 불러오는 중입니다.</div></div>
-</div></section>
-<section id="teamPlayerRecordsPanel" class="hidden"><div class="page-title">우리 팀 선수 소식 등록</div><div class="panel">
- <div class="section-head"><h2>PLAYER RECORD MANAGEMENT</h2><span class="hint" id="recordClubLabel"></span></div>
- <form id="playerRecordForm" class="roster-form">
-  <div class="field"><label for="recordPlayerName">선수 이름</label><input id="recordPlayerName" maxlength="100" required placeholder="선수 이름"></div>
-  <div class="field"><label for="recordType">기록 종류</label><select id="recordType"><option value="injury">부상</option><option value="suspension">징계</option><option value="award">수상</option></select></div>
-  <div class="field"><label for="recordTitle">제목 / 부상명 / 징계 내용 / 수상명</label><input id="recordTitle" maxlength="120" required placeholder="예: 햄스트링 부상 / 2경기 출장 정지 / 이달의 선수"></div>
-  <div class="field"><label for="recordDetails">상세 내용</label><textarea id="recordDetails" rows="3" maxlength="1200" placeholder="상세 내용 (선택)"></textarea></div>
-  <div class="form-grid"><div class="field"><label for="recordStartDate">시작일 / 수상일</label><input id="recordStartDate" type="date"></div><div class="field"><label for="recordEndDate">복귀 예정일</label><input id="recordEndDate" type="date"></div></div>
-  <div class="field"><label for="recordMatchesOut">예상 결장 경기 수 (징계·부상)</label><input id="recordMatchesOut" type="number" min="0" max="100" placeholder="해당 없으면 비워두기"></div>
-  <button class="action" type="submit" id="recordSubmit">선수 기록 등록</button><div class="login-status" id="recordStatus"></div>
- </form>
- <div class="section-head" style="margin-top:22px"><h2>내 구단 등록 기록</h2></div><div id="myPlayerRecords" class="roster-list"></div>
-</div></section>
 
 
 </main><footer>NEW FANTASY LEAGUE · SPFL</footer>
@@ -2150,7 +2151,7 @@ const publicNavMarkup='<button type="button" class="tab active" data-tab="home">
 let teamWorkspaceMode=false;
 function showTab(id){
  const teamMode=teamWorkspaceMode&&(!!teamSession||!!adminSession);
- const valid=teamMode?['team-roster','squad-builder','community','player-news','club-profile','external-players','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','player-news','transfers','players','external-players','player-stats','clubs','youth','fa','transfermarkt','sponsors','admin'];
+ const valid=teamMode?['team-roster','squad-builder','community','club-profile','external-players','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','transfers','players','external-players','player-stats','clubs','youth','fa','transfermarkt','sponsors','admin'];
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
  if(['results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
@@ -2161,10 +2162,9 @@ function showTab(id){
  if(teamMode&&id==='squad-builder')renderSquadBuilder();
  document.querySelector('#teamFinancePanel').classList.toggle('hidden',!teamMode||id!=='team-roster');
  document.querySelector('#teamProfilePanel').classList.toggle('hidden',!teamMode||id!=='team-roster');
- document.querySelector('#teamPlayerRecordsPanel').classList.add('hidden');
- if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();}
+ document.querySelector('#teamPlayerRecordsPanel').classList.toggle('hidden',!teamMode||id!=='community');
+ if(id==='community'){loadCommunityPosts();startCommunityNotificationPolling();loadPlayerRecords();}
  if(id==='player-stats')loadPublicSeasonStats();
- if(id==='player-news')loadPlayerRecords();
  
  if(teamMode&&id==='team-roster'){refreshClubProfile();loadTeamFinance();}
  document.querySelector('#clubShortcuts').classList.toggle('visible',!!teamSession||!!adminSession);
@@ -2184,7 +2184,7 @@ function applyTeamMode(loggedIn){
  teamWorkspaceMode=!!loggedIn;
  if(loggedIn){
   if(adminSession){nav.innerHTML='<button class="tab active" data-tab="team-roster">관리자 기능</button><button class="tab" data-tab="transfers">이적시장</button>';document.querySelector('#clubShortcuts').classList.add('visible');showTab('team-roster');return;}
-  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="player-news">선수 소식</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="external-players">외부 선수</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="standings">리그 순위표</button>';
+  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="external-players">외부 선수</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="standings">리그 순위표</button>';
   document.querySelector('#clubShortcuts').classList.add('visible');
   showTab('team-roster');
  }else{
