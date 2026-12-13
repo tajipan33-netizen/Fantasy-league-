@@ -859,7 +859,28 @@ a{color:var(--mint)}
  <div class="notice">완료된 공식 경기 결과를 기준으로 승점·득실차·다득점 순으로 자동 정렬됩니다.</div>
 </section>
 <section id="player-stats" class="hidden"><div class="page-title">PLAYER SEASON LEADERS</div><div class="panel"><div class="section-head"><h2>득점 순위</h2><span class="hint">TOP SCORERS</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>득점</th></tr></thead><tbody id="topScorer1Rows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>어시스트 순위</h2><span class="hint">TOP ASSISTS</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>도움</th></tr></thead><tbody id="topAssist1Rows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>평점 순위</h2><span class="hint">TOP RATINGS</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>평균 평점</th></tr></thead><tbody id="topRating1Rows"></tbody></table></div></div><div class="panel"><div class="section-head"><h2>선방 순위</h2><span class="hint">TOP SAVES</span></div><h3>1부 리그</h3><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>구단</th><th>선방</th></tr></thead><tbody id="topSave1Rows"></tbody></table></div></div><div class="panel player-cumulative-panel"><div class="section-head"><h2>선수 누적 기록</h2><span class="hint">REGISTERED MATCH STATS ONLY</span></div><div class="table-wrap player-cumulative-scroll" role="region" aria-label="선수 누적 기록 표" tabindex="0"><table><thead><tr><th>선수</th><th>구단</th><th>출장</th><th>득점</th><th>도움</th><th>평균 평점</th><th>선방</th></tr></thead><tbody id="seasonPlayerStats"></tbody></table></div></div></section><section id="players" class="hidden"><div class="page-title">선수단</div><div class="panel"><div class="section-head"><h2>PLAYER SEARCH</h2><span class="hint">ALL CLUBS · PLAYER FINDER</span></div><div class="player-search-box"><input id="globalPlayerSearch" type="search" placeholder="선수 이름, 구단, 포지션 검색"><button type="button" class="action" id="globalPlayerSearchBtn">검색</button></div><div id="globalPlayerSearchResults" class="global-player-results"><div class="empty">선수 이름을 검색하세요.</div></div></div><div class="panel"><div class="section-head"><h2>PLAYER DIRECTORY</h2><span class="hint">ALL CLUB PLAYERS</span></div><div class="public-roster-tools"><div class="field"><label for="browseTeamSelect">구단 선택</label><select id="browseTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><button class="action" id="browseRosterBtn" type="button">선수단 보기</button></div><div class="field" style="max-width:240px"><label for="publicRosterSort">정렬 기준</label><select id="publicRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="publicRosterList" class="roster-list" style="margin-top:16px"><div class="empty">구단을 선택해 선수단을 확인하세요.</div></div></div></section>
-<section id="external-players" class="hidden">
+
+<section id="clubs" class="hidden"><div class="page-title">참가 구단</div><div class="panel"><div class="section-head"><h2>OFFICIAL CLUBS</h2><span class="hint">NEW FANTASY LEAGUE TEAMS</span></div><div id="clubDirectory" class="club-directory"><div class="empty">구단 정보를 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2>구단 자금 및 지출 내역</h2><span class="hint">CLUB FINANCE · PUBLIC LEDGER</span></div><div class="field" style="max-width:320px"><label for="publicFinanceClub">구단 선택</label><select id="publicFinanceClub"><option value="">구단을 불러오는 중...</option></select></div><div id="publicClubFinance" class="roster-list" style="margin-top:14px"><div class="empty">자금 내역을 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2 id="clubRosterTitle">구단 선수단</h2><span class="hint">CLUB ROSTER</span></div><div class="field" style="max-width:240px"><label for="clubRosterSort">정렬 기준</label><select id="clubRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="clubRosterList" class="roster-list"><div class="empty">위에서 구단을 선택하세요.</div></div></div></section>
+<section id="youth" class="hidden"><div class="page-title">유스 및 코치진</div><div class="panel"><div class="section-head"><h2>YOUTH & STAFF DIRECTORY</h2><span class="hint">YOUTH · MANAGER · COACH · STAFF</span></div><div class="public-roster-tools"><div class="field"><label for="youthTeamSelect">구단 선택</label><select id="youthTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><div class="field"><label for="youthTypeSelect">분류</label><select id="youthTypeSelect"><option value="유스">유스 선수</option><option value="감독">감독</option><option value="코치">코치</option><option value="스태프">스태프</option><option value="">전체 보기</option></select></div><button class="action" id="youthRosterBtn" type="button">명단 보기</button></div><div class="field" style="max-width:240px"><label for="youthRosterSort">정렬 기준</label><select id="youthRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="youthRosterList" class="roster-list" style="margin-top:14px"><div class="empty">구단과 분류를 선택하세요.</div></div></div></section>
+<section id="fa" class="hidden"><div class="page-title">FREE AGENT MARKET</div><div class="panel"><div class="section-head"><h2>자유계약 선수</h2><span class="hint">FREE AGENTS</span></div><p class="hint">구단에서 방출된 선수들이 이곳에 표시됩니다. 로그인한 구단은 FA 선수를 영입할 수 있습니다.</p><div id="faRosterList" class="roster-list"><div class="empty">FA 명단을 불러오는 중입니다.</div></div></div></section>
+<section id="transfers" class="hidden">
+ <div class="panel">
+  <div class="market-kicker">NEW FANTASY LEAGUE · TRANSFER MARKET</div><h1 class="market-title">이적시장</h1><p class="market-intro">뉴판타지리그에 등록된 선수와 공식 이적 기록을 확인하세요. 구단 로그인 후 원하는 선수에게 정식 영입 제안을 보낼 수 있습니다.</p><div class="market-actions"><button type="button" id="transferBrowseJump">① 선수 찾기</button><button type="button" id="transferHistoryJump">② 공식 이적 기록</button></div><div class="transfer-flow"><span>선수 선택</span><b>→</b><span>이적료 제안</span><b>→</b><span>상대 구단 승낙</span><b>→</b><span>관리자 최종 승인</span></div>
+  <div id="transferLoginHint" class="empty">이적 제안을 보내거나 받은 제안에 응답하려면 먼저 구단 로그인을 해주세요.</div>
+  <form id="transferForm" class="transfer-form hidden">
+   <div class="field"><label for="transferClubFilter">영입 대상 구단</label><select id="transferClubFilter"><option value="">전체 구단</option></select></div>
+   
+   <div class="field wide transfer-picker-field"><label for="transferPlayerSearch">영입 희망 선수 선택 *</label><input id="transferPlayerSearch" type="search" placeholder="선수 이름·포지션 검색"><select id="transferPlayerSelect" class="transfer-native-select" required aria-label="선택된 선수"><option value="">선수를 선택하세요.</option></select><div id="transferPlayerCards" class="transfer-player-picker"><div class="empty">구단을 선택하면 선수가 표시됩니다.</div></div><div id="transferSelectedPlayer" class="transfer-selected-player"><span>선택된 선수 없음</span></div></div>
+   <div class="field"><label for="transferFee">제안 이적료 (M) *</label><input id="transferFee" type="number" min="0" max="999999999" step="0.01" value="1" required></div>
+   <div class="field"><label>제안 구단</label><input id="transferBuyerName" disabled value="로그인 후 표시"></div>
+   <div class="field wide"><label for="transferMessage">제안 메시지 / 조건</label><input id="transferMessage" maxlength="500" placeholder="선수에게 전달할 제안 내용 (선택)"></div>
+   <button class="action wide" id="transferSubmit" type="submit">이적 제안 보내기</button>
+   <div class="login-status wide" id="transferFormStatus">선수를 선택하고 이적료를 제시하세요.</div>
+  </form>
+ </div>
+ <section class="available-market"><div class="market-kicker">AVAILABLE PLAYERS</div><h2>시장 등록 선수</h2><p class="market-copy">선수 이름을 검색하면 해당 선수의 사진과 소속 구단, 포지션, OVR, 시장 가치가 표시됩니다. 전체 선수 명단을 길게 내릴 필요 없이 원하는 선수를 바로 찾아보세요.</p><div id="transferBrowseCount" class="market-copy">등록된 전체 선수를 불러오는 중입니다.</div><div class="market-search-row"><input id="transferBrowseSearch" type="search" placeholder="찾을 선수 이름을 입력하세요. (예: 니콜로 바렐라)"><select id="transferBrowseClub"><option value="">전체 구단</option></select></div><div id="transferBrowseResults"><div class="empty">이적시장 선수를 불러오는 중입니다.</div></div></section>
+ <div id="externalPlayersPanel" class="external-player-directory">
+
  <div class="page-title">뉴판타지리그 외 선수</div>
  <div class="panel">
   <div class="section-head"><h2>GLOBAL PLAYER DIRECTORY</h2><span class="hint">OUTSIDE NEW FANTASY LEAGUE</span></div>
@@ -883,26 +904,9 @@ a{color:var(--mint)}
    <button class="action wide" type="submit" id="externalPlayerSubmit">외부 선수 등록</button><div id="externalPlayerStatus" class="login-status wide"></div>
   </form>
  </div>
-</section>
-<section id="clubs" class="hidden"><div class="page-title">참가 구단</div><div class="panel"><div class="section-head"><h2>OFFICIAL CLUBS</h2><span class="hint">NEW FANTASY LEAGUE TEAMS</span></div><div id="clubDirectory" class="club-directory"><div class="empty">구단 정보를 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2>구단 자금 및 지출 내역</h2><span class="hint">CLUB FINANCE · PUBLIC LEDGER</span></div><div class="field" style="max-width:320px"><label for="publicFinanceClub">구단 선택</label><select id="publicFinanceClub"><option value="">구단을 불러오는 중...</option></select></div><div id="publicClubFinance" class="roster-list" style="margin-top:14px"><div class="empty">자금 내역을 불러오는 중입니다.</div></div></div><div class="panel"><div class="section-head"><h2 id="clubRosterTitle">구단 선수단</h2><span class="hint">CLUB ROSTER</span></div><div class="field" style="max-width:240px"><label for="clubRosterSort">정렬 기준</label><select id="clubRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="clubRosterList" class="roster-list"><div class="empty">위에서 구단을 선택하세요.</div></div></div></section>
-<section id="youth" class="hidden"><div class="page-title">유스 및 코치진</div><div class="panel"><div class="section-head"><h2>YOUTH & STAFF DIRECTORY</h2><span class="hint">YOUTH · MANAGER · COACH · STAFF</span></div><div class="public-roster-tools"><div class="field"><label for="youthTeamSelect">구단 선택</label><select id="youthTeamSelect"><option value="">구단을 불러오는 중...</option></select></div><div class="field"><label for="youthTypeSelect">분류</label><select id="youthTypeSelect"><option value="유스">유스 선수</option><option value="감독">감독</option><option value="코치">코치</option><option value="스태프">스태프</option><option value="">전체 보기</option></select></div><button class="action" id="youthRosterBtn" type="button">명단 보기</button></div><div class="field" style="max-width:240px"><label for="youthRosterSort">정렬 기준</label><select id="youthRosterSort"><option value="registered">등록순</option><option value="position">포지션순</option><option value="number">등번호순</option></select></div><div id="youthRosterList" class="roster-list" style="margin-top:14px"><div class="empty">구단과 분류를 선택하세요.</div></div></div></section>
-<section id="fa" class="hidden"><div class="page-title">FREE AGENT MARKET</div><div class="panel"><div class="section-head"><h2>자유계약 선수</h2><span class="hint">FREE AGENTS</span></div><p class="hint">구단에서 방출된 선수들이 이곳에 표시됩니다. 로그인한 구단은 FA 선수를 영입할 수 있습니다.</p><div id="faRosterList" class="roster-list"><div class="empty">FA 명단을 불러오는 중입니다.</div></div></div></section>
-<section id="transfers" class="hidden">
- <div class="panel">
-  <div class="market-kicker">NEW FANTASY LEAGUE · TRANSFER MARKET</div><h1 class="market-title">이적시장</h1><p class="market-intro">뉴판타지리그에 등록된 선수와 공식 이적 기록을 확인하세요. 구단 로그인 후 원하는 선수에게 정식 영입 제안을 보낼 수 있습니다.</p><div class="market-actions"><button type="button" id="transferBrowseJump">① 선수 찾기</button><button type="button" id="transferHistoryJump">② 공식 이적 기록</button></div><div class="transfer-flow"><span>선수 선택</span><b>→</b><span>이적료 제안</span><b>→</b><span>상대 구단 승낙</span><b>→</b><span>관리자 최종 승인</span></div>
-  <div id="transferLoginHint" class="empty">이적 제안을 보내거나 받은 제안에 응답하려면 먼저 구단 로그인을 해주세요.</div>
-  <form id="transferForm" class="transfer-form hidden">
-   <div class="field"><label for="transferClubFilter">영입 대상 구단</label><select id="transferClubFilter"><option value="">전체 구단</option></select></div>
-   
-   <div class="field wide transfer-picker-field"><label for="transferPlayerSearch">영입 희망 선수 선택 *</label><input id="transferPlayerSearch" type="search" placeholder="선수 이름·포지션 검색"><select id="transferPlayerSelect" class="transfer-native-select" required aria-label="선택된 선수"><option value="">선수를 선택하세요.</option></select><div id="transferPlayerCards" class="transfer-player-picker"><div class="empty">구단을 선택하면 선수가 표시됩니다.</div></div><div id="transferSelectedPlayer" class="transfer-selected-player"><span>선택된 선수 없음</span></div></div>
-   <div class="field"><label for="transferFee">제안 이적료 (M) *</label><input id="transferFee" type="number" min="0" max="999999999" step="0.01" value="1" required></div>
-   <div class="field"><label>제안 구단</label><input id="transferBuyerName" disabled value="로그인 후 표시"></div>
-   <div class="field wide"><label for="transferMessage">제안 메시지 / 조건</label><input id="transferMessage" maxlength="500" placeholder="선수에게 전달할 제안 내용 (선택)"></div>
-   <button class="action wide" id="transferSubmit" type="submit">이적 제안 보내기</button>
-   <div class="login-status wide" id="transferFormStatus">선수를 선택하고 이적료를 제시하세요.</div>
-  </form>
+
  </div>
- <section class="available-market"><div class="market-kicker">AVAILABLE PLAYERS</div><h2>시장 등록 선수</h2><p class="market-copy">선수 이름을 검색하면 해당 선수의 사진과 소속 구단, 포지션, OVR, 시장 가치가 표시됩니다. 전체 선수 명단을 길게 내릴 필요 없이 원하는 선수를 바로 찾아보세요.</p><div id="transferBrowseCount" class="market-copy">등록된 전체 선수를 불러오는 중입니다.</div><div class="market-search-row"><input id="transferBrowseSearch" type="search" placeholder="찾을 선수 이름을 입력하세요. (예: 니콜로 바렐라)"><select id="transferBrowseClub"><option value="">전체 구단</option></select></div><div id="transferBrowseResults"><div class="empty">이적시장 선수를 불러오는 중입니다.</div></div></section>
+
  <div class="transfer-grid">
   <div class="panel transfer-inbox"><div class="section-head"><div><h2>구단 협상함</h2><span class="hint">INCOMING & OUTGOING OFFERS</span></div><span id="transferOfferCount" class="transfer-count">0건</span></div><div class="transfer-inbox-tabs"><button type="button" class="active" data-offer-filter="incoming">받은 제안 <span id="incomingOfferCount">0</span></button><button type="button" data-offer-filter="outgoing">보낸 제안 <span id="outgoingOfferCount">0</span></button><button type="button" data-offer-filter="all">전체 내역</button></div><div id="clubTransferOffers"><div class="empty">구단 로그인 후 확인할 수 있습니다.</div></div></div>
   <div class="panel"><div class="section-head"><h2>관리자 승인 센터</h2><span class="hint">ADMIN APPROVAL</span></div>
@@ -996,6 +1000,7 @@ a{color:var(--mint)}
   <div class="community-feed-head"><b>최신 게시글</b><span id="communityPostCount">실시간 커뮤니티</span></div>
   <div id="communityPosts" class="community-post-list"><div class="empty">커뮤니티를 불러오는 중입니다.</div></div>
 
+ </div>
  <section id="player-news"><div class="page-title">선수 부상 · 징계 · 수상</div><div class="panel">
   <div class="section-head"><h2>PLAYER STATUS & AWARDS</h2><span class="hint">LEAGUE RECORDS</span></div>
   <div id="playerRecordsList" class="roster-list"><div class="empty">선수 소식을 불러오는 중입니다.</div></div>
@@ -1013,7 +1018,6 @@ a{color:var(--mint)}
   </form>
   <div class="section-head" style="margin-top:22px"><h2>내 구단 등록 기록</h2></div><div id="myPlayerRecords" class="roster-list"></div>
  </div></section>
- </div>
 </section>
 
 
@@ -2151,12 +2155,12 @@ const publicNavMarkup='<button type="button" class="tab active" data-tab="home">
 let teamWorkspaceMode=false;
 function showTab(id){
  const teamMode=teamWorkspaceMode&&(!!teamSession||!!adminSession);
- const valid=teamMode?['team-roster','squad-builder','community','club-profile','external-players','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','transfers','players','external-players','player-stats','clubs','youth','fa','transfermarkt','sponsors','admin'];
+ const valid=teamMode?['team-roster','squad-builder','community','club-profile','transfers','fa','team-finance','standings','sponsors','admin']:['home','results','standings','community','transfers','players','player-stats','clubs','youth','fa','transfermarkt','sponsors','admin'];
  if(!valid.includes(id))id=teamMode?'team-roster':'home';
  if(['results','standings'].includes(id)){try{localStorage.setItem('spfl_public_active_tab',id);}catch{}}
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
  const visibleSection=id==='admin'?'transfers':id;
- ['home','results','standings','community','player-news','transfers','players','external-players','player-stats','clubs','youth','fa','transfermarkt','sponsors'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
+ ['home','results','standings','community','transfers','players','external-players','player-stats','clubs','youth','fa','transfermarkt','sponsors'].forEach(key=>{const section=document.getElementById(key);if(section)section.classList.toggle('hidden',key!==visibleSection);});
  document.querySelector('#rosterPanel').classList.toggle('hidden',!(teamMode&&id==='team-roster'));
  document.querySelector('#squadBuilderPanel').classList.toggle('hidden',!(teamMode&&id==='squad-builder'));
  if(teamMode&&id==='squad-builder')renderSquadBuilder();
@@ -2172,7 +2176,7 @@ function showTab(id){
  document.querySelector('#clubGoDirectory').classList.toggle('hidden',teamMode||!!adminSession);
  document.querySelector('#clubGoDirectory').textContent='팀 관리하러 가기';
  if(id==='fa')loadFAMarket();
- if(id==='external-players')loadExternalPlayers();
+ if(id==='transfers'){loadExternalPlayers();loadTransferMarket();}
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==='admin')setTimeout(()=>{const target=document.querySelector('#adminDashboard:not(.hidden)')||document.querySelector('#adminLoginBox');target?.scrollIntoView({behavior:'smooth',block:'center'});},100);
 }
@@ -2184,7 +2188,7 @@ function applyTeamMode(loggedIn){
  teamWorkspaceMode=!!loggedIn;
  if(loggedIn){
   if(adminSession){nav.innerHTML='<button class="tab active" data-tab="team-roster">관리자 기능</button><button class="tab" data-tab="transfers">이적시장</button>';document.querySelector('#clubShortcuts').classList.add('visible');showTab('team-roster');return;}
-  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="external-players">외부 선수</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="standings">리그 순위표</button>';
+  nav.innerHTML='<button class="tab active" data-tab="team-roster">선수단</button><button class="tab" data-tab="squad-builder">스쿼드</button><button class="tab" data-tab="community">커뮤니티</button><button class="tab" data-tab="transfers">이적시장</button><button class="tab" data-tab="fa">FA</button><button class="tab" data-tab="standings">리그 순위표</button>';
   document.querySelector('#clubShortcuts').classList.add('visible');
   showTab('team-roster');
  }else{
